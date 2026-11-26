@@ -1,0 +1,90 @@
+/* Charte IFIAG, couleurs prélevées sur le logo : bleu #0060B0, orange #F47B20, marine #00305A.
+   Titres Montserrat, texte Inter, code JetBrains Mono. Clair et sombre définis ici pour tout le site.
+   Les noms de jetons sont ceux du moteur de diaporama : on change la charte ici, nulle part ailleurs. */
+:root {
+  --blue: #F47B20;            /* couleur d'interaction : barre de progression, survols, puces */
+  --accent: #0060B0;
+  --accent-soft: #E1EEF9;
+  --orange: #F47B20;
+  --orange-soft: #FDEADA;
+  --head: #00305A;
+  --bg: #F5F8FC;
+  --surface: #FFFFFF;
+  --surface-2: #E8F0F8;
+  --panel: #EBF2FA;
+  --fg: #1A1F29;
+  --muted: #55627A;
+  --line: #D3E0EE;
+  --code-bg: #06223F;
+  --code-fg: #E8EFFA;
+  --code-dim: #8196B3;
+  --code-kw: #FFB57A;
+  --code-hl: rgba(244, 123, 32, .30);
+  --ok: #17794B;
+  --ok-soft: #DCF2E6;
+  --warn: #9A5B00;
+  --warn-soft: #FCEBC8;
+  --bad: #B3321F;
+  --bad-soft: #F8DCD7;
+  --letter: #DDE5F1;
+  --cover-bg: #00305A;
+  --cover-fg: #F4F8FD;
+  --cover-accent: #F9A25B;
+  /* un code couleur par étage de l'architecture : il revient dans tout le cours */
+  --t-react: #1D8FC4;
+  --t-node: #3E9B3E;
+  --t-python: #D9A400;
+  --serif: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+  --font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --accent: #6DB4F0;
+    --accent-soft: #0E3560;
+    --orange-soft: #3A2412;
+    --head: #EAF2FE;
+    --bg: #0B1626;
+    --surface: #12223A;
+    --surface-2: #1A2F4D;
+    --panel: #16294A;
+    --fg: #E8EEF7;
+    --muted: #9FB0C8;
+    --line: #26395A;
+    --ok: #4CC58A;
+    --ok-soft: #123626;
+    --warn: #F0B34D;
+    --warn-soft: #3D2C0B;
+    --bad: #FF8E7D;
+    --bad-soft: #43201B;
+    --letter: #060D18;
+    --t-react: #5CC3F0;
+    --t-node: #7ED17E;
+    --t-python: #F3CB4A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --accent: #6DB4F0;
+  --accent-soft: #0E3560;
+  --orange-soft: #3A2412;
+  --head: #EAF2FE;
+  --bg: #0B1626;
+  --surface: #12223A;
+  --surface-2: #1A2F4D;
+  --panel: #16294A;
+  --fg: #E8EEF7;
+  --muted: #9FB0C8;
+  --line: #26395A;
+  --ok: #4CC58A;
+  --ok-soft: #123626;
+  --warn: #F0B34D;
+  --warn-soft: #3D2C0B;
+  --bad: #FF8E7D;
+  --bad-soft: #43201B;
+  --letter: #060D18;
+  --t-react: #5CC3F0;
+  --t-node: #7ED17E;
+  --t-python: #F3CB4A;
+  color-scheme: dark;
+}

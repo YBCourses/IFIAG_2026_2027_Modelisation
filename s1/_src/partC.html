@@ -1,0 +1,730 @@
+<!-- ============ Chapitre 3 : Préparer l'ordinateur ============ -->
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">3</div>
+  <div class="eyebrow">Chapitre 3</div>
+  <h2>Préparer l’ordinateur</h2>
+  <div class="q">Cinq outils, un terminal, et <b>un petit programme</b> pour tout vérifier.</div>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Préparer l’ordinateur">
+  <h2 class="title">Cinq outils à installer</h2>
+  <table class="tbl" style="font-size:33px">
+    <tr><th>Outil</th><th>À quoi il sert</th><th>Dans le restaurant</th></tr>
+    <tr class="step" data-g="1"><td class="mono acc">Python</td><td>Le langage de l’étage 3, celui qui calcule</td><td>le <b>cuisinier</b></td></tr>
+    <tr class="step" data-g="2"><td class="mono acc">pip</td><td>Va chercher des bibliothèques Python écrites par d’autres</td><td>le <b>livreur</b> d’ingrédients</td></tr>
+    <tr class="step" data-g="3"><td class="mono acc">Node.js</td><td>Fait tourner le JavaScript hors du navigateur : l’étage 2</td><td>le <b>serveur</b></td></tr>
+    <tr class="step" data-g="4"><td class="mono acc">npm</td><td>Va chercher des bibliothèques JavaScript écrites par d’autres</td><td>l’<b>autre livreur</b></td></tr>
+    <tr class="step" data-g="5"><td class="mono acc">VS Code</td><td>Pour lire et écrire le code, et ouvrir le terminal</td><td>le <b>cahier de recettes</b></td></tr>
+  </table>
+  <div class="callout step" data-g="6"><b>pip</b> et <b>npm</b> sont des « gestionnaires de paquets » : ils téléchargent du code déjà écrit pour que vous ne refassiez pas tout. Pour Node.js, prenez la version <b>LTS</b> (la plus récente stable).</div>
+  <aside class="notes">Ne pas détailler l’installation ici : le programme doctor.py dira ce qui manque. Montrez simplement les adresses : python.org, nodejs.org (bouton LTS), code.visualstudio.com. Insistez sur « Add Python to PATH » à l’installation de Python sous Windows. Une version trop ancienne de Node peut empêcher de créer le projet React : la version LTS actuelle règle le problème.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Préparer l’ordinateur">
+  <h2 class="title">Le terminal : parler à l’ordinateur avec du texte</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Taper des commandes au lieu de cliquer, pour lancer nos programmes.</div>
+    <div class="panel"><span class="tag">Observer</span>Chaque commande est suivie de sa réponse. Même une erreur est une information.</div>
+    <div class="panel"><span class="tag">À essayer</span>Appuyez sur « Commande suivante » et lisez ce que chaque ligne fait.</div>
+  </div>
+  <div class="gate step"><div id="c-term"></div></div>
+  <aside class="notes">Ouvrir le terminal dans VS Code : menu Terminal puis Nouveau terminal. Recommandez « Invite de commandes » (cmd) sous Windows plutôt que PowerShell, pour éviter les blocages de scripts. Faites remarquer la faute de frappe : l’erreur n’est pas une catastrophe.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Préparer l’ordinateur">
+  <h2 class="title">Les cinq gestes du terminal</h2>
+  <table class="tbl" style="font-size:36px">
+    <tr><th>Taper</th><th>Effet</th></tr>
+    <tr class="step" data-g="1"><td class="mono acc">cd dossier</td><td>Entrer dans un dossier</td></tr>
+    <tr class="step" data-g="2"><td class="mono acc">cd ..</td><td>Remonter d’un dossier</td></tr>
+    <tr class="step" data-g="3"><td class="mono acc">dir</td><td>Lister ce que contient le dossier <span class="small">(sur Mac et Linux : <span class="mono">ls</span>)</span></td></tr>
+    <tr class="step" data-g="4"><td class="mono acc">python --version</td><td>Vérifier qu’un outil est installé</td></tr>
+    <tr class="step" data-g="5"><td class="mono acc">Ctrl + C</td><td><b>Arrêter</b> le programme en cours (un serveur ne s’arrête jamais tout seul)</td></tr>
+  </table>
+  <div class="hint step" data-g="6"><b>Astuce :</b> la touche <b>Tab</b> complète les noms de dossiers, et la flèche <b>↑</b> rappelle la commande précédente.</div>
+  <aside class="notes">Ctrl+C est le geste le plus important de la séance : un serveur tourne tant qu’on ne l’arrête pas. Les étudiants fermeront souvent le terminal à la place : c’est acceptable, mais montrez Ctrl+C.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Préparer l’ordinateur">
+  <h2 class="title">Un seul contrôle : doctor.py</h2>
+  <div class="split even" style="align-items:start">
+    <div class="col" style="gap:26px">
+      <p class="txt">Vous téléchargerez un petit fichier, <span class="mono">doctor.py</span>, qui <b>contrôle tous les outils d’un coup</b>.</p>
+      <div class="term"><span class="pr">&gt;</span> python doctor.py</div>
+      <ul class="lst sm step" data-g="1"><li><span class="ok">✅ vert</span> : l’outil est prêt</li><li><span class="acc" style="color:var(--warn)">⚠️ orange</span> : à regarder, mais pas bloquant</li><li><span class="bad">❌ rouge</span> : à réparer avant de continuer</li></ul>
+    </div>
+    <div class="col step" data-g="2" style="gap:18px">
+      <div class="term" style="font-size:24px;line-height:1.5;white-space:pre-wrap">✅ Python 3.12.1
+✅ pip 24.0
+✅ Node v22.11.0
+✅ npm 10.9.0
+⚠️ VS Code introuvable (pas bloquant)
+
+✅ Port 8000 libre (Python)
+✅ Port 3000 libre (Node)
+✅ Port 5173 libre (React)
+
+<span class="g">Tout est prêt.</span></div>
+      <div class="check"><b>Objectif :</b> le message « Tout est prêt » avant de commencer le TP.</div>
+    </div>
+  </div>
+  <aside class="notes">Le programme affiche lui-même une phrase de correction à côté de chaque ligne rouge. Les étudiants le lanceront au début du TP, à la fin de la séance. Les trois ports sont ceux de nos trois programmes : s’ils sont occupés, le TP échouera.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Préparer l’ordinateur">
+  <h2 class="title">Ça ne marche pas ? Les trois pannes classiques</h2>
+  <table class="tbl" style="font-size:30px">
+    <tr><th>Le message</th><th>La cause</th><th>La solution</th></tr>
+    <tr class="step" data-g="1"><td class="mono">« python n’est pas reconnu »</td><td>L’installation n’a pas été ajoutée au <b>PATH</b> : le terminal ne sait pas où est Python</td><td>Réinstaller Python en cochant <b>Add Python to PATH</b>, puis rouvrir le terminal</td></tr>
+    <tr class="step" data-g="2"><td class="mono">« l’exécution de scripts est désactivée »</td><td>PowerShell refuse certains programmes</td><td>Ouvrir plutôt <b>Invite de commandes</b> (cmd) dans VS Code</td></tr>
+    <tr class="step" data-g="3"><td class="mono">« port déjà utilisé »</td><td>Un ancien programme tourne encore sur cette porte</td><td><b>Ctrl + C</b> dans son terminal, ou fermer le terminal</td></tr>
+  </table>
+  <div class="callout step" data-g="4">Après toute installation : <b>fermez et rouvrez le terminal</b>. Il ne voit les nouveaux outils qu’au redémarrage.</div>
+  <aside class="notes">Gardez cette diapositive en tête pour le TP : la plupart des pannes sont l’un de ces trois cas. La page de support contient plus de détails. Le début de la séance 2 sert à régler ce qui reste.</aside>
+</section>
+
+<!-- ============ Chapitre 4 : Python ============ -->
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">4</div>
+  <div class="eyebrow">Chapitre 4</div>
+  <h2>Python : l’étage qui calcule</h2>
+  <div class="q">Un seul fichier, <b>six notions</b>. Après ce chapitre, vous saurez lire <span class="mono" style="font-size:40px">app.py</span> ligne par ligne.</div>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Python : l’étage qui calcule">
+  <h2 class="title">Pourquoi Python ici ?</h2>
+  <div class="tiers" style="max-height:430px">
+    <div class="tier3 t-react dim"><div class="nm">React</div><div class="rl">affiche</div></div>
+    <div class="ar dim">→</div>
+    <div class="tier3 t-node dim"><div class="nm">Node.js</div><div class="rl">transmet</div></div>
+    <div class="ar">→</div>
+    <div class="tier3 t-python"><div class="nm">Python</div><div class="rl"><b>calcule</b> : plus tard, les algorithmes de graphes</div><div class="pt">porte 8000</div></div>
+  </div>
+  <p class="lead step" data-g="1">Python est le langage de l’<b>étage 3</b> : c’est la cuisine, celle qui fait le vrai travail.</p>
+  <div class="callout step" data-g="2">On n’utilisera que <b>six notions</b>, toutes dans <b>un seul fichier</b> : <span class="mono">app.py</span>. Pas besoin d’avoir déjà programmé.</div>
+  <aside class="notes">Rassurez : on ne fait pas un cours de Python complet. On prend exactement ce qui est dans app.py. Les algorithmes de graphes viendront plus tard, dans ce même étage. Python est choisi parce qu’il est lisible et que Flask transforme un programme en serveur en quelques lignes.</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Python : l’étage qui calcule">
+  <h2 class="title">Notion 1 · Une variable et un commentaire</h2>
+  <div class="nrows t-python">
+    <div class="nrow step" data-g="1"><div class="nc">message = <span class="y">"Bonjour"</span></div><div class="eq">=</div><div class="nf">Je range le texte <b>« Bonjour »</b> dans une <b>boîte</b> nommée <span class="mono">message</span>. Un texte s’écrit <b>entre guillemets</b>.</div></div>
+    <div class="nrow step" data-g="2"><div class="nc"><span class="cm"># ceci est une note</span></div><div class="eq">=</div><div class="nf">Tout ce qui suit un <b>#</b> est un <b>commentaire</b> : Python l’ignore. C’est une note écrite pour les humains.</div></div>
+  </div>
+  <div class="callout step" data-g="3">Dans <span class="mono">app.py</span>, il y a <b>beaucoup de commentaires</b> : lisez-les, ils expliquent le fichier.</div>
+  <aside class="notes">Premier contact avec le code. Faites lire à voix haute : « message égale Bonjour ». Une variable est une boîte avec une étiquette. Les commentaires du fichier sont écrits en français pour qu’ils servent de cours.</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Python : l’étage qui calcule">
+  <h2 class="title">Notion 2 · Le dictionnaire, cousin du JSON</h2>
+  <div class="vs">
+    <div class="c"><span class="lb">En Python : un dictionnaire</span>reponse = {
+    <span class="y">"message"</span>: <span class="y">"Bonjour"</span>,
+    <span class="y">"port"</span>: <span class="n">8000</span>,
+}</div>
+    <div class="c step" data-g="1"><span class="lb">En JSON : le message envoyé</span>{
+  <span class="y">"message"</span>: <span class="y">"Bonjour"</span>,
+  <span class="y">"port"</span>: <span class="n">8000</span>
+}</div>
+  </div>
+  <ul class="lst step" data-g="2" style="gap:10px;font-size:33px">
+    <li>Un dictionnaire est une <b>liste de paires</b> : un nom, puis sa valeur.</li>
+    <li>Le texte est entre guillemets, le <b>nombre non</b>.</li>
+  </ul>
+  <div class="keep step" data-g="3">Les deux se ressemblent presque : la fonction <span class="mono">jsonify()</span> fait la <b>traduction</b> du dictionnaire vers le JSON.</div>
+  <aside class="notes">C’est le pont avec la partie JSON vue plus tôt. Montrez les différences minimes : Python met une virgule après le dernier élément sans problème, JSON non. Ne pas insister : jsonify s’en charge.</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Python : l’étage qui calcule">
+  <h2 class="title">Notion 3 · Une fonction et l’indentation</h2>
+  <div class="split even" style="align-items:center">
+    <div class="col" style="gap:24px">
+      <pre class="code free t-python" style="font-size:40px;line-height:1.6;border-top:14px solid var(--tc);margin:0"><span class="k">def</span> hello():
+    <span class="k">return</span> <span class="y">"Bonjour"</span></pre>
+      <div class="warn callout step" data-g="3"><b>Attention aux 4 espaces</b> avant <span class="mono">return</span> : ils disent que cette ligne appartient à la fonction. Sans eux, Python affiche une erreur.</div>
+    </div>
+    <ol class="num" style="gap:22px;font-size:34px">
+      <li class="step" data-g="1"><span><span class="mono">def</span> = <b>définir une petite recette</b> nommée <span class="mono">hello</span>. Les parenthèses et les deux-points sont obligatoires.</span></li>
+      <li class="step" data-g="2"><span><span class="mono">return</span> = ce que la recette <b>renvoie</b> quand on l’appelle.</span></li>
+    </ol>
+  </div>
+  <aside class="notes">En Python, l’indentation n’est pas décorative : elle structure le programme. C’est la première source d’erreurs des débutants, on la verra casser dans une simulation. Une fonction est une recette que l’on nomme, pour pouvoir la relancer à chaque demande.</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Python : l’étage qui calcule">
+  <h2 class="title">Notion 4 · Aller chercher des outils : import</h2>
+  <div class="nrows t-python">
+    <div class="nrow step" data-g="1"><div class="nc"><span class="k">from</span> flask <span class="k">import</span> Flask, jsonify</div><div class="eq">=</div><div class="nf">Aller chercher dans la <b>bibliothèque Flask</b> deux outils prêts à l’emploi : <span class="mono">Flask</span> (le serveur) et <span class="mono">jsonify</span> (la traduction en JSON).</div></div>
+    <div class="nrow step" data-g="2"><div class="nc">app = Flask(__name__)</div><div class="eq">=</div><div class="nf">Créer <b>notre serveur</b> et l’appeler <span class="mono">app</span>. <span class="adm">À admettre pour l’instant</span></div></div>
+  </div>
+  <div class="callout step" data-g="3">Flask a été téléchargé par <span class="mono">pip</span>. Sans lui, la ligne <span class="mono">import</span> donnerait une erreur : « No module named flask ».</div>
+  <aside class="notes">Une bibliothèque est du code déjà écrit par d’autres. pip l’installe, import la rend disponible. La ligne app = Flask(__name__) est une formule à recopier : n’expliquez pas __name__.</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Python : l’étage qui calcule">
+  <h2 class="title">Notion 5 · Une route : une adresse, une fonction</h2>
+  <div class="nrows t-python">
+    <div class="nrow step" data-g="1"><div class="nc"><span class="k">@app.get</span>(<span class="y">"/hello"</span>)
+<span class="k">def</span> hello():
+    ...</div><div class="eq">=</div><div class="nf">« Quand quelqu’un <b>demande</b> l’adresse <span class="mono">/hello</span>, <b>exécute</b> la fonction juste en dessous. » <span class="adm">@ : à admettre</span></div></div>
+  </div>
+  <div class="split even step" data-g="2" style="align-items:center;flex:none">
+    <div class="check"><b>C’est le menu de l’API :</b> chaque route est un plat que l’on peut commander.</div>
+    <div class="term" style="font-size:28px">GET /hello  <span class="c">→</span> hello()
+GET /health <span class="c">→</span> health()</div>
+  </div>
+  <aside class="notes">Le @ (décorateur) est une formule : retenez seulement le sens. Reliez à la partie API : une route est une ligne du menu. Notre fichier contient deux routes (plus une page d’accueil) : /hello et /health.</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Python : l’étage qui calcule">
+  <h2 class="title">Notion 6 · Ouvrir la porte et attendre</h2>
+  <div class="nrows t-python">
+    <div class="nrow step" data-g="1"><div class="nc"><span class="k">if</span> __name__ == <span class="y">"__main__"</span>:
+    app.run(host=<span class="y">"127.0.0.1"</span>, port=<span class="n">8000</span>)</div><div class="eq">=</div><div class="nf">« Si on lance ce fichier directement : <b>ouvre la porte 8000</b> de cet ordinateur et <b>attends</b> les demandes. » <span class="adm">1re ligne : à admettre</span></div></div>
+  </div>
+  <div class="term step" data-g="2" style="font-size:30px"><span class="pr">&gt;</span> python app.py
+<span class="g"> * Running on http://127.0.0.1:8000</span>
+<span class="c"># le terminal reste occupé : le serveur attend. C’est normal.</span></div>
+  <div class="callout step" data-g="3"><b>Le port 8000 est écrit ici, une seule fois.</b> C’est cette ligne qui décide de la vraie porte.</div>
+  <aside class="notes">Ici on voit apparaître la porte (le port) qu’on a étudiée plus tôt. 127.0.0.1 signifie « cet ordinateur seulement » : c’est plus sûr, personne d’autre sur le réseau ne peut appeler. Le terminal reste occupé : rappelez-le, c’est la plus fréquente surprise du TP.</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Python : l’étage qui calcule">
+  <h2 class="title">Le fichier app.py, zone par zone</h2>
+  <div class="zsplit">
+    <div class="zcode">
+      <div class="cap">app.py</div>
+      <div class="zn z1"><span class="zb">1</span><span class="k">from</span> flask <span class="k">import</span> Flask, jsonify
+app = Flask(__name__)</div>
+      <div class="zn z2"><span class="zb">2</span><span class="k">@app.get</span>(<span class="y">"/hello"</span>)
+<span class="k">def</span> hello():</div>
+      <div class="zn z3"><span class="zb">3</span>    reponse = {
+        <span class="y">"message"</span>: <span class="y">"Bonjour depuis Python"</span>,
+        <span class="y">"tier"</span>: <span class="y">"python"</span>,
+        <span class="y">"port"</span>: 8000,
+    }</div>
+      <div class="zn z4"><span class="zb">4</span>    <span class="k">return</span> jsonify(reponse)</div>
+      <div class="zn z5"><span class="zb">5</span><span class="k">if</span> __name__ == <span class="y">"__main__"</span>:
+    app.run(host=<span class="y">"127.0.0.1"</span>, port=8000)</div>
+    </div>
+    <div class="zleg">
+      <div class="it z1 step" data-g="1"><i>1</i><span><b>Importer</b> les outils et créer le serveur.</span></div>
+      <div class="it z2 step" data-g="2"><i>2</i><span><b>La route :</b> la porte d’entrée de la demande <span class="mono">/hello</span>.</span></div>
+      <div class="it z3 step" data-g="3"><i>3</i><span><b>Préparer</b> la réponse : un dictionnaire.</span></div>
+      <div class="it z4 step" data-g="4"><i>4</i><span><b>Envoyer</b> la réponse, traduite en JSON.</span></div>
+      <div class="it z5 step" data-g="5"><i>5</i><span><b>Lancer</b> le serveur sur la porte 8000.</span></div>
+    </div>
+  </div>
+  <div class="zwhy step" data-g="6"><b>Pourquoi ce fichier existe :</b> c’est tout l’étage 3. Plus tard, nos algorithmes de graphes s’ajouteront ici, comme de nouvelles routes.</div>
+  <aside class="notes">Version abrégée du vrai fichier (le vrai contient aussi /health, une page d’accueil et l’heure). Passez les zones une par une. Insistez : « vous reconnaissez chaque zone, vous avez vu chaque notion ». Zone 3 : c’est ici que se trouve le message, la ligne que les étudiants modifieront dans le TP.</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Python : l’étage qui calcule">
+  <h2 class="title">Si je change cette ligne… (Python)</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Voir l’effet exact d’une modification sur le résultat.</div>
+    <div class="panel"><span class="tag">Observer</span>Quelle ligne change quelle partie du résultat ? Et que se passe-t-il avec la porte ?</div>
+    <div class="panel"><span class="tag">À essayer</span>Changez le message, puis le port d’écoute (la ligne <span class="mono">app.run</span>).</div>
+  </div>
+  <div class="gate step"><div id="c-lab-py"></div></div>
+  <aside class="notes">Pas de question : laissez les étudiants manipuler (ou manipulez en direct). Deux messages à faire ressortir. Un : changer le texte dans le dictionnaire change la réponse. Deux : changer la porte dans app.run déplace le serveur, mais Node et React continuent d’appeler la porte 8000, donc plus personne ne répond. C’est un cas réel d’erreur du TP.</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Python : l’étage qui calcule">
+  <h2 class="title">Lancer, modifier, relancer… et lire les erreurs</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Reconnaître les trois erreurs de débutant et savoir les lire.</div>
+    <div class="panel"><span class="tag">Observer</span>Le message d’erreur cite le fichier, la ligne et la nature du problème.</div>
+    <div class="panel"><span class="tag">À essayer</span>Choisissez un cas, lancez le programme, puis réparez.</div>
+  </div>
+  <div class="gate step"><div id="c-err-py"></div></div>
+  <aside class="notes">Rappel clé : Python lit le fichier une seule fois au démarrage. Après une modification, on fait Ctrl+C puis on relance python app.py. Les messages d’erreur sont en anglais : apprenez aux étudiants à chercher le numéro de ligne (« line 4 ») et le mot-clé (« IndentationError », « SyntaxError »).</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Python : l’étage qui calcule">
+  <h2 class="title">Ce que je touche, ce que je ne touche jamais</h2>
+  <div class="ftreewrap">
+    <div class="ftree t-python">
+      <div class="fl dir"><span class="nm">seance1/</span></div>
+      <div class="fl i1 touch"><span class="nm">app.py</span><small>vous le lisez et le modifiez</small></div>
+      <div class="fl i1 read"><span class="nm">doctor.py</span><small>vous le lancez</small></div>
+      <div class="fl i1 dir never"><span class="nm">api-node/</span><small>étage 2 (plus tard)</small></div>
+      <div class="fl i1 dir never"><span class="nm">web-react/</span><small>étage 1 (plus tard)</small></div>
+    </div>
+    <div class="fleg">
+      <div class="lg touch"><span>MODIFIER</span><div>Seulement le <b>message</b> et les champs du dictionnaire.</div></div>
+      <div class="lg read"><span>LANCER</span><div>Sans le changer.</div></div>
+      <div class="lg never"><span>PLUS TARD</span><div>Chaque étage a son propre dossier.</div></div>
+    </div>
+  </div>
+  <div class="callout step" data-g="1">Une seule règle pour l’étage Python : après chaque modification, <b>Ctrl + C</b> puis <span class="mono">python app.py</span>.</div>
+  <aside class="notes">C’est le seul fichier Python du TP : app.py. Les dossiers api-node et web-react seront créés par les étudiants eux-mêmes dans le TP. Insistez sur le fait qu’un fichier modifié n’est pas pris en compte tant qu’on n’a pas relancé.</aside>
+</section>
+
+<!-- ============ Chapitre 5 : Node.js ============ -->
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">5</div>
+  <div class="eyebrow">Chapitre 5</div>
+  <h2>Node.js : l’étage qui transmet</h2>
+  <div class="q">Même idée que Python, <b>un autre langage</b> : le JavaScript.</div>
+</section>
+
+<section class="slide" data-ch="5" data-chname="Node.js : l’étage qui transmet">
+  <h2 class="title">Pourquoi Node.js ici ?</h2>
+  <div class="tiers" style="max-height:430px">
+    <div class="tier3 t-react dim"><div class="nm">React</div><div class="rl">affiche</div></div>
+    <div class="ar dim">→</div>
+    <div class="tier3 t-node"><div class="nm">Node.js</div><div class="rl"><b>reçoit</b>, <b>vérifie</b>, <b>transmet</b></div><div class="pt">porte 3000</div></div>
+    <div class="ar dim">→</div>
+    <div class="tier3 t-python dim"><div class="nm">Python</div><div class="rl">calcule</div></div>
+  </div>
+  <p class="lead step" data-g="1">Node.js est le <b>serveur du restaurant</b> : il prend la commande de React et la transmet à Python.</p>
+  <div class="callout step" data-g="2"><b>Node = JavaScript, mais hors du navigateur.</b> Le même langage servira pour l’étage 2 (Node) et l’étage 1 (React). Apprendre une fois, utiliser deux fois.</div>
+  <aside class="notes">JavaScript est né dans le navigateur. Node l’a sorti du navigateur pour en faire un langage de serveur. Cela explique pourquoi on le retrouve dans React : c’est le même langage. Ici on n’a besoin que de six notions pour comprendre server.js.</aside>
+</section>
+
+<section class="slide" data-ch="5" data-chname="Node.js : l’étage qui transmet">
+  <h2 class="title">Notion 1 · const et les objets { }</h2>
+  <div class="nrows t-node">
+    <div class="nrow step" data-g="1"><div class="nc"><span class="k">const</span> PORT = <span class="n">3000</span>;</div><div class="eq">=</div><div class="nf"><span class="mono">const</span> = je range une valeur dans une boîte qui <b>ne changera plus</b>. Le <b>;</b> termine la ligne.</div></div>
+    <div class="nrow step" data-g="2"><div class="nc">{ message: <span class="y">'Bonjour'</span>,
+  port: <span class="n">8000</span> }</div><div class="eq">=</div><div class="nf">Un <b>objet</b> : des paires nom → valeur, comme un dictionnaire Python. Le texte peut s’écrire entre <b>apostrophes</b>.</div></div>
+  </div>
+  <div class="callout step" data-g="3">Un objet JavaScript ressemble presque au <b>JSON</b>. Seule différence : en JSON, les noms sont <b>toujours</b> entre guillemets doubles.</div>
+  <aside class="notes">Rapprochez avec Python : le dictionnaire devient un objet, les accolades sont les mêmes. Le point-virgule termine une instruction, comme un point final. En JavaScript, apostrophes et guillemets sont équivalents pour du texte.</aside>
+</section>
+
+<section class="slide" data-ch="5" data-chname="Node.js : l’étage qui transmet">
+  <h2 class="title">Notion 2 · Fonction fléchée, require, console.log</h2>
+  <div class="nrows sm t-node">
+    <div class="nrow step" data-g="1"><div class="nc">(req, res) =&gt; { … }</div><div class="eq">=</div><div class="nf">Une <b>fonction sans nom</b>. Elle reçoit la demande (<span class="mono">req</span>) et la réponse à préparer (<span class="mono">res</span>). La flèche <span class="mono">=&gt;</span> sépare les deux.</div></div>
+    <div class="nrow step" data-g="2"><div class="nc"><span class="k">const</span> express = require(<span class="y">'express'</span>);</div><div class="eq">=</div><div class="nf">Aller chercher la <b>bibliothèque Express</b>, comme <span class="mono">import</span> en Python. <span class="adm">À admettre pour l’instant</span></div></div>
+    <div class="nrow step" data-g="3"><div class="nc">console.log(<span class="y">'Node écoute'</span>);</div><div class="eq">=</div><div class="nf"><b>Afficher un message</b> dans le terminal. C’est notre façon de voir ce qui se passe.</div></div>
+  </div>
+  <aside class="notes">Trois petites notions. La fonction fléchée est la même idée que def en Python : une recette. req et res sont des noms conventionnels : request (la demande reçue) et response (la réponse à envoyer). require est une formule à admettre, comme import.</aside>
+</section>
+
+<section class="slide" data-ch="5" data-chname="Node.js : l’étage qui transmet">
+  <h2 class="title">Notion 3 · Attendre la réponse : async, await, fetch</h2>
+  <div class="nrows sm t-node">
+    <div class="nrow step" data-g="1"><div class="nc"><span class="k">const</span> reponse = <span class="k">await</span> fetch(
+  PYTHON_URL + <span class="y">'/hello'</span>);</div><div class="eq">=</div><div class="nf"><span class="mono">fetch</span> = <b>poser une question</b> à un autre programme (ici Python). <span class="mono">await</span> = <b>attends la réponse</b> avant de continuer.</div></div>
+    <div class="nrow step" data-g="2"><div class="nc"><span class="k">async</span> (req, res) =&gt; { … }</div><div class="eq">=</div><div class="nf"><span class="mono">async</span> au début de la fonction : « cette fonction a le droit d’<b>attendre</b> ». Sans lui, <span class="mono">await</span> est refusé.</div></div>
+    <div class="nrow step" data-g="3"><div class="nc"><span class="k">try</span> { … } <span class="k">catch</span> (e) { … }</div><div class="eq">=</div><div class="nf"><b>Essaie</b> ce bloc ; si ça <b>échoue</b> (Python éteint), fais plutôt le second : c’est là que naît le 502.</div></div>
+  </div>
+  <div class="callout step" data-g="4"><b>Node est à la fois serveur</b> (pour React) <b>et client</b> (pour Python).</div>
+  <aside class="notes">C’est la notion la plus abstraite de la séance. Image : commander au cuisinier et attendre le plat avant de le servir. On ne demande pas de maîtriser async : on demande de reconnaître « await = j’attends ». Le try/catch est ce qui permet de répondre 502 plutôt que de planter quand Python est éteint.</aside>
+</section>
+
+<section class="slide" data-ch="5" data-chname="Node.js : l’étage qui transmet">
+  <h2 class="title">Notion 4 · Une route Express et la réponse</h2>
+  <div class="nrows sm t-node">
+    <div class="nrow step" data-g="1"><div class="nc">app.get(<span class="y">'/api/hello'</span>, (req, res) =&gt; {
+  res.json({ ok: <span class="n">true</span> });
+});</div><div class="eq">=</div><div class="nf">Comme la route Flask : « quand on <b>demande</b> <span class="mono">/api/hello</span>, exécute cette fonction ». <span class="mono">res.json(…)</span> <b>envoie</b> l’objet en JSON.</div></div>
+    <div class="nrow step" data-g="2"><div class="nc">{ ...donnees,
+  relayedBy: <span class="y">'node'</span> }</div><div class="eq">=</div><div class="nf">Les <b>trois points</b> : « recopie tout ce que contient <span class="mono">donnees</span> », puis <b>ajoute</b> un champ.</div></div>
+  </div>
+  <div class="check step" data-g="3"><b>C’est ce que Node ajoute à la réponse de Python</b> : le champ <span class="mono">relayedBy</span>. Vous le verrez dans le résultat.</div>
+  <aside class="notes">Comparez avec @app.get de Flask : même rôle, autre syntaxe. Les trois points (spread) évitent de recopier chaque champ à la main : Node reprend la réponse de Python et lui ajoute des champs. C’est ce qui montre que Node fait plus que transmettre : il peut compléter.</aside>
+</section>
+
+<section class="slide" data-ch="5" data-chname="Node.js : l’étage qui transmet">
+  <h2 class="title">package.json et node_modules : l’outillage du projet</h2>
+  <div class="split even" style="align-items:start">
+    <div class="col" style="gap:22px">
+      <div class="def" data-t="package.json">La <b>carte d’identité</b> du projet : son nom, et la liste des bibliothèques dont il a besoin.</div>
+      <pre class="code free" style="font-size:29px;line-height:1.55;margin:0"><span class="cm">// package.json (extrait)</span>
+{
+  <span class="y">"name"</span>: <span class="y">"api-node"</span>,
+  <span class="y">"dependencies"</span>: {
+    <span class="y">"express"</span>: <span class="y">"^4.19.2"</span>
+  }
+}</pre>
+    </div>
+    <div class="col" style="gap:22px">
+      <div class="panel step" data-g="1"><span class="tag">npm install</span><br>Lit <span class="mono">package.json</span>, <b>télécharge</b> Express et le range dans le dossier <span class="mono">node_modules</span>.</div>
+      <div class="panel tint step" data-g="2"><b>node_modules</b> contient des <b>milliers de fichiers</b> : on ne l’ouvre jamais, on ne le modifie jamais. Il se recrée avec <span class="mono">npm install</span>.</div>
+      <div class="hint step" data-g="3">Vous ne <b>modifierez pas</b> <span class="mono">package.json</span> à la main : <span class="mono">npm</span> l’écrit pour vous.</div>
+    </div>
+  </div>
+  <aside class="notes">Mettez en parallèle avec Python : requirements.txt et pip jouaient ce rôle. Ici, c’est package.json et npm. Précisez que node_modules est énorme et générable : on ne le partage jamais, on le régénère. C’est la source de nombreuses questions en séance.</aside>
+</section>
+
+<section class="slide" data-ch="5" data-chname="Node.js : l’étage qui transmet">
+  <h2 class="title">Le fichier server.js, zone par zone</h2>
+  <div class="zsplit">
+    <div class="zcode" style="font-size:24px">
+      <div class="cap">server.js</div>
+      <div class="zn z1"><span class="zb">1</span><span class="k">const</span> express = require(<span class="y">'express'</span>);
+<span class="k">const</span> app = express();
+<span class="k">const</span> PYTHON_URL = <span class="y">'http://127.0.0.1:8000'</span>;</div>
+      <div class="zn z2"><span class="zb">2</span>app.get(<span class="y">'/api/hello'</span>, <span class="k">async</span> (req, res) =&gt; {</div>
+      <div class="zn z3"><span class="zb">3</span>  <span class="k">const</span> reponse = <span class="k">await</span> fetch(PYTHON_URL + <span class="y">'/hello'</span>);
+  <span class="k">const</span> donnees = <span class="k">await</span> reponse.json();</div>
+      <div class="zn z4"><span class="zb">4</span>  res.json({ ...donnees, relayedBy: <span class="y">'node'</span>, nodePort: 3000 });
+});</div>
+      <div class="zn z5"><span class="zb">5</span>app.listen(3000, () =&gt; console.log(<span class="y">'Node écoute'</span>));</div>
+    </div>
+    <div class="zleg">
+      <div class="it z1 step" data-g="1"><i>1</i><span><b>Importer</b> Express, créer le serveur, noter où habite Python.</span></div>
+      <div class="it z2 step" data-g="2"><i>2</i><span><b>La route</b> <span class="mono">/api/hello</span> : ce que React appellera.</span></div>
+      <div class="it z3 step" data-g="3"><i>3</i><span><b>Demander à Python</b> et attendre sa réponse.</span></div>
+      <div class="it z4 step" data-g="4"><i>4</i><span><b>Répondre</b> à React : la réponse de Python + deux champs.</span></div>
+      <div class="it z5 step" data-g="5"><i>5</i><span><b>Ouvrir la porte 3000</b> et écouter.</span></div>
+    </div>
+  </div>
+  <div class="zwhy step" data-g="6"><b>Pourquoi ce fichier existe :</b> il fait le <b>lien</b> entre l’affichage et le calcul. Le vrai fichier ajoute le <span class="mono">try / catch</span> qui répond 502 si Python est éteint.</div>
+  <aside class="notes">Version abrégée : on a retiré le try/catch et la route /api/health pour tenir en une diapositive. Chaque zone correspond à une notion vue juste avant. Zone 3 : c’est Node qui joue le rôle de client vis-à-vis de Python. Zone 4 : le texte « relayedBy » est le champ que les étudiants chercheront dans le résultat.</aside>
+</section>
+
+<section class="slide" data-ch="5" data-chname="Node.js : l’étage qui transmet">
+  <h2 class="title">Si je change cette ligne… (Node.js)</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Voir comment Node transmet, complète, ou échoue.</div>
+    <div class="panel"><span class="tag">Observer</span>Qu’est-ce qui change dans la réponse ? Et quand Node répond-il avec un <b>502</b> ?</div>
+    <div class="panel"><span class="tag">À essayer</span>Changez le texte de <span class="mono">relayedBy</span>, puis le <b>port de Python</b> dans <span class="mono">PYTHON_URL</span>.</div>
+  </div>
+  <div class="gate step"><div id="c-lab-node"></div></div>
+  <aside class="notes">Pas de question, laissez manipuler. Deux messages. Un : Node ajoute ce qu’on lui demande d’ajouter, en plus de la réponse de Python. Deux : si Node appelle la mauvaise porte, il ne trouve personne et répond 502, avec le message d’erreur du catch. C’est exactement ce que vous provoquerez dans le TP en éteignant Python.</aside>
+</section>
+
+<section class="slide" data-ch="5" data-chname="Node.js : l’étage qui transmet">
+  <h2 class="title">Ce que je touche, ce que je ne touche jamais</h2>
+  <div class="ftreewrap">
+    <div class="ftree t-node">
+      <div class="fl dir"><span class="nm">seance1/</span></div>
+      <div class="fl i1 never"><span class="nm">app.py</span><small>étage Python</small></div>
+      <div class="fl i1 dir"><span class="nm">api-node/</span></div>
+      <div class="fl i2 touch"><span class="nm">server.js</span><small>vous le créez et le lisez</small></div>
+      <div class="fl i2 read"><span class="nm">package.json</span><small>écrit par npm</small></div>
+      <div class="fl i2 dir never"><span class="nm">node_modules/</span><small>jamais touché</small></div>
+    </div>
+    <div class="fleg">
+      <div class="lg touch"><span>VOTRE FICHIER</span><div><b>server.js</b> : seul fichier que vous écrivez dans ce dossier.</div></div>
+      <div class="lg read"><span>AUTOMATIQUE</span><div><b>package.json</b> est fabriqué par <span class="mono">npm init</span> et <span class="mono">npm install</span>.</div></div>
+      <div class="lg never"><span>JAMAIS</span><div><b>node_modules</b> : des milliers de fichiers, recréés par <span class="mono">npm install</span>.</div></div>
+    </div>
+  </div>
+  <div class="callout step" data-g="1">Même règle que Python : après chaque modification de <span class="mono">server.js</span>, <b>Ctrl + C</b> puis <span class="mono">node server.js</span>.</div>
+  <aside class="notes">Dans le TP, les étudiants créent le dossier api-node eux-mêmes avec npm init, installent Express, puis créent server.js. Sur cette diapositive, ne montrez pas les commandes : elles sont dans le TP.</aside>
+</section>
+
+<!-- ============ Chapitre 6 : React ============ -->
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">6</div>
+  <div class="eyebrow">Chapitre 6</div>
+  <h2>React : l’étage qui affiche</h2>
+  <div class="q">Du <b>JavaScript</b> qui dessine l’écran et réagit aux clics.</div>
+</section>
+
+<section class="slide" data-ch="6" data-chname="React : l’étage qui affiche">
+  <h2 class="title">Pourquoi React ici ?</h2>
+  <div class="tiers" style="max-height:430px">
+    <div class="tier3 t-react"><div class="nm">React</div><div class="rl"><b>affiche</b> la page et reçoit les <b>clics</b></div><div class="pt">porte 5173</div></div>
+    <div class="ar dim">→</div>
+    <div class="tier3 t-node dim"><div class="nm">Node.js</div><div class="rl">transmet</div></div>
+    <div class="ar dim">→</div>
+    <div class="tier3 t-python dim"><div class="nm">Python</div><div class="rl">calcule</div></div>
+  </div>
+  <p class="lead step" data-g="1">React est la <b>salle du restaurant</b> : ce que l’utilisateur voit et touche.</p>
+  <div class="callout step" data-g="2">React utilise le <b>JavaScript déjà vu</b> pour Node. Seule idée nouvelle : <b>décrire l’écran</b> et le <b>redessiner</b> quand les données changent.</div>
+  <aside class="notes">Le plus gros risque : le mot « React » fait peur. Rassurez : on voit une page, un bouton, une mémoire. Les composants, listes et formulaires viendront dans les séances suivantes. Aujourd’hui on lit un seul fichier, App.jsx, et on comprend pourquoi il est là.</aside>
+</section>
+
+<section class="slide" data-ch="6" data-chname="React : l’étage qui affiche">
+  <h2 class="title">Notion 1 · Rappel : une page web, ce sont des balises</h2>
+  <div class="split even" style="align-items:center">
+    <pre class="code free" style="font-size:33px;line-height:1.6;margin:0">&lt;main&gt;
+  &lt;h1&gt;Mon titre&lt;/h1&gt;
+  &lt;button&gt;Cliquer&lt;/button&gt;
+  &lt;p&gt;Un paragraphe&lt;/p&gt;
+&lt;/main&gt;</pre>
+    <div class="col" style="gap:22px">
+      <ul class="lst sm">
+        <li class="step" data-g="1">Une <b>balise</b> s’ouvre <span class="mono">&lt;h1&gt;</span> et se ferme <span class="mono">&lt;/h1&gt;</span>.</li>
+        <li class="step" data-g="2">Les balises sont <b>imbriquées</b> comme des boîtes.</li>
+        <li class="step" data-g="3"><span class="mono">h1</span> titre · <span class="mono">button</span> bouton · <span class="mono">p</span> paragraphe.</li>
+      </ul>
+      <div class="panel step" data-g="4" style="padding:20px 28px">
+        <div class="mock" style="box-shadow:none"><div class="mp" style="padding:14px 22px"><h3 style="font-size:30px;margin:0 0 6px">Mon titre</h3><span class="mb" style="font-size:24px;padding:4px 16px">Cliquer</span><p style="margin:8px 0 0;font-size:24px">Un paragraphe</p></div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">Les étudiants ne connaissent peut-être pas le HTML. C’est le langage des pages web : des balises imbriquées. Ne dépassez pas ces trois balises. À droite : ce que le navigateur dessine avec ce code. React réutilise exactement cette écriture.</aside>
+</section>
+
+<section class="slide" data-ch="6" data-chname="React : l’étage qui affiche">
+  <h2 class="title">Notion 2 · JSX : du HTML dans du JavaScript</h2>
+  <div class="nrows sm t-react">
+    <div class="nrow step" data-g="1"><div class="nc">&lt;h1&gt;Bonjour&lt;/h1&gt;</div><div class="eq">=</div><div class="nf">Dans un fichier React, on écrit les balises <b>directement</b> dans le JavaScript. On appelle cela le <b>JSX</b>.</div></div>
+    <div class="nrow step" data-g="2"><div class="nc">&lt;p&gt;{reponse.message}&lt;/p&gt;</div><div class="eq">=</div><div class="nf">Les <b>accolades { }</b> disent : « ici, <b>insère une valeur</b> JavaScript ». Ici, le message reçu.</div></div>
+    <div class="nrow step" data-g="3"><div class="nc">{reponse &amp;&amp; &lt;p&gt;…&lt;/p&gt;}</div><div class="eq">=</div><div class="nf">« <b>Si</b> <span class="mono">reponse</span> existe, <b>alors</b> affiche ce paragraphe. » Sinon, rien.</div></div>
+  </div>
+  <aside class="notes">Le JSX est le seul vrai concept nouveau de la syntaxe React. Les accolades servent de « trou » dans lequel on met une valeur JavaScript. Le && est un « si… alors » : très utilisé pour n’afficher un morceau d’écran que s’il y a des données.</aside>
+</section>
+
+<section class="slide" data-ch="6" data-chname="React : l’étage qui affiche">
+  <h2 class="title">Notion 3 · Un composant : une fonction qui retourne un écran</h2>
+  <div class="split even" style="align-items:center">
+    <pre class="code free t-react" style="font-size:31px;line-height:1.6;border-top:14px solid var(--tc);margin:0"><span class="k">import</span> { useState } <span class="k">from</span> <span class="y">'react'</span>;
+
+<span class="k">export default function</span> App() {
+  <span class="k">return</span> (
+    &lt;h1&gt;Bonjour&lt;/h1&gt;
+  );
+}</pre>
+    <ol class="num" style="gap:22px;font-size:32px">
+      <li class="step" data-g="1"><span><span class="mono">function App()</span> = un <b>composant</b> : une fonction qui <b>retourne ce qu’on voit</b> à l’écran.</span></li>
+      <li class="step" data-g="2"><span>Son nom commence par une <b>majuscule</b> : <span class="mono">App</span>.</span></li>
+      <li class="step" data-g="3"><span><span class="mono">import … from 'react'</span> : aller chercher un outil. <span class="adm">À admettre</span></span></li>
+    </ol>
+  </div>
+  <div class="callout step" data-g="4">Plus tard, une application aura <b>des dizaines de composants</b> : un par morceau d’écran (un bouton, une carte, une liste).</div>
+  <aside class="notes">Reliez à Python : une fonction, mais au lieu de renvoyer un dictionnaire elle renvoie un morceau d’écran. Aujourd’hui un seul composant, App. Les composants multiples seront vus à partir de la séance 4.</aside>
+</section>
+
+<section class="slide" data-ch="6" data-chname="React : l’étage qui affiche">
+  <h2 class="title">Notion 4 · La mémoire : useState</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Comprendre pourquoi l’écran change tout seul quand les données changent.</div>
+    <div class="panel"><span class="tag">Observer</span>L’ordre : clic, mémoire modifiée, écran redessiné.</div>
+    <div class="panel"><span class="tag">À essayer</span>Cliquez sur le bouton de la maquette et regardez la mémoire.</div>
+  </div>
+  <div class="gate step"><div id="c-state"></div></div>
+  <aside class="notes">Pas de question : démonstration pas à pas. Idée à faire passer : on ne dessine jamais l’écran à la main. On change la mémoire avec setReponse, et React redessine pour nous. La ligne const [reponse, setReponse] = useState(null) se lit : reponse est la valeur mémorisée (au départ rien), setReponse est la fonction pour la changer.</aside>
+</section>
+
+<section class="slide" data-ch="6" data-chname="React : l’étage qui affiche">
+  <h2 class="title">Notion 5 · Réagir à un clic et appeler Node</h2>
+  <div class="nrows sm t-react">
+    <div class="nrow step" data-g="1"><div class="nc">&lt;button onClick={appeler}&gt;
+  Appeler le serveur
+&lt;/button&gt;</div><div class="eq">=</div><div class="nf">« Au <b>clic</b>, exécute la fonction <span class="mono">appeler</span>. » On écrit <span class="mono">onClick</span>, avec un C majuscule.</div></div>
+    <div class="nrow step" data-g="2"><div class="nc"><span class="k">const</span> r = <span class="k">await</span> fetch(<span class="y">'/api/hello'</span>);</div><div class="eq">=</div><div class="nf">Le même <span class="mono">fetch</span> que Node : <b>poser une question</b>. On appelle <b>Node</b> (adresse <span class="mono">/api/hello</span>), jamais Python.</div></div>
+  </div>
+  <div class="callout step" data-g="3">Pas de numéro de porte dans <span class="mono">/api/hello</span> : le fichier <span class="mono">vite.config.js</span> <b>redirige</b> tout ce qui commence par <span class="mono">/api</span> vers Node (porte 3000).</div>
+  <aside class="notes">Le fetch de React est identique à celui de Node : c’est le même langage. La différence : React tourne dans le navigateur. Le proxy de Vite évite à React de connaître l’adresse de Node : il redirige /api vers la porte 3000. C’est aussi ce qui garantit que React ne parle jamais directement à Python.</aside>
+</section>
+
+<section class="slide" data-ch="6" data-chname="React : l’étage qui affiche">
+  <h2 class="title">Le fichier App.jsx, zone par zone</h2>
+  <div class="zsplit">
+    <div class="zcode" style="font-size:23px">
+      <div class="cap">App.jsx</div>
+      <div class="zn z1"><span class="zb">1</span><span class="k">import</span> { useState } <span class="k">from</span> <span class="y">'react'</span>;
+<span class="k">export default function</span> App() {</div>
+      <div class="zn z2"><span class="zb">2</span>  <span class="k">const</span> [reponse, setReponse] = useState(<span class="y">null</span>);</div>
+      <div class="zn z3"><span class="zb">3</span>  <span class="k">async function</span> appeler() {
+    <span class="k">const</span> r = <span class="k">await</span> fetch(<span class="y">'/api/hello'</span>);
+    setReponse(<span class="k">await</span> r.json());
+  }</div>
+      <div class="zn z4"><span class="zb">4</span>  <span class="k">return</span> (&lt;main&gt;
+    &lt;h1&gt;Une application, trois programmes&lt;/h1&gt;
+    &lt;button onClick={appeler}&gt;Appeler le serveur&lt;/button&gt;
+    {reponse &amp;&amp; &lt;p&gt;Réponse reçue : {reponse.message}&lt;/p&gt;}
+  &lt;/main&gt;);
+}</div>
+    </div>
+    <div class="zleg">
+      <div class="it z1 step" data-g="1"><i>1</i><span><b>Importer</b> l’outil de mémoire et déclarer le composant <span class="mono">App</span>.</span></div>
+      <div class="it z2 step" data-g="2"><i>2</i><span><b>La mémoire</b> : la réponse reçue, vide au départ.</span></div>
+      <div class="it z3 step" data-g="3"><i>3</i><span><b>L’action :</b> demander à Node, ranger la réponse en mémoire.</span></div>
+      <div class="it z4 step" data-g="4"><i>4</i><span><b>L’écran :</b> le titre, le bouton, et le message s’il y en a un.</span></div>
+    </div>
+  </div>
+  <div class="zwhy step" data-g="5"><b>Pourquoi ce fichier existe :</b> c’est <b>tout l’affichage</b>. Le vrai fichier ajoute la gestion d’erreur et le dessin des trois boîtes. C’est le seul fichier React que vous remplacez.</div>
+  <aside class="notes">Version abrégée. Quatre zones, quatre notions déjà vues. Zone 2 + zone 3 + zone 4 forment la boucle : la mémoire change (3), l’écran suit (4). Dans le TP, les étudiants copient la version complète dans App.jsx, qui a été créé par Vite avec un contenu d’exemple.</aside>
+</section>
+
+<section class="slide" data-ch="6" data-chname="React : l’étage qui affiche">
+  <h2 class="title">Si je change cette ligne… (React)</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Voir que l’écran suit le code, sans rien relancer.</div>
+    <div class="panel"><span class="tag">Observer</span>L’écran à droite change <b>pendant</b> que vous tapez.</div>
+    <div class="panel"><span class="tag">À essayer</span>Changez le titre et le texte du bouton, puis cliquez sur le bouton.</div>
+  </div>
+  <div class="gate step"><div id="c-lab-react"></div></div>
+  <aside class="notes">Pas de question. Faites remarquer que rien n’a été relancé : l’écran se met à jour en direct. C’est un comportement de React avec Vite, vu à la diapositive suivante : à la différence de Python et de Node, un fichier React enregistré met l’écran à jour sans relance.</aside>
+</section>
+
+<section class="slide" data-ch="6" data-chname="React : l’étage qui affiche">
+  <h2 class="title">Les fichiers d’un projet React (Vite)</h2>
+  <div class="ftreewrap">
+    <div class="ftree t-react">
+      <div class="fl dir"><span class="nm">web-react/</span></div>
+      <div class="fl i1 never"><span class="nm">index.html</span><small>la page de départ</small></div>
+      <div class="fl i1 dir"><span class="nm">src/</span></div>
+      <div class="fl i2 never"><span class="nm">main.jsx</span><small>démarre React</small></div>
+      <div class="fl i2 touch"><span class="nm">App.jsx</span><small>le seul que vous remplacez</small></div>
+      <div class="fl i1 touch"><span class="nm">vite.config.js</span><small>on y ajoute le proxy</small></div>
+      <div class="fl i1 read"><span class="nm">package.json</span><small>écrit par npm</small></div>
+      <div class="fl i1 dir never"><span class="nm">node_modules/</span><small>jamais touché</small></div>
+    </div>
+    <div class="fleg">
+      <div class="lg touch"><span>VOUS</span><div><b>App.jsx</b> : l’écran. <b>vite.config.js</b> : le proxy <span class="mono">/api</span> vers Node.</div></div>
+      <div class="lg never"><span>JAMAIS</span><div><b>index.html</b>, <b>main.jsx</b>, <b>node_modules</b>.</div></div>
+      <div class="lg read"><span>CRÉÉS</span><div>Tous ces fichiers sont <b>générés par Vite</b> quand on crée le projet : on n’écrit rien depuis zéro.</div></div>
+    </div>
+  </div>
+  <aside class="notes">Vite est l’outil qui fabrique le projet React et qui le fait tourner sur la porte 5173. Il génère aussi des fichiers de style et d’exemple que l’on ignore. Insistez : un projet React contient beaucoup de fichiers, on n’en touche que deux.</aside>
+</section>
+
+<section class="slide" data-ch="6" data-chname="React : l’étage qui affiche">
+  <h2 class="title">Modifier un fichier : que faut-il faire ?</h2>
+  <table class="tbl" style="font-size:34px">
+    <tr><th>Étage</th><th>Après avoir enregistré le fichier…</th></tr>
+    <tr class="step" data-g="1"><td class="acc">Python <span class="small">(app.py)</span></td><td><b>Ctrl + C</b>, puis relancer <span class="mono">python app.py</span></td></tr>
+    <tr class="step" data-g="2"><td class="acc">Node.js <span class="small">(server.js)</span></td><td><b>Ctrl + C</b>, puis relancer <span class="mono">node server.js</span></td></tr>
+    <tr class="step" data-g="3"><td class="acc">React <span class="small">(App.jsx)</span></td><td><b>Rien.</b> L’écran se met à jour tout seul à l’enregistrement.</td></tr>
+  </table>
+  <div class="callout step" data-g="4"><b>Pourquoi cette différence ?</b> Python et Node lisent leur fichier <b>une seule fois, au démarrage</b>. Vite, lui, <b>surveille</b> les fichiers React et rafraîchit la page.</div>
+  <aside class="notes">Source d’erreur numéro un du TP : « j’ai modifié mais rien ne change » — il faut relancer Python ou Node. Une astuce : si on change le code mais que le résultat ne bouge pas, la première question est « ai-je relancé ? ».</aside>
+</section>
+
+<!-- ============ Chapitre 7 : Ce que vous allez construire ============ -->
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">7</div>
+  <div class="eyebrow">Chapitre 7</div>
+  <h2>Ce que vous allez construire</h2>
+  <div class="q">Le <b>TP</b> : vous allez faire tourner les trois étages, <b>chez vous</b>, à votre rythme.</div>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Ce que vous allez construire">
+  <h2 class="title">Le résultat à la fin du TP</h2>
+  <div class="split even" style="align-items:start">
+    <div class="mock">
+      <div class="mu"><i></i><i></i><i></i> localhost:5173</div>
+      <div class="mp">
+        <h3>Une application, trois programmes</h3>
+        <span class="mb">Appeler le serveur</span>
+        <p style="margin:16px 0 4px"><b>Réponse reçue : Bonjour depuis Python</b></p>
+        <div class="chain"><span class="b t-react">React</span><span class="a">→</span><span class="b t-node">node</span><span class="a">→</span><span class="b t-python">python</span></div>
+        <pre>{
+  <span class="y">"message"</span>: <span class="y">"Bonjour depuis Python"</span>,
+  <span class="y">"tier"</span>: <span class="y">"python"</span>,
+  <span class="y">"relayedBy"</span>: <span class="y">"node"</span>
+}</pre>
+      </div>
+    </div>
+    <div class="col" style="gap:24px">
+      <div class="check step" data-g="1"><b>Une page web</b> sur la porte 5173, avec un bouton.</div>
+      <div class="check step" data-g="2"><b>Un clic</b> traverse React, Node et Python, puis revient.</div>
+      <div class="check step" data-g="3"><b>Trois terminaux</b> ouverts en même temps, un par étage.</div>
+      <div class="callout step" data-g="4">C’est ce résultat que vous <b>capturerez</b> et apporterez à la séance 2.</div>
+    </div>
+  </div>
+  <aside class="notes">C’est la maquette de la page finale : le bouton, le message reçu, les trois boîtes colorées qui montrent le chemin, et le JSON reçu. Les étudiants doivent pouvoir se représenter l’objectif avant de commencer. Les noms exacts des champs sont ceux de la réponse de Python complétée par Node.</aside>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Ce que vous allez construire">
+  <h2 class="title">Le projet à la fin du TP</h2>
+  <div class="ftreewrap">
+    <div class="ftree">
+      <div class="fl dir"><span class="nm">seance1/</span></div>
+      <div class="fl i1 read t-python" style="outline:3px solid #D9A400"><span class="nm">app.py</span><small>étage 3 · Python · 8000</small></div>
+      <div class="fl i1 read"><span class="nm">doctor.py</span><small>vérification</small></div>
+      <div class="fl i1 dir"><span class="nm">api-node/</span><small style="background:#3E9B3E;color:#06223F">étage 2 · Node · 3000</small></div>
+      <div class="fl i2"><span class="nm">server.js</span></div>
+      <div class="fl i1 dir"><span class="nm">web-react/</span><small style="background:#1D8FC4;color:#06223F">étage 1 · React · 5173</small></div>
+      <div class="fl i2"><span class="nm">src/App.jsx</span></div>
+      <div class="fl i2"><span class="nm">vite.config.js</span></div>
+    </div>
+    <div class="fleg">
+      <div class="lg read"><span>FOURNIS</span><div><b>app.py</b> et <b>doctor.py</b> : vous les téléchargez.</div></div>
+      <div class="lg touch"><span>CRÉÉS</span><div><b>api-node</b> et <b>web-react</b> : vous les créez avec des commandes guidées.</div></div>
+      <div class="lg never"><span>CHAQUE ÉTAGE</span><div>a <b>son dossier</b>, <b>son terminal</b> et <b>sa porte</b>.</div></div>
+    </div>
+  </div>
+  <aside class="notes">Rien n’est fourni sauf app.py et doctor.py. Les deux autres dossiers sont créés par les étudiants avec les commandes du TP (npm init, npm install, npm create vite). Cela évite le « zip magique » : ils voient comment un projet naît.</aside>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Ce que vous allez construire">
+  <h2 class="title">Les parties du TP</h2>
+  <div class="road">
+    <div class="st"><div class="n">Partie 0</div><h3>Préparer</h3><div>Télécharger les fichiers, lancer <span class="mono">doctor.py</span>.</div><div class="res">Tout est prêt</div></div>
+    <div class="st t-python" style="--tc:var(--t-python)"><div class="n">Partie 1</div><h3>Python</h3><div>Lancer <span class="mono">app.py</span>, lire la réponse.</div><div class="res">JSON sur le port 8000</div></div>
+    <div class="st t-node" style="--tc:var(--t-node)"><div class="n">Partie 2</div><h3>Node.js</h3><div>Créer le projet, installer Express, lancer.</div><div class="res">JSON sur le port 3000</div></div>
+    <div class="st t-react" style="--tc:var(--t-react)"><div class="n">Partie 3</div><h3>React</h3><div>Créer le projet Vite, le relier à Node.</div><div class="res">La page avec le bouton</div></div>
+    <div class="st"><div class="n">Partie 4 et 5</div><h3>Modifier, casser</h3><div>Changer un message, éteindre un étage.</div><div class="res">Les erreurs lues</div></div>
+  </div>
+  <div class="callout step" data-g="1">Pour chaque partie, le TP donne <b>les commandes, le code à copier, une explication ligne par ligne</b> et un cadre <b>« Vous devez voir… »</b>.</div>
+  <aside class="notes">Cette feuille de route est un résumé : le détail des commandes et du code est exclusivement dans la page du TP. Les parties correspondent aux trois mini-cours : Python, Node, React. La partie 5 reprend « modifier » (relancer Python et voir le changement dans React) et « casser » (éteindre un étage, lire le message). La numérotation exacte suit celle de la page du TP.</aside>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Ce que vous allez construire">
+  <h2 class="title">Comment s’y prendre</h2>
+  <div class="big3">
+    <div class="c step" data-g="1"><div class="n">1</div><h3>Dans l’ordre</h3>Suivez les parties l’une après l’autre. Chacune prépare la suivante.</div>
+    <div class="c step" data-g="2"><div class="n">2</div><h3>Vérifier à chaque cadre</h3>À la fin de chaque partie, un cadre vert « <b>Vous devez voir</b> ». Si vous ne le voyez pas, <b>ne continuez pas</b>.</div>
+    <div class="c step" data-g="3"><div class="n">3</div><h3>Ne pas rester bloqué</h3>Notez où vous en êtes (« partie 2, étape 2.3 ») et le message d’erreur. Vous pouvez <b>finir chez vous</b>.</div>
+  </div>
+  <div class="keep step" data-g="4">Pas de panique : le <b>début de la séance 2</b> sert à régler les soucis de lancement. L’important est d’arriver avec un message d’erreur précis.</div>
+  <aside class="notes">Présentez le TP comme un tutoriel : on exécute et on comprend, on ne conçoit pas encore. Si le temps presse, ils terminent chez eux. Un étudiant qui annonce « je suis à l’étape 3.2 et j’ai tel message » est plus facile à aider qu’un « ça marche pas ».</aside>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Ce que vous allez construire">
+  <h2 class="title">À apporter à la séance 2</h2>
+  <div class="split even" style="align-items:start">
+    <div class="col" style="gap:26px">
+      <div class="def" data-t="Preuve de lancement">Une <b>capture d’écran</b> de la page React qui <b>fonctionne</b> : le message reçu et les trois boîtes allumées.</div>
+      <div class="callout step" data-g="1">Si vous n’y êtes pas arrivé : apportez <b>le dernier message d’erreur</b> et dites <b>à quelle étape</b> vous vous êtes arrêté.</div>
+    </div>
+    <div class="col" style="gap:22px">
+      <div class="panel step" data-g="2"><span class="tag">Début de la séance 2</span><br><b>Clinique de lancement</b> : on règle ensemble les soucis d’installation, et on vérifie que les trois applications démarrent chez chacun.</div>
+      <div class="panel tint step" data-g="3">Ensuite, les <b>questions orales</b> sur la séance 1, puis le premier graphe.</div>
+    </div>
+  </div>
+  <aside class="notes">Annoncez clairement l’organisation de la séance 2 : d’abord la clinique de lancement, puis les questions orales, puis le contenu nouveau. Les étudiants n’ont ainsi pas à avoir « tout réussi » : seulement à avoir essayé et noté ce qui bloque.</aside>
+</section>
+
+<!-- ============ Chapitre 8 : Bilan ============ -->
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">8</div>
+  <div class="eyebrow">Chapitre 8</div>
+  <h2>Bilan</h2>
+  <div class="q">Qu’est-ce que vous <b>savez expliquer</b> à quelqu’un d’autre ?</div>
+</section>
+
+<section class="slide" data-ch="8" data-chname="Bilan">
+  <h2 class="title">Trois questions pour vérifier</h2>
+  <div class="grid3" style="align-items:start;gap:24px">
+    <div id="c-q1"></div>
+    <div id="c-q2"></div>
+    <div id="c-q3"></div>
+  </div>
+  <aside class="notes">Laissez les étudiants répondre à voix haute avant de cliquer. Si la classe se trompe sur la 3, revenez à la diapositive « Modifier un fichier : que faut-il faire ? ».</aside>
+</section>
+
+<section class="slide" data-ch="8" data-chname="Bilan">
+  <h2 class="title">Ce qu’il faut retenir</h2>
+  <ul class="lst" style="gap:18px;font-size:34px">
+    <li class="step" data-g="1">Une application web = <b>trois programmes</b> : React affiche, Node.js transmet, Python calcule.</li>
+    <li class="step" data-g="2">Chaque étage a <b>son fichier</b>, <b>son terminal</b> et <b>sa porte</b> : <span class="mono">App.jsx</span> 5173, <span class="mono">server.js</span> 3000, <span class="mono">app.py</span> 8000.</li>
+    <li class="step" data-g="3">Une <b>route</b> associe une adresse à une fonction, en Python comme en Node.</li>
+    <li class="step" data-g="4"><span class="mono">fetch</span> <b>pose une question</b> à un autre programme, <span class="mono">await</span> attend la réponse.</li>
+    <li class="step" data-g="5">Python et Node <b>se relancent</b> après modification, React <b>se met à jour seul</b>.</li>
+    <li class="step" data-g="6">Une erreur dit <b>où chercher</b> : le fautif est souvent l’étage <b>derrière</b> celui qui se plaint.</li>
+  </ul>
+  <aside class="notes">Faites répéter chaque point par un étudiant différent avant de passer au suivant.</aside>
+</section>
+
+<section class="slide" data-ch="8" data-chname="Bilan">
+  <h2 class="title">Travail à la maison : le TP</h2>
+  <ol class="num" style="gap:26px;font-size:36px">
+    <li class="step" data-g="1"><span>Ouvrez la <b>page du TP 1</b> et suivez-la <b>dans l’ordre</b>, partie par partie.</span></li>
+    <li class="step" data-g="2"><span>Pour chaque partie, <b>vérifiez</b> le cadre « Vous devez voir ».</span></li>
+    <li class="step" data-g="3"><span>Si vous êtes bloqué, notez <b>l’étape</b> et <b>le message d’erreur exact</b>.</span></li>
+    <li class="step" data-g="4"><span>Prenez une <b>capture d’écran</b> de la page React qui fonctionne.</span></li>
+    <li class="step" data-g="5"><span><b>Redessinez de mémoire</b> le schéma des trois étages.</span></li>
+  </ol>
+  <div class="callout step" data-g="6">Début de la séance 2 : <b>clinique de lancement</b>, puis <b>questions orales</b>. Environ deux heures de travail au total.</div>
+  <aside class="notes">Précisez que l’oral n’est pas un piège : il vérifie qu’on a compris, pas qu’on a une réponse parfaite. Expliquez avec vos propres mots est la consigne centrale. Rappelez l’adresse de la page du TP (page d’accueil du cours).</aside>
+</section>
+

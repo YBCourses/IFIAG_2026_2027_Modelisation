@@ -1,0 +1,562 @@
+<section class="slide cover">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG, École de Formation Professionnelle"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM, partenaire de l’IFIAG"></div>
+  <div class="eyebrow">Modélisation par les graphes · Node.js · React</div>
+  <h1>Trois programmes, une application</h1>
+  <div class="sub2">Séance 1 · Comprendre et installer</div>
+  <div class="who"><b>Yassine Ben-Aboud</b><br><span>IFIAG · CNAM · Année universitaire 2026–2027</span></div>
+  <aside class="notes">Accueil. Pas de contrôle de devoirs aujourd’hui : c’est la première séance. Demandez qui a déjà installé Python, Node.js ou VS Code (mains levées) pour savoir où en est la classe. Annoncez la couleur : aujourd’hui on n’écrit pas de code et il n’y a pas un seul graphe. On construit la machine qui servira toute l’année.</aside>
+</section>
+
+<section class="slide" data-ch="•" data-chname="Bienvenue">
+  <h2 class="title">Ce que vous saurez faire à la fin du cours</h2>
+  <div class="split">
+    <div class="col" style="gap:30px">
+      <p class="lead">Une <b>application web</b> qui trouve le meilleur itinéraire dans un réseau de villes.</p>
+      <div class="step" data-g="1"><p class="txt">Vous cliquez sur deux villes. L’application calcule le trajet le plus court et le <b>dessine</b>.</p></div>
+      <div class="step callout warn" data-g="2"><b>Pas de graphe aujourd’hui.</b> D’abord la machine : sans elle, rien de ce qui suit ne tourne.</div>
+    </div>
+    <div class="panel net" style="padding:24px">
+      <svg viewBox="0 0 800 580" width="100%" role="img" aria-label="Réseau de villes marocaines avec un trajet mis en évidence">
+        <g stroke-width="5" fill="none" style="stroke:var(--line)">
+          <path d="M230 90 L270 210"/><path d="M270 210 L590 150"/><path d="M270 210 L240 340"/><path d="M240 340 L590 150"/><path d="M240 340 L400 480"/><path d="M590 150 L400 480"/><path d="M400 480 L170 500"/>
+        </g>
+        <g stroke-width="10" fill="none" stroke-linecap="round" class="step" data-g="1" style="stroke:var(--orange)">
+          <path d="M230 90 L270 210"/><path d="M270 210 L240 340"/><path d="M240 340 L400 480"/><path d="M400 480 L170 500"/>
+        </g>
+        <g font-size="25" font-weight="700" text-anchor="middle" style="fill:var(--muted);paint-order:stroke;stroke:var(--surface);stroke-width:9px;stroke-linejoin:round">
+          <text x="228" y="162" style="fill:var(--muted)">250</text><text x="430" y="162" style="fill:var(--muted)">200</text><text x="236" y="285" style="fill:var(--muted)">90</text><text x="402" y="262" style="fill:var(--muted)">290</text><text x="300" y="430" style="fill:var(--muted)">240</text><text x="520" y="330" style="fill:var(--muted)">480</text><text x="285" y="520" style="fill:var(--muted)">270</text>
+        </g>
+        <g font-size="28" font-weight="800" text-anchor="middle" style="fill:var(--head);paint-order:stroke;stroke:var(--surface);stroke-width:9px;stroke-linejoin:round">
+          <circle cx="230" cy="90" r="26" style="fill:var(--accent)"/><text x="230" y="48" style="fill:var(--head)">Tanger</text>
+          <circle cx="270" cy="210" r="26" style="fill:var(--accent)"/><text x="350" y="225" font-size="26" style="fill:var(--head)">Rabat</text>
+          <circle cx="590" cy="150" r="26" style="fill:var(--accent)"/><text x="590" y="108" style="fill:var(--head)">Fès</text>
+          <circle cx="240" cy="340" r="26" style="fill:var(--accent)"/><text x="120" y="350" font-size="26" style="fill:var(--head)">Casablanca</text>
+          <circle cx="400" cy="480" r="26" style="fill:var(--accent)"/><text x="480" y="525" style="fill:var(--head)">Marrakech</text>
+          <circle cx="170" cy="500" r="26" style="fill:var(--accent)"/><text x="170" y="560" font-size="26" style="fill:var(--head)">Agadir</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <aside class="notes">Montrez le but final : un réseau de villes, des distances, un trajet le plus court. Ne détaillez rien : on y reviendra à partir de la séance 2. L’idée est de donner du sens aux séances d’outils qui suivent.</aside>
+</section>
+
+<section class="slide" data-ch="•" data-chname="Bienvenue">
+  <h2 class="title">Le but d’aujourd’hui</h2>
+  <div class="split even" style="align-items:start">
+    <ol class="num" style="gap:34px;font-size:40px">
+      <li>Comprendre pourquoi une application web est faite de <b>trois programmes</b></li>
+      <li>Installer les <b>outils</b> sur votre ordinateur</li>
+      <li>Faire tourner les trois programmes et les voir <b>se parler</b></li>
+    </ol>
+    <div class="col" style="gap:28px">
+      <div class="callout">Vous n’écrivez <b>pas de code</b> aujourd’hui. Vous <b>lancez</b>, vous <b>observez</b>, vous <b>cassez</b>, vous <b>réparez</b>.</div>
+      <p class="txt muted">Chaque mot technique est expliqué <b>au moment où vous en avez besoin</b>, jamais avant. Si un mot vous échappe, levez la main : c’est justement ce qu’il faut expliquer.</p>
+    </div>
+  </div>
+  <aside class="notes">Insistez sur la posture : poser des questions est attendu. Dites que personne ne doit rester bloqué en silence : une installation qui échoue est normale, on la répare ensemble.</aside>
+</section>
+
+<section class="slide" data-ch="•" data-chname="Bienvenue">
+  <h2 class="title">Comment se déroule chaque séance</h2>
+  <div class="flowrow">
+    <div class="c"><b class="n">1</b><b>Questions orales</b>sur le travail à la maison</div>
+    <div class="c"><b class="n">2</b><b>Un problème réel</b>et son intuition, en simulation</div>
+    <div class="c"><b class="n">3</b><b>L’idée technique du jour</b>une seule à la fois</div>
+    <div class="c hot"><b class="n">4</b><b>TP guidé</b>mettre à jour, lancer, tester</div>
+    <div class="c"><b class="n">5</b><b>Bilan</b>et travail à la maison</div>
+  </div>
+  <div class="callout step" data-g="1">Au début de la séance 2, nous <b>réglons les soucis de lancement</b> du TP, puis je vous <b>interroge à l’oral</b> sur la séance 1. Comprendre compte plus que réussir à copier.</div>
+  <aside class="notes">Les durées sont celles d’une séance normale de 2 h. Aujourd’hui le rythme est différent : plus de temps pour l’installation. Annoncez clairement l’oral du début de la séance 2.</aside>
+</section>
+
+<section class="slide" data-ch="•" data-chname="Bienvenue">
+  <h2 class="title">Le plan d’aujourd’hui</h2>
+  <div class="plan six">
+    <div class="p"><div class="dot"></div><div class="panel"><div class="t">Partie 1</div><h3>Une application, trois programmes</h3>Client, serveur, requête, réponse</div></div>
+    <div class="p"><div class="dot"></div><div class="panel"><div class="t">Partie 2</div><h3>Comment ils se parlent</h3>HTTP, adresses, ports, JSON, API</div></div>
+    <div class="p"><div class="dot"></div><div class="panel"><div class="t">Partie 3</div><h3>Préparer l’ordinateur</h3>Outils, terminal, vérification</div></div>
+    <div class="p"><div class="dot"></div><div class="panel"><div class="t">Partie 4</div><h3>Python, Node, React</h3>Les bases de chaque étage</div></div>
+    <div class="p"><div class="dot"></div><div class="panel"><div class="t">Partie 5</div><h3>Ce que vous allez construire</h3>Le résultat attendu</div></div>
+    <div class="p"><div class="dot"></div><div class="panel"><div class="t">Partie 6</div><h3>Le TP</h3>Lancer les trois étages</div></div>
+  </div>
+  <div class="callout">Le TP vient <b>à la fin</b>. Ce qui n’est pas terminé en séance se termine <b>à la maison</b>.</div>
+  <aside class="notes">Présenter le fil de la séance : d’abord comprendre (parties 1 à 5), ensuite faire (le TP). Les parties 1 à 5 sont du cours ; le TP est un sujet à part, sur la page du cours, que les étudiants suivent seuls. Si le temps manque, ils le terminent chez eux et la séance 2 commence par régler les soucis de lancement.</aside>
+</section>
+
+<!-- ============ Chapitre 1 ============ -->
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">1</div>
+  <div class="eyebrow">Chapitre 1</div>
+  <h2>Une application, trois programmes</h2>
+  <div class="q">Quand vous utilisez une application web, <b>où est le programme</b> ?</div>
+</section>
+
+<section class="slide" data-ch="1" data-chname="Une application, trois programmes">
+  <h2 class="title">Où sont vos photos ?</h2>
+  <div class="split even" style="align-items:start">
+    <div class="col" style="gap:28px">
+      <p class="lead">Vous ouvrez Instagram sur votre téléphone. Vos photos apparaissent.</p>
+      <p class="lead"><b>Où sont-elles stockées ?</b></p>
+      <div class="callout">Pensez-y trente secondes, puis cliquez.</div>
+    </div>
+    <div class="col" style="gap:26px">
+      <div class="step panel" data-g="1"><span class="tag">Réponse</span><br>Pas sur votre téléphone. Elles sont sur des <b>ordinateurs lointains</b> : on les appelle des <span class="kw">serveurs</span>.</div>
+      <div class="step panel tint" data-g="2">Il y a donc <b>au moins deux programmes</b> : celui de votre téléphone, et celui qui tourne là-bas.</div>
+    </div>
+  </div>
+  <aside class="notes">Laissez les étudiants répondre à voix haute avant de cliquer. Les réponses typiques : « dans le cloud », « chez Instagram ». Reformulez : le cloud, ce sont des ordinateurs. La vraie révélation : l’application que vous voyez n’est que la partie visible.</aside>
+</section>
+
+<section class="slide" data-ch="1" data-chname="Une application, trois programmes">
+  <h2 class="title">Client et serveur</h2>
+  <div class="cs">
+    <div class="csbox"><b>Le client</b>celui qui <span class="acc">demande</span><br><span class="small">votre téléphone, votre navigateur</span></div>
+    <div class="csmid"><div class="a1">demande →</div><div class="ln"></div><div class="ln o"></div><div class="a2">← réponse</div></div>
+    <div class="csbox"><b>Le serveur</b>celui qui <span class="acc">répond</span><br><span class="small">un programme qui attend les demandes</span></div>
+  </div>
+  <div class="callout step" data-g="1">Un serveur n’est pas forcément une grosse machine : c’est <b>un programme qui attend qu’on lui demande quelque chose</b>. Dans ce cours, vous ferez tourner le client <b>et</b> les serveurs sur votre propre ordinateur.</div>
+  <aside class="notes">Point clé à répéter : serveur = rôle, pas matériel. On va démystifier : un serveur, c’est juste un programme qu’on lance dans un terminal.</aside>
+</section>
+
+<section class="slide" data-ch="1" data-chname="Une application, trois programmes">
+  <h2 class="title">L’analogie du restaurant</h2>
+  <div class="tiers" style="gap:26px">
+    <div class="rolecol t-react"><div class="k">La salle</div><h3>Le client voit la carte</h3>Il regarde, il choisit, il passe commande. Il ne voit jamais la cuisine.<div class="eq">= React</div></div>
+    <div class="rolecol t-node"><div class="k">Le serveur</div><h3>Il prend la commande</h3>Il vérifie qu’elle a du sens, la transmet en cuisine, rapporte le plat.<div class="eq">= Node.js</div></div>
+    <div class="rolecol t-python"><div class="k">La cuisine</div><h3>Le cuisinier prépare</h3>Il sait faire les plats. C’est lui qui fait le vrai travail.<div class="eq">= Python</div></div>
+  </div>
+  <div class="callout step" data-g="1"><b>Le client ne rentre jamais en cuisine.</b> Il parle au serveur, et le serveur parle à la cuisine.</div>
+  <aside class="notes">C’est l’analogie qui servira toute l’année. Écrivez-la au tableau. Chaque fois qu’un étudiant demande « pourquoi Node ? », ramenez-le au serveur du restaurant. Les couleurs (bleu ciel, vert, jaune) reviennent dans toutes les diapositives.</aside>
+</section>
+
+<section class="slide" data-ch="1" data-chname="Une application, trois programmes">
+  <h2 class="title">Pourquoi trois programmes et pas un seul ?</h2>
+  <div class="big3">
+    <div class="c step" data-g="1"><div class="n">1</div><h3>Un métier chacun</h3>Un programme qui fait une seule chose se comprend et se répare plus facilement.</div>
+    <div class="c step" data-g="2"><div class="n">2</div><h3>On change l’un sans toucher les autres</h3>On peut refaire la salle sans changer la cuisine.</div>
+    <div class="c step" data-g="3"><div class="n">3</div><h3>La cuisine est protégée</h3>Le public ne voit que la salle. Les calculs et les données restent à l’abri.</div>
+  </div>
+  <aside class="notes">Question à poser avant de révéler chaque raison : « Si tout était dans un seul programme, qu’est-ce qui poserait problème ? ». La raison 3 (sécurité) peut rester intuitive à ce stade.</aside>
+</section>
+
+<section class="slide" data-ch="1" data-chname="Une application, trois programmes">
+  <h2 class="title">Nos trois étages</h2>
+  <div class="tiers">
+    <div class="tier3 t-react"><div class="nm">React</div><div class="rl">Ce que l’utilisateur <b>voit</b> et <b>clique</b> : pages, boutons, dessins.</div><div class="lg">langage : JavaScript</div><div class="pt">porte 5173</div></div>
+    <div class="ar">→</div>
+    <div class="tier3 t-node"><div class="nm">Node.js</div><div class="rl">Reçoit les demandes, les <b>vérifie</b>, les <b>transmet</b>.</div><div class="lg">langage : JavaScript</div><div class="pt">porte 3000</div></div>
+    <div class="ar">→</div>
+    <div class="tier3 t-python"><div class="nm">Python</div><div class="rl"><b>Calcule</b> : ce sont les algorithmes de graphes.</div><div class="lg">langage : Python</div><div class="pt">porte 8000</div></div>
+  </div>
+  <div class="callout step" data-g="1">On dit une architecture <b>à trois étages</b> (en anglais : <span class="mono">three tiers</span>). Vous connaissez déjà Python : <b>les graphes resteront en Python</b>.</div>
+  <aside class="notes">Rassurez : les algorithmes de graphes, qui sont le cœur du cours, seront écrits dans un langage que les étudiants connaissent déjà. Node et React seront d’abord lus et modifiés, pas écrits de zéro. Les « portes » seront expliquées dans quelques diapositives : ne vous y attardez pas.</aside>
+</section>
+
+<section class="slide" data-ch="1" data-chname="Une application, trois programmes">
+  <h2 class="title">Un programme ne parle que si on l’interroge</h2>
+  <div class="split even">
+    <div class="col" style="gap:30px">
+      <div class="def" data-t="Requête">Un <span class="kw">message</span> qui <b>demande</b> quelque chose.<br><span class="small">Exemple : « donne-moi le message de bienvenue »</span></div>
+      <div class="def" data-t="Réponse">Le message qui <b>revient</b>, avec ce qu’on a demandé.<br><span class="small">Exemple : « Bonjour depuis Python »</span></div>
+    </div>
+    <div class="col" style="gap:26px">
+      <p class="txt">Il y a <b>toujours</b> une demande, puis <b>toujours</b> une réponse. Jamais l’inverse.</p>
+      <p class="txt">Un serveur n’envoie rien tout seul : il <b>attend</b>.</p>
+      <div class="callout">Prochaine diapositive : suivez <b>un clic</b> à travers les trois programmes.</div>
+    </div>
+  </div>
+  <aside class="notes">Deux mots, deux définitions, avec exemples. Ne dites pas encore « HTTP » ni « API ».</aside>
+</section>
+
+<section class="slide" data-ch="1" data-chname="Une application, trois programmes">
+  <h2 class="title">Démonstration : le voyage d’un clic</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Suivre un clic à travers React, Node.js et Python.</div>
+    <div class="panel"><span class="tag">Observer</span>Qui parle à qui ? Dans quel ordre ? Par où revient la réponse ?</div>
+    <div class="panel"><span class="tag">À essayer</span>Cliquez sur « Étape suivante » pour avancer pas à pas.</div>
+  </div>
+  <div class="gate step"><div id="a-journey"></div></div>
+  <aside class="notes">Faites la démo pas à pas, sans interruption : à chaque étape, lisez la légende et montrez la boîte qui s’allume. Après la démo, demandez : « Pourquoi React ne parle-t-il pas directement à Python ? » Réponse attendue : parce que React ne connaît que Node, qui est le serveur de la salle : il vérifie et transmet.</aside>
+</section>
+
+
+<!-- ============ Chapitre 2 ============ -->
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">2</div>
+  <div class="eyebrow">Chapitre 2</div>
+  <h2>Comment les programmes se parlent</h2>
+  <div class="q">HTTP, adresses, ports, JSON, API : <b>le vocabulaire</b> pour lire n’importe quelle application web.</div>
+</section>
+
+<!-- ---- HTTP ---- -->
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">HTTP : la langue du web</h2>
+  <div class="split even" style="align-items:start">
+    <div class="col" style="gap:26px">
+      <div class="def" data-t="Protocole">Un ensemble de <b>règles de conversation</b> que deux programmes respectent pour se comprendre.</div>
+      <p class="txt step" data-g="1">Comme entre deux personnes : on dit bonjour, on pose <b>une</b> question, l’autre répond, puis on conclut.</p>
+      <div class="callout step" data-g="3"><span class="kw">HTTP</span> signifie <i>HyperText Transfer Protocol</i>. C’est le protocole <b>de tout le web</b>, et celui de nos trois programmes.</div>
+    </div>
+    <div class="col" style="gap:20px">
+      <div class="bx step" data-g="1" style="border-left:12px solid var(--accent)"><h3>Le client demande</h3><span class="mono" style="font-size:30px">« Donne-moi /api/hello »</span></div>
+      <div class="bx step" data-g="2" style="border-left:12px solid var(--orange)"><h3>Le serveur répond</h3><span class="mono" style="font-size:30px">« Voilà : 200 OK, et le contenu »</span></div>
+      <p class="small step" data-g="3">Toujours dans cet ordre : <b>une demande, puis une réponse</b>.</p>
+    </div>
+  </div>
+  <aside class="notes">Introduire le mot « protocole » avec une analogie simple : une conversation polie a des règles. HTTP est juste un accord entre programmes : le format de la demande et le format de la réponse. Ne pas détailler les versions ni le chiffrement (https) ici.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">Une demande HTTP, ligne par ligne</h2>
+  <div class="split even" style="align-items:start">
+    <div class="msgbox big"><span class="step" data-g="1"><span class="v">GET</span> <span class="p">/api/hello</span> <span class="h">HTTP/1.1</span></span>
+<span class="step" data-g="2"><span class="h">Host: localhost:3000</span>
+<span class="h">Accept: application/json</span></span></div>
+    <div class="anno">
+      <div class="it step" data-g="1"><b class="n">1</b><div><b>Le verbe</b> : ce que je veux faire.<br><span class="mono">GET</span> = lire. <span class="mono">POST</span> = envoyer des données.</div></div>
+      <div class="it step" data-g="1"><b class="n">2</b><div><b>Le chemin</b> : sur quelle route.<br><span class="mono">/api/hello</span></div></div>
+      <div class="it step" data-g="2"><b class="n">3</b><div><b>Les en-têtes</b> : des informations autour de la demande. Ici : chez qui, et quel format j’accepte (du JSON).</div></div>
+    </div>
+  </div>
+  <div class="callout step" data-g="3">Aujourd’hui, nous n’utilisons que <b>GET</b> : on demande, on ne modifie rien. <b>POST</b> viendra plus tard, pour envoyer des données au serveur.</div>
+  <aside class="notes">Les trois lignes sont tout ce qu’il faut. Insister : le verbe GET est le verbe « lire ». Le navigateur envoie un GET chaque fois qu’on ouvre une adresse. Les en-têtes sont en fait nombreux, mais on n’en retient que deux idées : de qui et dans quel format.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">Une réponse HTTP, ligne par ligne</h2>
+  <div class="split even" style="align-items:start">
+    <div class="msgbox big"><span class="step" data-g="1"><span class="h">HTTP/1.1</span> <span class="st">200 OK</span></span>
+<span class="step" data-g="2"><span class="h">Content-Type: application/json</span></span>
+
+<span class="step" data-g="3"><span class="j">{ "message": "Bonjour depuis Python",
+  "tier": "python" }</span></span></div>
+    <div class="anno">
+      <div class="it step" data-g="1"><b class="n">1</b><div><b>Le code de statut</b> : est-ce que ça s’est bien passé ?<br><span class="mono">200 OK</span> = oui.</div></div>
+      <div class="it step" data-g="2"><b class="n">2</b><div><b>Le type du contenu</b> : dans quel format arrivent les données. Ici : du JSON.</div></div>
+      <div class="it step" data-g="3"><b class="n">3</b><div><b>Le contenu</b> (le corps) : ce qu’on avait demandé. C’est <b>ça</b> que React affiche.</div></div>
+    </div>
+  </div>
+  <aside class="notes">Même démarche que pour la demande. Le plus important pour la suite : le code de statut (200, 404, 502) et le contenu en JSON. On y reviendra dans deux diapos pour le code et dans le chapitre JSON.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">L’échange complet, en une image</h2>
+  <div class="xch">
+    <div class="side"><b>Navigateur</b>le client<br><span class="small">(React)</span></div>
+    <div class="mid"><div class="a step" data-g="1">GET /api/hello<div class="ln"></div></div><div class="b step" data-g="2"><div class="ln"></div>200 OK + JSON</div></div>
+    <div class="side"><b>Serveur</b>Node.js<br><span class="small">(porte 3000)</span></div>
+  </div>
+  <div class="callout step" data-g="3">Entre Node et Python, <b>c’est le même échange</b> : Node devient le client, Python le serveur. HTTP est la langue des <b>deux</b> conversations.</div>
+  <aside class="notes">Reboucler avec la démo du voyage d’un clic : chaque flèche de cette démo était un échange HTTP de ce type. Il y en a deux dans notre application : React vers Node, puis Node vers Python.</aside>
+</section>
+
+<!-- ---- URL ---- -->
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">Une adresse, quatre morceaux</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Savoir lire une adresse comme <span class="mono" style="font-size:30px">http://localhost:3000/api/hello</span>.</div>
+    <div class="panel"><span class="tag">Observer</span>Le <b>http://</b> annonce la langue. Puis : quelle machine, quelle porte, quelle demande.</div>
+    <div class="panel"><span class="tag">À essayer</span>Cliquez sur chaque morceau, puis changez d’adresse.</div>
+  </div>
+  <div class="gate step"><div id="a-url"></div></div>
+  <aside class="notes">Commencer par le premier morceau : http:// annonce que la conversation se fait en HTTP (c’est la même idée que le protocole vu juste avant). Ensuite l’hôte, le port, le chemin. Image de l’immeuble avec trois portes pour le port : on l’approfondit dans la partie suivante.</aside>
+</section>
+
+<!-- ---- Ports ---- -->
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">Que se passe-t-il entre deux ordinateurs ?</h2>
+  <div class="cols3">
+    <div class="card3 step" data-g="1"><div class="ic">✂️</div><h3>Découpé en paquets</h3>Un message n’est pas envoyé d’un bloc : il est <b>découpé en petits paquets</b>.</div>
+    <div class="card3 step" data-g="2"><div class="ic">🏷️</div><h3>Une étiquette par paquet</h3>Chaque paquet porte <b>l’adresse de la machine</b> (l’IP) et <b>le port</b> du programme visé.</div>
+    <div class="card3 step" data-g="3"><div class="ic">📡</div><h3>Acheminé par le réseau</h3>Des <b>routeurs</b> lisent l’étiquette et passent le paquet de proche en proche jusqu’à l’arrivée.</div>
+  </div>
+  <div class="callout step" data-g="4">C’est comme une lettre : une <b>adresse</b> pour trouver l’immeuble, et un <b>numéro</b> pour trouver la bonne porte. Suivons un paquet.</div>
+  <aside class="notes">Rester simple : on ne parle ni de TCP ni de couches. Trois idées : découpage, étiquette (IP + port), acheminement par des routeurs. La diapo suivante est une animation pas à pas de ce voyage.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">Démonstration : le voyage d’un paquet</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Voir comment un message traverse le réseau jusqu’au bon programme.</div>
+    <div class="panel"><span class="tag">Observer</span>L’étiquette du paquet. Qui lit l’adresse ? Qui lit le port ?</div>
+    <div class="panel"><span class="tag">À essayer</span>Avancez avec « Étape suivante », jusqu’au retour de la réponse.</div>
+  </div>
+  <div class="gate step"><div id="a-packet"></div></div>
+  <aside class="notes">Faire la démo sans interruption. Insister sur la répartition des rôles : les routeurs ne regardent que l’adresse IP pour acheminer ; une fois arrivé sur la machine, c’est le port qui désigne le programme. Montrer à l’étape 4 que les autres portes ne voient rien.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">IP = la machine, port = le programme</h2>
+  <div class="split even" style="align-items:center">
+    <div class="panel" style="padding:20px 26px">
+      <svg viewBox="0 0 560 470" width="100%" role="img" aria-label="Un immeuble d’adresse 203.0.113.10 avec trois portes numérotées 5173, 3000 et 8000">
+        <rect x="70" y="60" width="420" height="380" rx="18" stroke-width="5" style="fill:var(--surface-2);stroke:var(--line)"/>
+        <rect x="140" y="14" width="280" height="46" rx="10" style="fill:var(--accent)"/>
+        <text x="280" y="46" text-anchor="middle" font-family="var(--mono)" font-weight="700" font-size="25" style="fill:#fff">203.0.113.10</text>
+        <g font-family="var(--mono)" font-weight="800" font-size="34" text-anchor="middle">
+          <g><rect x="100" y="140" width="110" height="300" rx="55" ry="55" stroke-width="6" style="fill:color-mix(in srgb, var(--t-react) 22%, var(--surface));stroke:var(--t-react)"/><text x="155" y="270" style="fill:var(--head)">5173</text><text x="155" y="318" font-family="var(--font)" font-size="22" style="fill:var(--muted)">React</text></g>
+          <g><rect x="225" y="140" width="110" height="300" rx="55" ry="55" stroke-width="6" style="fill:color-mix(in srgb, var(--t-node) 22%, var(--surface));stroke:var(--t-node)"/><text x="280" y="270" style="fill:var(--head)">3000</text><text x="280" y="318" font-family="var(--font)" font-size="22" style="fill:var(--muted)">Node.js</text></g>
+          <g><rect x="350" y="140" width="110" height="300" rx="55" ry="55" stroke-width="6" style="fill:color-mix(in srgb, var(--t-python) 25%, var(--surface));stroke:var(--t-python)"/><text x="405" y="270" style="fill:var(--head)">8000</text><text x="405" y="318" font-family="var(--font)" font-size="22" style="fill:var(--muted)">Python</text></g>
+        </g>
+      </svg>
+    </div>
+    <div class="col" style="gap:26px">
+      <div class="def" data-t="Adresse IP">Le numéro de <b>l’immeuble</b> : il désigne <b>une machine</b> sur le réseau.</div>
+      <div class="def step" data-g="1" data-t="Port">Le numéro de <b>la porte</b> : il désigne <b>un programme</b> sur cette machine.</div>
+      <div class="callout step" data-g="2"><span class="kw">localhost</span> = « chez moi » (l’IP <span class="mono">127.0.0.1</span>). Le message <b>ne quitte pas</b> votre ordinateur : il passe seulement d’un programme à un autre.</div>
+    </div>
+  </div>
+  <aside class="notes">L’analogie de l’immeuble : sans adresse, on ne trouve pas la machine ; sans numéro de porte, on ne sait pas quel programme frapper. Sur nos ordinateurs, tout se passe en localhost : les trois programmes sont dans le même immeuble, derrière trois portes différentes (5173, 3000, 8000).</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">Démonstration : les trois portes</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Comprendre qu’une porte ne s’ouvre que si un programme y écoute.</div>
+    <div class="panel"><span class="tag">Observer</span>Que se passe-t-il quand on envoie un message à une porte fermée ? à une porte déjà prise ?</div>
+    <div class="panel"><span class="tag">À essayer</span>Lancez des programmes, envoyez-leur un message, puis lancez un 2<sup>e</sup> programme sur la porte 3000.</div>
+  </div>
+  <div class="gate step"><div id="a-ports"></div></div>
+  <aside class="notes">Lancer Python, envoyer un message à 8000 : livré. Envoyer à 3000 sans Node lancé : « connexion refusée ». Puis lancer Node, relancer un deuxième programme sur 3000 : « Address already in use ». Ces deux erreurs sont celles que les étudiants rencontreront vraiment dans le TP : prévenez-les.</aside>
+</section>
+
+
+<!-- ---- Codes de réponse ---- -->
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">Les codes de réponse</h2>
+  <p class="sub">Toute réponse commence par un nombre qui dit si tout s’est bien passé.</p>
+  <table class="tbl" style="font-size:36px">
+    <tr><th>Code</th><th>Famille</th><th>Ce que ça veut dire</th></tr>
+    <tr class="step" data-g="1"><td class="mono t-ok"><b>200</b></td><td>2xx</td><td><b>Tout s’est bien passé.</b></td></tr>
+    <tr class="step" data-g="2"><td class="mono t-warn"><b>404</b></td><td>4xx</td><td><b>Introuvable</b> : la demande est mauvaise, l’adresse n’existe pas.</td></tr>
+    <tr class="step" data-g="3"><td class="mono t-bad"><b>502</b></td><td>5xx</td><td><b>Un serveur n’a pas pu obtenir ce qu’il faut</b> de l’étage derrière lui.</td></tr>
+  </table>
+  <div class="callout step" data-g="4">Retenez le premier chiffre : <b>2 = bien</b>, <b>4 = votre erreur</b>, <b>5 = l’erreur est du côté du serveur</b>. Vous allez voir le 502 dans le TP.</div>
+  <aside class="notes">Ne présentez pas la liste complète des codes. Trois codes suffisent. Le 502 sera provoqué volontairement en arrêtant Python dans le TP.</aside>
+</section>
+
+<!-- ---- JSON ---- -->
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">JSON : pourquoi un format commun ?</h2>
+  <div class="pair">
+    <div class="bx t-python step" data-g="1"><h3>Python</h3>garde ses données dans un <b>dictionnaire</b> :<br><span class="mono" style="font-size:28px">{'port': 8000}</span></div>
+    <div class="vs step" data-g="2">→</div>
+    <div class="bx step" data-g="2" style="border-top:14px solid var(--orange)"><h3>JSON</h3>un <b>texte</b> que tout le monde sait lire :<br><span class="mono" style="font-size:28px">{"port": 8000}</span></div>
+  </div>
+  <div class="pair">
+    <div class="bx step" data-g="3" style="border-top:14px solid var(--orange)"><h3>JSON</h3>le même texte, <b>reçu tel quel</b> par Node et React.</div>
+    <div class="vs step" data-g="3">→</div>
+    <div class="bx t-node step" data-g="3"><h3>JavaScript</h3>le transforme en <b>objet</b> :<br><span class="mono" style="font-size:28px">{ port: 8000 }</span></div>
+  </div>
+  <div class="callout step" data-g="4">Chaque langage a sa façon de ranger les données. Pour <b>s’envoyer</b> des informations, on les écrit en JSON, puis le destinataire les <b>relit</b>. Nous allons l’utiliser <b>tout le temps</b>.</div>
+  <aside class="notes">Message clé : JSON n’est pas un langage de programmation, c’est un format de texte. Python et JavaScript savent écrire et lire ce texte. On va rencontrer du JSON dans chaque séance : il vaut la peine de bien le maîtriser dès maintenant. JSON signifie JavaScript Object Notation, mais il est lu par tous les langages.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">Un objet JSON : des paires nom / valeur</h2>
+  <div class="split even" style="align-items:start">
+    <div class="msgbox" style="font-size:36px"><span class="step" data-g="1"><span class="h">{</span></span>
+  <span class="step" data-g="2"><span class="p">"message"</span><span class="h">:</span> <span class="j">"Bonjour depuis Python"</span><span class="h">,</span></span>
+  <span class="step" data-g="3"><span class="p">"port"</span><span class="h">:</span> <span class="st">8000</span><span class="h">,</span></span>
+  <span class="step" data-g="3"><span class="p">"ok"</span><span class="h">:</span> <span class="st">true</span></span>
+<span class="step" data-g="1"><span class="h">}</span></span></div>
+    <div class="anno">
+      <div class="it step" data-g="1"><b class="n">1</b><div>Les <b>accolades</b> <span class="mono">{ }</span> entourent un <b>objet</b> : une fiche d’informations.</div></div>
+      <div class="it step" data-g="2"><b class="n">2</b><div>Chaque information a un <b>nom</b> (entre guillemets doubles), des <b>deux-points</b>, puis sa <b>valeur</b>.</div></div>
+      <div class="it step" data-g="3"><b class="n">3</b><div>Les informations sont séparées par des <b>virgules</b>, <b>sauf la dernière</b>.</div></div>
+    </div>
+  </div>
+  <div class="callout step" data-g="4">Pensez à <b>une fiche de contact</b> : « nom → Ben-Aboud », « ville → Rabat ». Le nom d’une information s’appelle une <b>clé</b>.</div>
+  <aside class="notes">Faire lire le JSON à voix haute : « un objet avec un message, qui vaut Bonjour depuis Python, un port qui vaut 8000, et ok qui vaut vrai ». Insister sur la virgule après chaque paire sauf la dernière : c’est l’erreur numéro un.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">Les valeurs possibles</h2>
+  <table class="tbl jtable">
+    <tr><th>Sorte de valeur</th><th>Exemple en JSON</th><th>À retenir</th></tr>
+    <tr class="step" data-g="1"><td>Texte</td><td class="mono">"Rabat"</td><td>Toujours entre <b>guillemets doubles</b></td></tr>
+    <tr class="step" data-g="1"><td>Nombre</td><td class="mono">200 · 3.5</td><td><b>Sans</b> guillemets, point pour les décimales</td></tr>
+    <tr class="step" data-g="2"><td>Vrai / faux</td><td class="mono">true · false</td><td>En minuscules, sans guillemets</td></tr>
+    <tr class="step" data-g="2"><td>Vide</td><td class="mono">null</td><td>Veut dire « pas de valeur »</td></tr>
+    <tr class="step" data-g="3"><td>Tableau</td><td class="mono">["Rabat", "Fès"]</td><td>Une <b>liste</b>, dans l’ordre, entre crochets</td></tr>
+    <tr class="step" data-g="3"><td>Objet</td><td class="mono">{ "km": 200 }</td><td>Une fiche, entre accolades</td></tr>
+  </table>
+  <div class="callout warn step" data-g="4"><span class="mono">200</span> est un <b>nombre</b>, <span class="mono">"200"</span> est du <b>texte</b>. Ce n’est pas la même chose : on ne peut pas additionner du texte.</div>
+  <aside class="notes">Six sortes de valeurs, c’est tout JSON. Faire remarquer que les tableaux et les objets peuvent contenir d’autres valeurs, y compris d’autres tableaux et objets : c’est l’imbrication de la diapo suivante.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">On peut imbriquer : une fiche d’étudiant</h2>
+  <div class="split even" style="align-items:center">
+    <div class="msgbox" style="font-size:31px;line-height:1.55"><span class="h">{</span>
+  <span class="p">"nom"</span><span class="h">:</span> <span class="j">"Amina"</span><span class="h">,</span>
+  <span class="p">"age"</span><span class="h">:</span> <span class="st">20</span><span class="h">,</span>
+  <span class="p">"notes"</span><span class="h">:</span> <span class="h">[</span><span class="st">14</span><span class="h">,</span> <span class="st">16</span><span class="h">,</span> <span class="st">12</span><span class="h">]</span><span class="h">,</span>
+  <span class="p">"adresse"</span><span class="h">:</span> <span class="h">{</span> <span class="p">"ville"</span><span class="h">:</span> <span class="j">"Rabat"</span> <span class="h">}</span>
+<span class="h">}</span></div>
+    <div class="col" style="gap:22px">
+      <p class="txt step" data-g="1" style="font-size:33px">Un <b>objet</b> peut contenir un <b>tableau</b> (les notes) et un <b>autre objet</b> (l’adresse).</p>
+      <table class="tbl step" data-g="2" style="font-size:31px">
+        <tr><th>Pour lire…</th><th>On écrit</th><th>Valeur</th></tr>
+        <tr><td>le nom</td><td class="mono">nom</td><td class="mono">"Amina"</td></tr>
+        <tr><td>la 2<sup>e</sup> note</td><td class="mono">notes[1]</td><td class="mono">16</td></tr>
+        <tr><td>la ville</td><td class="mono">adresse.ville</td><td class="mono">"Rabat"</td></tr>
+      </table>
+      <div class="callout step" data-g="3" style="font-size:30px">Dans un tableau, on compte à partir de <b>0</b> : <span class="mono">notes[0]</span> est la première note.</div>
+    </div>
+  </div>
+  <aside class="notes">Exemple volontairement scolaire : tout le monde a déjà vu une fiche d’étudiant avec ses notes. Faire lire le JSON : « un objet avec quatre informations ; notes est un tableau de trois nombres ; adresse est un objet dans l’objet ». Insister sur la numérotation à partir de zéro, source d’erreurs en programmation.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">Python, JSON, JavaScript : la même idée</h2>
+  <table class="tbl jtable" style="font-size:29px">
+    <tr><th>Ce qu’on veut</th><th>Python</th><th>JSON</th><th>JavaScript</th></tr>
+    <tr class="step" data-g="1"><td>Une fiche</td><td class="mono">{'km': 200}</td><td class="mono">{"km": 200}</td><td class="mono">{ km: 200 }</td></tr>
+    <tr class="step" data-g="1"><td>Du texte</td><td class="mono">'Rabat'</td><td class="mono">"Rabat"</td><td class="mono">'Rabat'</td></tr>
+    <tr class="step" data-g="1"><td>Une liste</td><td class="mono">['a', 'b']</td><td class="mono">["a", "b"]</td><td class="mono">['a', 'b']</td></tr>
+    <tr class="step" data-g="2"><td>Vrai / faux</td><td class="mono">True · False</td><td class="mono">true · false</td><td class="mono">true · false</td></tr>
+    <tr class="step" data-g="2"><td>Vide</td><td class="mono">None</td><td class="mono">null</td><td class="mono">null</td></tr>
+    <tr class="step" data-g="3"><td>Objet → texte</td><td class="mono">json.dumps(x)</td><td>un texte</td><td class="mono">JSON.stringify(x)</td></tr>
+    <tr class="step" data-g="3"><td>Texte → objet</td><td class="mono">json.loads(t)</td><td>un texte</td><td class="mono">JSON.parse(t)</td></tr>
+  </table>
+  <div class="callout step" data-g="4">Dans notre application, vous ne l’écrirez presque jamais à la main : <span class="mono">jsonify(...)</span> en Flask et <span class="mono">res.json(...)</span> en Express <b>fabriquent le JSON pour vous</b>.</div>
+  <aside class="notes">Ce tableau est une référence à garder. Les différences à remarquer : True/False/None en Python contre true/false/null en JSON et JavaScript. Le JSON exige les guillemets doubles. Ne pas passer trop de temps sur les fonctions de conversion : les bibliothèques le font à notre place, mais il faut savoir que cela existe.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">Les erreurs de JSON les plus fréquentes</h2>
+  <table class="tbl jtable" style="font-size:30px">
+    <tr><th>✘ Invalide</th><th>✔ Valide</th><th>Pourquoi</th></tr>
+    <tr class="step" data-g="1"><td class="mono t-bad">{'km': 200}</td><td class="mono t-ok">{"km": 200}</td><td>Guillemets <b>doubles</b> uniquement</td></tr>
+    <tr class="step" data-g="1"><td class="mono t-bad">{km: 200}</td><td class="mono t-ok">{"km": 200}</td><td>Les noms sont <b>entre guillemets</b></td></tr>
+    <tr class="step" data-g="2"><td class="mono t-bad">[1, 2, 3,]</td><td class="mono t-ok">[1, 2, 3]</td><td>Pas de virgule <b>après le dernier</b></td></tr>
+    <tr class="step" data-g="2"><td class="mono t-bad">{"a": 1 "b": 2}</td><td class="mono t-ok">{"a": 1, "b": 2}</td><td>Une virgule <b>oubliée</b> entre deux paires</td></tr>
+    <tr class="step" data-g="3"><td class="mono t-bad">{"ok": True}</td><td class="mono t-ok">{"ok": true}</td><td><b>true</b> / <b>null</b> en minuscules</td></tr>
+    <tr class="step" data-g="3"><td class="mono t-bad">{"a": 1} // note</td><td class="mono t-ok">{"a": 1}</td><td>Pas de <b>commentaires</b> en JSON</td></tr>
+  </table>
+  <div class="callout step" data-g="4">Un seul caractère faux rend <b>tout</b> le JSON invalide. Le message d’erreur indique souvent <b>la position</b> du problème : lisez-le.</div>
+  <aside class="notes">Ce sont les erreurs que les étudiants feront en séance 2 quand ils écriront eux-mêmes du JSON. Faire lire chaque ligne et demander « qu’est-ce qui ne va pas ? » avant de révéler la colonne de droite. La démo suivante permet d’essayer.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">Démonstration : lire, écrire, casser du JSON</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Lire un JSON morceau par morceau, puis l’écrire et le réparer.</div>
+    <div class="panel"><span class="tag">Observer</span>Chaque morceau a un rôle : clé, texte, nombre, accolade, crochet.</div>
+    <div class="panel"><span class="tag">À essayer</span>Changez d’exemple, puis cassez le JSON avec les boutons et lisez le message d’erreur.</div>
+  </div>
+  <div class="gate step"><div id="a-json"></div></div>
+  <aside class="notes">Commencer par l’exemple « objet » : cliquer sur chaque morceau pour lire son explication. Passer au tableau puis à la fiche d’étudiant. Ensuite casser : retirer un guillemet, mettre des apostrophes, ajouter une virgule en trop, et lire chaque message d’erreur. Terminer par « Réparer ».</aside>
+</section>
+
+
+<!-- ---- API ---- -->
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">Une API, c’est le menu du restaurant</h2>
+  <div class="split even" style="align-items:center">
+    <div class="menu">
+      <h3>Le menu de Python</h3>
+      <div class="ln step" data-g="1"><span class="nm">GET /hello</span><span class="dot"></span><span class="pr">un message de bienvenue</span></div>
+      <div class="ln step" data-g="1"><span class="nm">GET /health</span><span class="dot"></span><span class="pr">« êtes-vous vivant ? »</span></div>
+      <div class="ln step" data-g="3" style="opacity:.55"><span class="nm">GET /route</span><span class="dot"></span><span class="pr">bientôt : un plus court chemin</span></div>
+    </div>
+    <div class="col" style="gap:24px">
+      <div class="def" data-t="API">La <b>liste de ce qu’on peut demander</b> à un programme, et la <b>forme de la réponse</b>.</div>
+      <p class="txt step" data-g="2">Au restaurant, on lit le menu : on n’a <b>pas besoin de savoir</b> comment la cuisine prépare le plat.</p>
+      <p class="txt step" data-g="2">Pour React, c’est pareil : il lit le menu de Node et <b>commande</b>.</p>
+    </div>
+  </div>
+  <aside class="notes">API : Application Programming Interface. C’est la partie visible d’un programme pour les autres programmes. Le menu liste les plats (les routes) et ce qu’on trouve dans l’assiette (la réponse). Ce qu’il y a derrière (le code) ne concerne pas le client.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">Une route : un verbe, une adresse, une action</h2>
+  <div class="flow4">
+    <div class="c step" data-g="1"><b class="k">Le verbe</b><span class="big">GET</span>Je veux <b>lire</b>.</div>
+    <div class="ar step" data-g="2">+</div>
+    <div class="c step" data-g="2"><b class="k">Le chemin</b><span class="big">/api/hello</span>L’adresse de la route.</div>
+    <div class="ar step" data-g="3">=</div>
+    <div class="c step" data-g="3"><b class="k">Une action</b><span class="big" style="font-size:34px">relaie le message de Python</span>Le programme exécute <b>une fonction</b>.</div>
+    <div class="ar step" data-g="4">→</div>
+    <div class="c step" data-g="4"><b class="k">Une réponse</b><span class="big" style="font-size:34px">du JSON</span>Avec un <b>code</b> : 200, 404, 502…</div>
+  </div>
+  <div class="callout step" data-g="5">Chaque route du menu est <b>une adresse reliée à une fonction</b>. Quand une demande arrive sur cette adresse, la fonction s’exécute.</div>
+  <aside class="notes">Faire le lien avec ce qu’on verra dans le code : en Flask, @app.get('/hello') relie l’adresse /hello à une fonction ; en Express, app.get('/api/hello', ...) fait la même chose. Ne pas montrer de code ici : c’est l’objet des mini-cours Python et Node.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">Un exemple concret : demander le message</h2>
+  <div class="split even" style="align-items:start">
+    <div class="col" style="gap:14px">
+      <div class="small" style="font-weight:700;letter-spacing:.1em;text-transform:uppercase">① React demande à Node</div>
+      <div class="msgbox" style="font-size:28px"><span class="v">GET</span> <span class="p">/api/hello</span> <span class="h">HTTP/1.1</span>
+<span class="h">Host: localhost:3000</span></div>
+      <div class="small step" data-g="2" style="font-weight:700;letter-spacing:.1em;text-transform:uppercase">② Node demande à Python</div>
+      <div class="msgbox step" data-g="2" style="font-size:28px"><span class="v">GET</span> <span class="p">/hello</span> <span class="h">HTTP/1.1</span>
+<span class="h">Host: 127.0.0.1:8000</span></div>
+    </div>
+    <div class="col" style="gap:14px">
+      <div class="small step" data-g="3" style="font-weight:700;letter-spacing:.1em;text-transform:uppercase">③ Python répond à Node</div>
+      <div class="msgbox step" data-g="3" style="font-size:26px"><span class="st">200 OK</span>
+<span class="j">{ "message": "Bonjour depuis Python",
+  "tier": "python", "port": 8000 }</span></div>
+      <div class="small step" data-g="4" style="font-weight:700;letter-spacing:.1em;text-transform:uppercase">④ Node répond à React</div>
+      <div class="msgbox step" data-g="4" style="font-size:26px"><span class="st">200 OK</span>
+<span class="j">{ "message": "Bonjour depuis Python",
+  "tier": "python", "port": 8000,
+  "relayedBy": "node", "nodePort": 3000 }</span></div>
+    </div>
+  </div>
+  <aside class="notes">Retracer le voyage d’un clic vu au chapitre 1, mais avec les vrais messages. Faire remarquer l’ajout de relayedBy et nodePort par Node : c’est la preuve visible que Node a bien relayé. Ces messages sont exactement ceux que les étudiants verront dans leur navigateur pendant le TP.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">Le contrat d’une route</h2>
+  <div class="cols3">
+    <div class="card3 step" data-g="1"><div class="ic">📤</div><h3>Ce qu’on envoie</h3>Un verbe et une adresse. Parfois des <b>données</b> en JSON.<div class="eg">GET /api/hello</div></div>
+    <div class="card3 step" data-g="2"><div class="ic">📥</div><h3>Ce qu’on reçoit</h3>Du JSON dont la <b>forme est connue</b> : les mêmes noms à chaque fois.<div class="eg">{ "message": …, "tier": … }</div></div>
+    <div class="card3 step" data-g="3"><div class="ic">🚦</div><h3>Les cas d’erreur</h3>Un <b>code</b> qui dit ce qui s’est passé.<div class="eg">200 · 404 · 502</div></div>
+  </div>
+  <div class="callout step" data-g="4">Tant que <b>le contrat ne change pas</b>, on peut refaire la cuisine sans prévenir la salle. C’est ce qui permet de modifier un étage sans casser les autres.</div>
+  <aside class="notes">Le contrat est la notion centrale : les trois étages communiquent uniquement par des contrats d’API. Dans les séances suivantes, on ajoutera de nouvelles routes, et chaque nouvelle route aura un contrat : ce qu’on envoie, ce qu’on reçoit, les erreurs possibles.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">Nos deux API</h2>
+  <div class="pair">
+    <div class="bx t-python step" data-g="1"><h3>API de Python · :8000</h3>
+      <table class="tbl" style="font-size:28px"><tr><th>Route</th><th>Réponse</th></tr>
+        <tr><td class="mono">GET /hello</td><td>le message</td></tr>
+        <tr><td class="mono">GET /health</td><td>« ok »</td></tr></table></div>
+    <div class="vs step" data-g="3" title="Node appelle Python">⇠</div>
+    <div class="bx t-node step" data-g="2"><h3>API de Node · :3000</h3>
+      <table class="tbl" style="font-size:28px"><tr><th>Route</th><th>Réponse</th></tr>
+        <tr><td class="mono">GET /api/hello</td><td>le message relayé</td></tr>
+        <tr><td class="mono">GET /api/health</td><td>« ok »</td></tr></table></div>
+  </div>
+  <div class="callout step" data-g="3"><b>Node appelle Python</b> comme un client appelle un serveur. <b>React n’appelle que l’API de Node</b> : il ne connaît pas celle de Python.</div>
+  <aside class="notes">Deux API, deux menus. L’API de Node est la devanture : c’est la seule que React connaît. Celle de Python est derrière. Préfixe /api dans Node : une convention, qui rangera plus tard les routes de l’application dans un même espace.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">Démonstration : appeler une route</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Lire une demande et la réponse d’une route, comme le fait le navigateur.</div>
+    <div class="panel"><span class="tag">Observer</span>Le code de la réponse, le JSON reçu, et le port appelé.</div>
+    <div class="panel"><span class="tag">À essayer</span>Appelez chaque route, y compris une route inconnue, puis éteignez Python et rappelez <span class="mono" style="font-size:28px">/api/hello</span>.</div>
+  </div>
+  <div class="gate step"><div id="a-api"></div></div>
+  <aside class="notes">Appeler chaque route, montrer le 200. Puis la route inconnue : 404. Enfin éteindre Python et rappeler /api/hello : c’est Node qui répond 502 avec son message. Dire que c’est exactement ce qu’ils verront dans le TP.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Comment les programmes se parlent">
+  <h2 class="title">Vérifions ce que vous avez compris</h2>
+  <div class="grid2" style="align-items:start">
+    <div id="a-q1"></div>
+    <div id="a-q2"></div>
+  </div>
+  <aside class="notes">Laissez les étudiants répondre à voix haute avant de cliquer. Si une question divise la classe, revenez à la démonstration du voyage d’un clic ou à celle des trois portes.</aside>
+</section>

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support de cours · Séance 1</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/doc.css">
+</head>
+<body>
+<header class="top"><div class="gut">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG, École de Formation Professionnelle"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM, partenaire de l’IFIAG" style="height:34px"></div>
+  <div class="eyebrow">Modélisation · Node.js · React · Séance 1</div>
+  <h1>Trois programmes, une application</h1>
+  <div class="meta"><span>Support de cours</span><span>Yassine Ben-Aboud</span><span>IFIAG · CNAM · 2026–2027</span></div>
+  <nav class="links"><a href="../index.html">Accueil du cours</a><a href="slides.html">Diaporama</a><a class="cur" href="support.html">Support de cours</a><a href="tp.html">Sujet du TP 1</a><button class="tbtn" id="theme" type="button">Thème clair / sombre</button></nav>
+</div></header>
+
+<div class="gut layout">
+<aside class="toc"><h4>Sommaire</h4>
+  <a href="#idee">1 · L’idée générale</a>
+  <a href="#http">2 · HTTP : demande et réponse</a>
+  <a href="#ports">3 · Réseau et ports</a>
+  <a href="#json">4 · Le JSON</a>
+  <a href="#api">5 · Les API</a>
+  <a href="#outils">6 · Outils et terminal</a>
+  <a href="#python">7 · Aide-mémoire Python</a>
+  <a href="#node">8 · Aide-mémoire Node.js</a>
+  <a href="#react">9 · Aide-mémoire React</a>
+  <a href="#lancer">10 · Les trois étages ensemble</a>
+  <a href="#depannage">11 · Dépannage</a>
+  <a href="#revision">12 · Questions de révision</a>
+  <a href="#glossaire">13 · Glossaire</a>
+</aside>
+<article>
+
+<div class="callout">Ce document reprend le cours, <b>dans le même ordre</b>, avec plus de détails. Lisez-le avec l’ordinateur ouvert à côté : chaque fois que vous voyez une commande, <b>tapez-la</b>. Le <a href="tp.html">sujet du TP</a> contient le pas-à-pas complet avec tous les fichiers à copier.</div>
+
+<h2 id="idee"><span class="n">1</span>L’idée générale</h2>
+<div class="def" data-t="À retenir">Une application web n’est pas <b>un</b> programme. Ce sont <b>trois programmes</b> qui se parlent par messages. Chacun a un rôle précis.</div>
+<h3>L’analogie du restaurant</h3>
+<table class="tbl">
+  <tr><th>Étage</th><th>Dans le restaurant</th><th>Ce qu’il fait</th><th>Langage</th></tr>
+  <tr><td><span class="tier-chip react">React</span></td><td>La salle</td><td>Affiche la page, reçoit les clics</td><td>JavaScript</td></tr>
+  <tr><td><span class="tier-chip node">Node.js</span></td><td>Le serveur de salle (celui qui prend les commandes)</td><td>Reçoit les demandes, les vérifie, les transmet</td><td>JavaScript</td></tr>
+  <tr><td><span class="tier-chip python">Python</span></td><td>La cuisine</td><td>Fait les calculs : plus tard, les algorithmes de graphes</td><td>Python</td></tr>
+</table>
+<p>Le client ne rentre <b>jamais</b> en cuisine : React parle à Node, et seul Node parle à Python.</p>
+<h3>Pourquoi trois programmes plutôt qu’un ?</h3>
+<ul>
+<li><b>Un métier chacun :</b> un programme qui fait une seule chose se comprend et se répare plus facilement.</li>
+<li><b>On change l’un sans toucher les autres :</b> on peut refaire la salle sans changer la cuisine.</li>
+<li><b>La cuisine est protégée :</b> le public ne voit que la salle.</li>
+</ul>
+<p>Au fil des TP, on sera amené à modifier les trois étages. L’important est de toujours savoir <b>dans quel étage</b> on est.</p>
+
+<h2 id="http"><span class="n">2</span>HTTP : demande et réponse</h2>
+<h3>Client et serveur</h3>
+<p>Le <b>client</b> est celui qui <b>demande</b> (votre navigateur, votre téléphone, un autre programme). Le <b>serveur</b> est celui qui <b>répond</b>. Un serveur n’est pas forcément une grosse machine : c’est <b>un programme qui attend qu’on lui demande quelque chose</b>. Vous allez en lancer trois sur votre ordinateur.</p>
+<h3>HTTP, la langue de la conversation</h3>
+<div class="def" data-t="HTTP">Le <b>protocole HTTP</b> est l’ensemble des règles que suivent le client et le serveur sur le web : le client envoie une <b>requête</b> (une demande), le serveur renvoie une <b>réponse</b>. Toujours dans cet ordre, jamais l’inverse. Un serveur n’envoie rien tout seul : il <b>attend</b>.</div>
+<p>Une requête HTTP contient, pour nous, deux choses importantes : un <b>verbe</b> qui dit ce qu’on veut faire, et une <b>adresse</b> qui dit à qui et quoi.</p>
+<table class="tbl">
+  <tr><th>Verbe</th><th>Sens</th><th>Exemple</th></tr>
+  <tr><td class="mono">GET</td><td><b>Lire</b> : « donne-moi quelque chose ». C’est ce que fait votre navigateur quand vous tapez une adresse.</td><td class="mono">GET /hello</td></tr>
+  <tr><td class="mono">POST</td><td><b>Envoyer</b> : « voici des données, traite-les ». On s’en servira à partir de la séance 6 pour envoyer des formulaires.</td><td class="mono">POST /api/graphe</td></tr>
+</table>
+<p>Dans cette séance, on n’utilise que <span class="mono">GET</span>.</p>
+<h3>L’adresse (URL) : quatre morceaux</h3>
+<pre class="code" data-lang="adresse">http://localhost:3000/api/hello
+ │        │         │    └─ le chemin : quelle demande précise
+ │        │         └────── le port : quelle porte de la machine
+ │        └──────────────── l’hôte : quelle machine (localhost = la vôtre)
+ └───────────────────────── le protocole : la langue de la conversation (HTTP)</pre>
+<p>Quand vous tapez <span class="mono">http://localhost:8000/hello</span> dans le navigateur, il envoie <span class="mono">GET /hello</span> à la porte 8000 de votre ordinateur, puis affiche la réponse.</p>
+<h3>Les codes de réponse</h3>
+<table class="tbl">
+  <tr><th>Code</th><th>Sens</th></tr>
+  <tr><td class="num t-ok mono">200</td><td>Tout s’est bien passé</td></tr>
+  <tr><td class="num t-warn mono">404</td><td>Introuvable : l’adresse n’existe pas dans le menu du serveur</td></tr>
+  <tr><td class="num t-bad mono">502</td><td>Un serveur n’a pas pu obtenir de réponse de l’étage derrière lui</td></tr>
+</table>
+<p>Règle : le <b>premier chiffre</b> compte. <b>2</b> = bien, <b>4</b> = erreur dans la demande, <b>5</b> = erreur du côté du serveur.</p>
+
+<h2 id="ports"><span class="n">3</span>Réseau et ports</h2>
+<p>Quand une demande part, elle voyage sous forme de <b>paquets</b> : de petits morceaux de données, chacun étiqueté avec son <b>destinataire</b> et son <b>expéditeur</b>. Pour arriver au bon endroit, il faut deux informations.</p>
+<table class="tbl">
+  <tr><th>Information</th><th>Rôle</th><th>Image</th></tr>
+  <tr><td><b>Adresse IP</b></td><td>Désigne <b>la machine</b> sur le réseau (<span class="mono">localhost</span> = <span class="mono">127.0.0.1</span> = votre propre ordinateur).</td><td>L’adresse de l’immeuble</td></tr>
+  <tr><td><b>Port</b></td><td>Désigne <b>le programme</b> sur cette machine. Un nombre entre 0 et 65 535.</td><td>Le numéro de la porte</td></tr>
+</table>
+<p>Sur une même machine, plusieurs programmes tournent en même temps. Le <b>port</b> permet au système d’exploitation de <b>livrer chaque paquet au bon programme</b> : si deux programmes se partageaient la même porte, il ne saurait pas lequel servir. C’est pourquoi une erreur « port déjà utilisé » apparaît quand on lance deux fois le même serveur.</p>
+<table class="tbl">
+  <tr><th>Porte (port)</th><th>Programme</th></tr>
+  <tr><td class="mono">5173</td><td><span class="tier-chip react">React</span> la page web</td></tr>
+  <tr><td class="mono">3000</td><td><span class="tier-chip node">Node.js</span> le serveur intermédiaire</td></tr>
+  <tr><td class="mono">8000</td><td><span class="tier-chip python">Python</span> le calcul</td></tr>
+</table>
+<div class="keep">Machine + port = <b>adresse complète d’un programme</b>. <span class="mono">localhost:8000</span> frappe à la porte de Python, <span class="mono">localhost:3000</span> à celle de Node.</div>
+
+<h2 id="json"><span class="n">4</span>Le JSON</h2>
+<p>Les trois programmes sont écrits dans deux langages différents. Pour se comprendre, ils échangent des messages dans un <b>format commun</b> : le <b>JSON</b> (JavaScript Object Notation). C’est du <b>texte</b> structuré que Python, Node.js et React savent tous lire et écrire. Nous l’utiliserons <b>dans toutes les séances</b> pour décrire des graphes.</p>
+<h3>Un objet : des paires nom → valeur</h3>
+<pre class="code" data-lang="json">{
+  "message": "Bonjour depuis Python",
+  "port": 8000,
+  "ok": true
+}</pre>
+<ul>
+<li>Un <b>objet</b> est entouré d’<b>accolades</b> <span class="mono">{ }</span>.</li>
+<li>Chaque information a un <b>nom</b> (toujours entre <b>guillemets doubles</b>), deux-points, puis une <b>valeur</b>.</li>
+<li>Les paires sont séparées par des <b>virgules</b>, <b>sauf après la dernière</b>.</li>
+</ul>
+<h3>Les types de valeurs</h3>
+<table class="tbl">
+  <tr><th>Type</th><th>Exemple</th><th>À noter</th></tr>
+  <tr><td>Texte</td><td class="mono">"Rabat"</td><td>Toujours entre guillemets doubles</td></tr>
+  <tr><td>Nombre</td><td class="mono">250</td><td>Sans guillemets</td></tr>
+  <tr><td>Vrai / faux</td><td class="mono">true, false</td><td>Sans guillemets, en minuscules</td></tr>
+  <tr><td>Rien</td><td class="mono">null</td><td>« Pas de valeur »</td></tr>
+  <tr><td>Tableau (liste)</td><td class="mono">["Rabat", "Fès"]</td><td>Entre crochets, séparé par des virgules</td></tr>
+  <tr><td>Objet</td><td class="mono">{ "nom": "Rabat" }</td><td>Un objet peut en contenir d’autres</td></tr>
+</table>
+<h3>Imbriquer : une fiche d’étudiant</h3>
+<pre class="code" data-lang="json">{
+  "nom": "Amina",
+  "age": 20,
+  "notes": [14, 16, 12],
+  "adresse": { "ville": "Rabat" }
+}</pre>
+<p>Cet objet contient un <b>tableau</b> (<span class="mono">notes</span>) et un <b>autre objet</b> (<span class="mono">adresse</span>). Pour lire une valeur on suit le chemin : <span class="mono">notes[1]</span> vaut 16, <span class="mono">adresse.ville</span> vaut « Rabat ». Dans un tableau, on compte à partir de <b>0</b>.</p>
+<h3>Les erreurs fréquentes</h3>
+<table class="tbl">
+  <tr><th>Erreur</th><th>Exemple faux</th><th>Correct</th></tr>
+  <tr><td>Guillemets simples</td><td class="mono">{ 'port': 8000 }</td><td class="mono">{ "port": 8000 }</td></tr>
+  <tr><td>Nom sans guillemets</td><td class="mono">{ port: 8000 }</td><td class="mono">{ "port": 8000 }</td></tr>
+  <tr><td>Virgule en trop</td><td class="mono">{ "a": 1, }</td><td class="mono">{ "a": 1 }</td></tr>
+  <tr><td>Virgule oubliée</td><td class="mono">{ "a": 1 "b": 2 }</td><td class="mono">{ "a": 1, "b": 2 }</td></tr>
+</table>
+<div class="warn"><b>Piège classique</b><br>Un seul guillemet oublié ou une virgule en trop rend le JSON <b>invalide</b> : le programme qui le lit affiche une erreur. Lisez le message : il indique souvent la position du problème.</div>
+<h3>Le même contenu dans les trois langages</h3>
+<table class="tbl">
+  <tr><th>Python (dictionnaire)</th><th>JSON (texte envoyé)</th><th>JavaScript (objet)</th></tr>
+  <tr><td class="mono">{"port": 8000, "ok": True}</td><td class="mono">{"port": 8000, "ok": true}</td><td class="mono">{ port: 8000, ok: true }</td></tr>
+</table>
+<ul>
+<li><b>Python → JSON :</b> <span class="mono">jsonify(dictionnaire)</span> (dans Flask).</li>
+<li><b>JSON → objet JavaScript :</b> <span class="mono">await reponse.json()</span> (dans Node et dans React).</li>
+<li>À noter : Python écrit <span class="mono">True</span>/<span class="mono">None</span>, JSON et JavaScript écrivent <span class="mono">true</span>/<span class="mono">null</span>. La conversion est faite pour vous.</li>
+</ul>
+
+<h2 id="api"><span class="n">5</span>Les API</h2>
+<div class="def" data-t="API">L’<b>API</b> d’un programme est la <b>liste de ce qu’on peut lui demander</b>, avec la forme de la réponse. C’est le <b>menu</b> du restaurant : ce qu’on peut commander, et ce qui arrive dans l’assiette.</div>
+<h3>Une route = une adresse du menu</h3>
+<p>Chaque ligne du menu s’appelle une <b>route</b> : un <b>verbe</b> et un <b>chemin</b>. Quand une demande arrive, le serveur cherche la route qui correspond et exécute la fonction associée. Si aucune ne correspond : erreur <b>404</b>.</p>
+<h3>Le contrat</h3>
+<p>Une API est un <b>contrat</b> entre celui qui demande et celui qui répond : « si tu me demandes ceci, je te réponds cela, sous cette forme ». Tant que le contrat est respecté, on peut <b>changer l’intérieur</b> d’un programme sans que les autres s’en aperçoivent.</p>
+<h3>Nos deux API</h3>
+<table class="tbl">
+  <tr><th>Programme</th><th>Route</th><th>Réponse</th></tr>
+  <tr><td><span class="tier-chip python">Python</span> port 8000</td><td class="mono">GET /hello</td><td>JSON : <span class="mono">message, tier, port, time</span></td></tr>
+  <tr><td><span class="tier-chip python">Python</span> port 8000</td><td class="mono">GET /health</td><td>JSON : <span class="mono">status</span></td></tr>
+  <tr><td><span class="tier-chip node">Node.js</span> port 3000</td><td class="mono">GET /api/hello</td><td>Le JSON de Python <b>plus</b> <span class="mono">relayedBy</span> et <span class="mono">nodePort</span> ; ou <b>502</b> si Python est éteint</td></tr>
+  <tr><td><span class="tier-chip node">Node.js</span> port 3000</td><td class="mono">GET /api/health</td><td>JSON : <span class="mono">status, tier</span></td></tr>
+  <tr><td><span class="tier-chip react">React</span> port 5173</td><td colspan="2">Aucune route à appeler : c’est <b>la page elle-même</b>. React est le client de l’API de Node.</td></tr>
+</table>
+<p>Vous avez déjà <b>utilisé des API sans le savoir</b> : chaque clic sur le bouton du TP est un appel d’API, de React vers Node, puis de Node vers Python.</p>
+
+<h2 id="outils"><span class="n">6</span>Outils et terminal</h2>
+<table class="tbl">
+  <tr><th>Outil</th><th>À quoi il sert</th></tr>
+  <tr><td><b>Python</b> (3.9 ou plus)</td><td>Le langage de l’étage 3. Installé depuis <span class="mono">python.org</span> : <b>sous Windows, cochez « Add Python to PATH »</b>.</td></tr>
+  <tr><td><b>pip</b></td><td>Installe des bibliothèques Python (comme Flask). Livré avec Python.</td></tr>
+  <tr><td><b>Node.js</b> (version <b>LTS</b>)</td><td>Fait tourner JavaScript hors du navigateur : l’étage 2, et les outils de l’étage 1. Depuis <span class="mono">nodejs.org</span> : prenez le bouton « LTS ».</td></tr>
+  <tr><td><b>npm</b></td><td>Installe des bibliothèques JavaScript (Express, React…). Livré avec Node.js.</td></tr>
+  <tr><td><b>VS Code</b></td><td>L’éditeur où l’on lit et écrit le code, et d’où l’on ouvre le terminal.</td></tr>
+</table>
+<div class="callout warn">Après chaque installation, <b>fermez le terminal puis rouvrez-le</b>. Un terminal ouvert avant l’installation ne connaît pas les nouveaux outils.</div>
+<p>Pour vérifier d’un coup que tout est prêt, téléchargez <a href="../files/s1/doctor.py" download>doctor.py</a> depuis la page du cours, placez-le dans votre dossier de travail et lancez :</p>
+<pre class="code" data-lang="terminal">python doctor.py</pre>
+<p>Chaque ligne est ✅ <b>verte</b> (prêt), ⚠️ <b>orange</b> (à regarder, pas bloquant) ou ❌ <b>rouge</b> (à réparer). Le programme affiche lui-même la correction.</p>
+<h3>Le terminal</h3>
+<p>Le terminal permet de lancer des programmes en <b>tapant du texte</b>. Dans VS Code : menu <b>Terminal</b>, puis <b>Nouveau terminal</b>. Sous Windows, choisissez de préférence <b>Invite de commandes</b> (cmd) si PowerShell refuse certaines commandes.</p>
+<table class="tbl">
+  <tr><th>Taper</th><th>Effet</th></tr>
+  <tr><td class="mono">cd dossier</td><td>Entrer dans un dossier</td></tr>
+  <tr><td class="mono">cd ..</td><td>Remonter d’un dossier</td></tr>
+  <tr><td class="mono">dir</td><td>Lister le contenu du dossier (Mac et Linux : <span class="mono">ls</span>)</td></tr>
+  <tr><td class="mono">mkdir nom</td><td>Créer un dossier</td></tr>
+  <tr><td class="mono">python --version</td><td>Vérifier qu’un outil est installé</td></tr>
+  <tr><td class="mono">Ctrl + C</td><td><b>Arrêter</b> le programme en cours</td></tr>
+</table>
+<div class="callout">Astuces : la touche <b>Tab</b> complète les noms de dossiers ; la flèche <b>↑</b> rappelle la commande précédente.</div>
+<div class="warn"><b>Un serveur occupe son terminal.</b> Quand vous lancez un serveur, le terminal « se fige » : c’est normal. Il attend des demandes. Pour continuer à taper des commandes, ouvrez <b>un autre terminal</b> (le <b>+</b> du panneau Terminal).</div>
+
+<h2 id="python"><span class="n">7</span>Aide-mémoire Python : <span class="mono">app.py</span></h2>
+<p>Vous ne programmez pas encore en Python : il faut seulement <b>reconnaître</b> les éléments du fichier <span class="mono">app.py</span>. Chacun a une raison d’être.</p>
+<table class="tbl">
+  <tr><th>Élément</th><th>Exemple dans <span class="mono">app.py</span></th><th>Ce que ça veut dire</th></tr>
+  <tr><td>Commentaire</td><td class="mono"># Une ROUTE associe…</td><td>Du texte pour les humains, ignoré par Python.</td></tr>
+  <tr><td>Import</td><td class="mono">from flask import Flask, jsonify</td><td>« J’ai besoin de ces outils. »</td></tr>
+  <tr><td>Variable</td><td class="mono">app = Flask(__name__)</td><td>Un nom auquel on range quelque chose. Ici : notre serveur.</td></tr>
+  <tr><td>Dictionnaire</td><td class="mono">{"message": "Bonjour", "port": 8000}</td><td>Des paires nom → valeur. Devient du JSON.</td></tr>
+  <tr><td>Fonction</td><td class="mono">def hello(): …</td><td>Un bloc de code nommé. Ce qui est <b>décalé</b> en dessous (indentation) lui appartient.</td></tr>
+  <tr><td>Retour</td><td class="mono">return jsonify(reponse)</td><td>Ce que la fonction renvoie à celui qui l’a appelée.</td></tr>
+  <tr><td>Route</td><td class="mono">@app.get("/hello")</td><td>« Quand on demande <span class="mono">/hello</span>, exécute la fonction juste dessous. » (Syntaxe à admettre pour l’instant.)</td></tr>
+  <tr><td>Point d’entrée</td><td class="mono">if __name__ == "__main__":</td><td>« Ce qui suit ne s’exécute que si on lance ce fichier directement. »</td></tr>
+  <tr><td>Lancement</td><td class="mono">app.run(host="127.0.0.1", port=8000)</td><td>Ouvre la porte 8000 et attend les demandes.</td></tr>
+</table>
+<ul>
+<li><b>Lancer :</b> <span class="mono">python app.py</span>. <b>Arrêter :</b> <span class="mono">Ctrl + C</span>.</li>
+<li><b>Après une modification du fichier :</b> arrêter puis relancer. Python lit le fichier une seule fois, au démarrage.</li>
+<li><b>Erreur classique :</b> une indentation incohérente ou un deux-points oublié après <span class="mono">def hello()</span> donne une <span class="mono">SyntaxError</span> ou une <span class="mono">IndentationError</span>. Python indique la ligne.</li>
+</ul>
+
+<h2 id="node"><span class="n">8</span>Aide-mémoire Node.js : <span class="mono">server.js</span> et <span class="mono">package.json</span></h2>
+<p><b>Node.js</b> permet d’exécuter du <b>JavaScript</b> en dehors du navigateur. Ici, il sert à écrire le serveur intermédiaire.</p>
+<table class="tbl">
+  <tr><th>Élément</th><th>Exemple dans <span class="mono">server.js</span></th><th>Ce que ça veut dire</th></tr>
+  <tr><td>Commentaire</td><td class="mono">// ÉTAGE 2 : la passerelle</td><td>Ignoré par Node.</td></tr>
+  <tr><td>Constante</td><td class="mono">const PORT = 3000;</td><td>Un nom qui ne changera pas (<span class="mono">let</span> pour une valeur qui change).</td></tr>
+  <tr><td>Import</td><td class="mono">const express = require('express');</td><td>« Va chercher cette bibliothèque dans <span class="mono">node_modules</span>. »</td></tr>
+  <tr><td>Objet</td><td class="mono">{ status: 'ok', tier: 'node' }</td><td>L’équivalent du dictionnaire Python. Devient du JSON.</td></tr>
+  <tr><td>Fonction fléchée</td><td class="mono">(req, res) =&gt; { … }</td><td>Une fonction sans nom. <span class="mono">req</span> = la demande reçue, <span class="mono">res</span> = de quoi répondre.</td></tr>
+  <tr><td>Route</td><td class="mono">app.get('/api/hello', …)</td><td>« Quand on demande <span class="mono">/api/hello</span>, exécute cette fonction. »</td></tr>
+  <tr><td>Attendre</td><td class="mono">await fetch(…)</td><td>« Envoie une demande et <b>attends</b> la réponse. » Dans une fonction déclarée <span class="mono">async</span>.</td></tr>
+  <tr><td>Recopier</td><td class="mono">{ ...donnees, relayedBy: 'node' }</td><td>Les trois points recopient tout ce que contient <span class="mono">donnees</span>, puis on ajoute des champs.</td></tr>
+  <tr><td>Essayer / rattraper</td><td class="mono">try { … } catch (erreur) { … }</td><td>« Essaie ; si ça échoue, fais ceci à la place. »</td></tr>
+  <tr><td>Afficher</td><td class="mono">console.log('…')</td><td>Écrit un message dans le terminal.</td></tr>
+  <tr><td>Lancement</td><td class="mono">app.listen(PORT, …)</td><td>Ouvre la porte 3000 et attend les demandes.</td></tr>
+</table>
+<h3>Les fichiers du projet</h3>
+<table class="tbl">
+  <tr><th>Fichier</th><th>Rôle</th><th>On le modifie ?</th></tr>
+  <tr><td class="mono">server.js</td><td>Notre code.</td><td>Oui</td></tr>
+  <tr><td class="mono">package.json</td><td>La <b>carte d’identité</b> du projet : son nom et la liste de ses bibliothèques (<span class="mono">dependencies</span>). Créé par <span class="mono">npm init -y</span>, complété par <span class="mono">npm install express</span>.</td><td>Rarement, à la main</td></tr>
+  <tr><td class="mono">node_modules/</td><td>Les bibliothèques téléchargées par npm. Volumineux.</td><td>Jamais</td></tr>
+</table>
+<ul>
+<li><b>Lancer :</b> <span class="mono">node server.js</span>. <b>Arrêter :</b> <span class="mono">Ctrl + C</span>.</li>
+<li><b>Après une modification :</b> arrêter puis relancer, comme pour Python.</li>
+<li><b>Erreur classique :</b> <span class="mono">Cannot find module 'express'</span> : vous n’êtes pas dans le dossier <span class="mono">api-node</span>, ou <span class="mono">npm install express</span> n’a pas été fait.</li>
+</ul>
+
+<h2 id="react"><span class="n">9</span>Aide-mémoire React : <span class="mono">App.jsx</span> et Vite</h2>
+<p><b>React</b> est une bibliothèque JavaScript qui construit la <b>page affichée</b>. <b>Vite</b> est l’outil qui crée le projet et le fait tourner pendant qu’on travaille.</p>
+<h3>Les fichiers d’un projet Vite</h3>
+<table class="tbl">
+  <tr><th>Fichier</th><th>Rôle</th><th>On le modifie ?</th></tr>
+  <tr><td class="mono">index.html</td><td>La page vide, avec un élément <span class="mono">&lt;div id="root"&gt;</span> où React dessine tout.</td><td>Non</td></tr>
+  <tr><td class="mono">src/main.jsx</td><td>Point d’entrée : « dessine <span class="mono">App</span> dans <span class="mono">root</span> ».</td><td>Non</td></tr>
+  <tr><td class="mono">src/App.jsx</td><td><b>Notre page</b> : un composant.</td><td><b>Oui</b></td></tr>
+  <tr><td class="mono">vite.config.js</td><td>La configuration de Vite, avec notre <b>proxy</b> : tout ce qui commence par <span class="mono">/api</span> part vers Node (port 3000).</td><td><b>Oui</b> (une fois)</td></tr>
+  <tr><td class="mono">package.json, node_modules/</td><td>Comme pour Node.</td><td>Non</td></tr>
+</table>
+<h3>Ce qu’on lit dans <span class="mono">App.jsx</span></h3>
+<table class="tbl">
+  <tr><th>Élément</th><th>Exemple</th><th>Ce que ça veut dire</th></tr>
+  <tr><td>Composant</td><td class="mono">function App() { … }</td><td>Une fonction qui <b>retourne ce qu’on voit</b>. Son nom commence par une majuscule.</td></tr>
+  <tr><td>JSX</td><td class="mono">&lt;h1&gt;Titre&lt;/h1&gt;</td><td>Du HTML écrit dans du JavaScript : des balises imbriquées.</td></tr>
+  <tr><td>Accolades dans le JSX</td><td class="mono">{reponse.message}</td><td>On insère une valeur JavaScript dans la page.</td></tr>
+  <tr><td>Mémoire</td><td class="mono">const [reponse, setReponse] = useState(null)</td><td>Une case mémoire : <span class="mono">reponse</span> (valeur) et <span class="mono">setReponse</span> (pour la changer). <b>Changer la mémoire fait redessiner la page.</b></td></tr>
+  <tr><td>Événement</td><td class="mono">&lt;button onClick={appeler}&gt;</td><td>« Au clic, exécute <span class="mono">appeler</span>. »</td></tr>
+  <tr><td>Appel au serveur</td><td class="mono">await fetch('/api/hello')</td><td>Demande à <b>Node</b> (jamais à Python) et attend la réponse.</td></tr>
+  <tr><td>Affichage conditionnel</td><td class="mono">{reponse &amp;&amp; (…)}</td><td>« Si la mémoire contient une réponse, affiche ce bloc. »</td></tr>
+</table>
+<ul>
+<li><b>Lancer :</b> <span class="mono">npm run dev</span> dans <span class="mono">web-react</span>. <b>Arrêter :</b> <span class="mono">Ctrl + C</span>.</li>
+<li><b>Après une modification de <span class="mono">App.jsx</span> :</b> enregistrer suffit, la page se met à jour toute seule. <b>Exception :</b> après une modification de <span class="mono">vite.config.js</span>, il faut relancer Vite.</li>
+<li><b>Ouvrir avec</b> <span class="mono">http://localhost:5173</span>.</li>
+</ul>
+<div class="callout"><b>À retenir sur le redémarrage :</b> Python et Node lisent leur fichier au démarrage → on relance. React (via Vite) surveille ses fichiers → on enregistre seulement.</div>
+
+<h2 id="lancer"><span class="n">10</span>Les trois étages ensemble</h2>
+<p>Le <a href="tp.html">sujet du TP</a> détaille chaque étape, avec les fichiers complets à copier. Voici le plan, pour vous repérer.</p>
+<div><pre class="code" data-lang="structure du dossier">seance1/
+├─ app.py          ← étage 3 : Python (fourni)
+├─ doctor.py       ← contrôle de l’installation (fourni)
+├─ api-node/       ← étage 2 : Node.js (créé avec npm init, npm install express)
+│  └─ server.js
+└─ web-react/      ← étage 1 : React (créé avec npm create vite@latest)
+   ├─ src/App.jsx
+   └─ vite.config.js</pre></div>
+<table class="tbl">
+  <tr><th>Étage</th><th>Dossier</th><th>Commande de lancement</th><th>Adresse à ouvrir</th></tr>
+  <tr><td><span class="tier-chip python">Python</span></td><td class="mono">seance1</td><td class="mono">python app.py</td><td class="mono">http://localhost:8000/hello</td></tr>
+  <tr><td><span class="tier-chip node">Node.js</span></td><td class="mono">api-node</td><td class="mono">node server.js</td><td class="mono">http://localhost:3000/api/hello</td></tr>
+  <tr><td><span class="tier-chip react">React</span></td><td class="mono">web-react</td><td class="mono">npm run dev</td><td class="mono">http://localhost:5173</td></tr>
+</table>
+<p>Chacun dans <b>son propre terminal</b>, tous les trois allumés en même temps. Dans React, cliquez sur <b>Appeler le serveur</b> : le message de Python arrive, passé par Node.</p>
+<h3>Casser pour comprendre</h3>
+<p>Une erreur n’est pas un échec : <b>elle dit où chercher</b>.</p>
+<table class="tbl">
+  <tr><th>Ce que vous faites</th><th>Ce que React affiche</th><th>Qui est en panne ?</th></tr>
+  <tr><td>Arrêter <b>Node</b> (Ctrl + C), cliquer</td><td>« Impossible de joindre le serveur Node (port 3000). Est-il démarré ? »</td><td>Node : personne ne répond à React</td></tr>
+  <tr><td>Relancer Node, arrêter <b>Python</b>, cliquer</td><td>« Le service Python ne répond pas (port 8000). Est-il démarré ? » (code 502)</td><td>Python : Node fonctionne, mais l’étage derrière lui est tombé</td></tr>
+</table>
+<div class="keep">Devant une erreur, trois questions : <b>qui affiche l’erreur ? que dit-elle exactement ? quel étage est derrière lui ?</b> Le fautif est souvent l’étage <b>suivant</b>, pas celui qui se plaint.</div>
+
+<h2 id="depannage"><span class="n">11</span>Dépannage</h2>
+<details><summary>« python n’est pas reconnu en tant que commande interne ou externe »</summary><div>Python n’a pas été ajouté au <b>PATH</b>. Réinstallez Python en cochant <b>Add Python to PATH</b>, puis fermez et rouvrez le terminal. Essayez aussi <span class="mono">py --version</span> à la place de <span class="mono">python --version</span> sous Windows.</div></details>
+<details><summary>« npm : l’exécution de scripts est désactivée sur ce système » (PowerShell)</summary><div>PowerShell refuse certains programmes. Le plus simple : ouvrez plutôt <b>Invite de commandes</b> (cmd) dans VS Code (flèche à côté du « + » du terminal, puis « Command Prompt »).</div></details>
+<details><summary>« Address already in use » ou « port déjà utilisé »</summary><div>Un ancien programme tourne encore sur cette porte. Cherchez le terminal qui l’a lancé et faites <b>Ctrl + C</b>, ou fermez ce terminal. Si vous ne le trouvez pas, redémarrez l’ordinateur : c’est radical, mais cela fonctionne.</div></details>
+<details><summary>Le terminal ne réagit plus après « python app.py »</summary><div>C’est normal : le serveur occupe le terminal et attend des demandes. Ouvrez <b>un autre terminal</b> pour taper d’autres commandes.</div></details>
+<details><summary>« No module named flask »</summary><div>La bibliothèque Flask n’est pas installée pour ce Python. Tapez <span class="mono">python -m pip install flask</span>.</div></details>
+<details><summary>« Cannot find module 'express' » ou « ENOENT package.json »</summary><div>Vous êtes dans le mauvais dossier, ou <span class="mono">npm install express</span> n’a pas été fait. Placez-vous dans <span class="mono">api-node</span> (<span class="mono">cd</span> pour vérifier), puis relancez.</div></details>
+<details><summary>Erreur « styleText » ou « EBADENGINE » avec <span class="mono">npm create vite</span></summary><div>Votre Node est trop ancien (Vite récent demande Node 20 ou plus). Installez la <b>version LTS</b> sur <span class="mono">nodejs.org</span>, fermez et rouvrez le terminal, vérifiez avec <span class="mono">node --version</span>, puis relancez.</div></details>
+<details><summary>La page React est blanche ou affiche une erreur de connexion</summary><div>Vérifiez les <b>trois</b> terminaux : Python, Node et React doivent tourner en même temps. Lisez ensuite le message de la page, et le terminal de Vite si la page est blanche.</div></details>
+<details><summary>J’ai modifié le code mais rien ne change</summary><div>Pour Python et Node, il faut <b>redémarrer le programme</b> : Ctrl + C, puis relancer la commande. Vérifiez aussi que vous avez enregistré le fichier (Ctrl + S). React se met à jour tout seul, sauf après une modification de <span class="mono">vite.config.js</span>.</div></details>
+<details><summary><span class="mono">npm install</span> échoue ou reste bloqué</summary><div>Vérifiez votre connexion et relancez. Les messages « WARN » et « vulnerabilities » ne sont pas des erreurs. Si rien ne bouge plusieurs minutes : Ctrl + C puis relancez.</div></details>
+
+<h2 id="revision"><span class="n">12</span>Questions de révision</h2>
+<p>Essayez de répondre <b>à voix haute</b> avant d’ouvrir la réponse. C’est exactement ce que je vous demanderai au début de la séance suivante.</p>
+<details><summary>Dessinez et expliquez les trois étages.</summary><div>React (porte 5173) affiche et reçoit les clics. Node.js (porte 3000) reçoit les demandes de React, les vérifie et les transmet. Python (porte 8000) calcule. Les flèches vont de React vers Node, puis de Node vers Python. Les réponses reviennent par le même chemin.</div></details>
+<details><summary>Que se passe-t-il quand vous cliquez sur le bouton ?</summary><div>React envoie une demande à Node (<span class="mono">GET /api/hello</span>). Node envoie lui-même une demande à Python (<span class="mono">GET /hello</span>). Python répond avec du JSON. Node ajoute deux champs et renvoie la réponse à React. React affiche le message.</div></details>
+<details><summary>Pourquoi React ne parle-t-il pas directement à Python ?</summary><div>Chaque étage a un rôle : Node est le serveur de la salle, il vérifie et transmet. React ne connaît que Node. On peut ainsi modifier ou protéger l’étage de calcul sans toucher à l’affichage.</div></details>
+<details><summary>Que désigne le 8000 dans <span class="mono">http://localhost:8000/hello</span> ? Pourquoi a-t-on besoin d’un port ?</summary><div>C’est le <b>port</b>, la porte sur laquelle Python écoute. L’adresse (<span class="mono">localhost</span>) désigne la machine, le port désigne le programme : sans port, le système ne saurait pas à quel programme livrer le paquet.</div></details>
+<details><summary>Qu’est-ce que HTTP ? Que signifie GET ?</summary><div>HTTP est le protocole du web : un client envoie une requête, un serveur renvoie une réponse. <span class="mono">GET</span> est le verbe qui demande de <b>lire</b> quelque chose.</div></details>
+<details><summary>Qu’est-ce que le JSON ? Citez deux erreurs classiques.</summary><div>Un format texte pour échanger des informations : chaque information a un nom (entre guillemets doubles) et une valeur. Erreurs classiques : guillemets simples ou absents, virgule en trop après le dernier élément.</div></details>
+<details><summary>Qu’est-ce qu’une API ? Donnez les routes de nos deux API.</summary><div>La liste de ce qu’on peut demander à un programme, avec la forme des réponses : le menu. Python : <span class="mono">GET /hello</span> et <span class="mono">GET /health</span>. Node : <span class="mono">GET /api/hello</span> et <span class="mono">GET /api/health</span>.</div></details>
+<details><summary>Python est éteint et vous cliquez : quel code obtenez-vous et pourquoi ?</summary><div>Un <b>502</b>. Node fonctionne et répond, mais il n’a pas pu obtenir de réponse de Python, l’étage derrière lui.</div></details>
+<details><summary>Quels étages faut-il relancer après une modification, et lesquels non ?</summary><div>Python et Node lisent leur fichier au démarrage : il faut les relancer (Ctrl + C puis la commande). React, avec Vite, se met à jour tout seul à l’enregistrement (sauf <span class="mono">vite.config.js</span>).</div></details>
+
+<h2 id="glossaire"><span class="n">13</span>Glossaire</h2>
+<table class="tbl">
+  <tr><th>Mot</th><th>Définition simple</th></tr>
+  <tr><td><b>Client</b></td><td>Celui qui demande.</td></tr>
+  <tr><td><b>Serveur</b></td><td>Un programme qui attend des demandes et y répond.</td></tr>
+  <tr><td><b>HTTP</b></td><td>Le protocole du web : règles de la conversation demande/réponse.</td></tr>
+  <tr><td><b>Requête</b></td><td>Le message qui demande quelque chose (verbe + adresse).</td></tr>
+  <tr><td><b>Réponse</b></td><td>Le message qui revient (code + contenu).</td></tr>
+  <tr><td><b>GET / POST</b></td><td>Verbes HTTP : lire / envoyer des données.</td></tr>
+  <tr><td><b>URL</b></td><td>L’adresse complète : protocole, hôte, port, chemin.</td></tr>
+  <tr><td><b>Adresse IP</b></td><td>Désigne une machine sur un réseau.</td></tr>
+  <tr><td><b>Port</b></td><td>La porte d’une machine sur laquelle un programme écoute.</td></tr>
+  <tr><td><b>localhost</b></td><td>Cet ordinateur-ci.</td></tr>
+  <tr><td><b>Paquet</b></td><td>Petit morceau de données qui voyage sur un réseau, avec son destinataire.</td></tr>
+  <tr><td><b>JSON</b></td><td>Le format texte des messages entre programmes.</td></tr>
+  <tr><td><b>API</b></td><td>La liste de ce qu’on peut demander à un programme : son menu.</td></tr>
+  <tr><td><b>Route</b></td><td>Une entrée du menu : un verbe et un chemin, par exemple <span class="mono">GET /hello</span>.</td></tr>
+  <tr><td><b>Étage (tier)</b></td><td>Chacun des trois programmes : React, Node.js, Python.</td></tr>
+  <tr><td><b>Terminal</b></td><td>La fenêtre où l’on lance des programmes en tapant du texte.</td></tr>
+  <tr><td><b>pip, npm</b></td><td>Les outils qui téléchargent du code déjà écrit, pour Python et pour JavaScript.</td></tr>
+  <tr><td><b>Dictionnaire / objet</b></td><td>Des paires nom → valeur (Python / JavaScript).</td></tr>
+  <tr><td><b>Fonction</b></td><td>Un bloc de code nommé qu’on peut exécuter.</td></tr>
+  <tr><td><b>Composant (React)</b></td><td>Une fonction qui retourne ce qu’on voit à l’écran.</td></tr>
+  <tr><td><b>JSX</b></td><td>Du HTML écrit dans du JavaScript.</td></tr>
+  <tr><td><b>useState</b></td><td>La mémoire d’un composant React : la changer redessine la page.</td></tr>
+  <tr><td><b>Proxy (Vite)</b></td><td>Règle qui envoie vers Node les demandes qui commencent par <span class="mono">/api</span>.</td></tr>
+  <tr><td><b>package.json</b></td><td>La carte d’identité d’un projet Node : son nom et ses bibliothèques.</td></tr>
+  <tr><td><b>node_modules</b></td><td>Le dossier des bibliothèques téléchargées par npm. On n’y touche jamais.</td></tr>
+</table>
+
+</article>
+</div>
+<script src="../assets/doc.js"></script>
+</body>
+</html>

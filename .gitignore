@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+.pytest_cache/
+dist/
+.DS_Store
+.claude/
+s1/_src/old-slides.html

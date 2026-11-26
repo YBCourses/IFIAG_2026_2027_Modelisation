@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modélisation par les graphes, Node.js et React · IFIAG</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/theme.css">
+<style>
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 17px; line-height: 1.55; }
+  .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  header.top { background: var(--cover-bg); color: var(--cover-fg); position: relative; overflow: hidden; }
+  header.top::after { content: ""; position: absolute; right: -80px; top: -80px; width: 420px; height: 420px; border-radius: 50%; border: 56px solid rgba(244,123,32,.16); }
+  header.top .wrap { padding-block: 40px 52px; display: grid; gap: 16px; position: relative; z-index: 1; }
+  .plate { background: #fff; border-radius: 14px; padding: 8px 18px; display: inline-flex; align-items: center; gap: 22px; justify-self: start; box-shadow: 0 8px 24px rgba(0,0,0,.25); margin-bottom: 8px; }
+  .plate img { height: 50px; width: auto; display: block; }
+  .plate .vsep { width: 1px; align-self: stretch; background: #d5deec; }
+  .eyebrow { font-weight: 700; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--cover-accent); }
+  h1 { margin: 0; font: 800 clamp(30px, 5vw, 54px)/1.08 var(--serif); text-wrap: balance; max-width: 22ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 16px; opacity: .9; }
+  .meta b { font-weight: 700; }
+  .fil { max-width: 62ch; font-size: 18px; color: #D6E4F5; margin: 4px 0 0; }
+  .toolbar { display: flex; justify-content: flex-end; padding-top: 14px; }
+  .tbtn { border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 8px; padding: 6px 14px; font: 600 14px var(--font); cursor: pointer; }
+  main .wrap { padding-block: 8px 56px; }
+  h2 { font: 800 22px var(--serif); margin: 30px 0 16px; color: var(--head); }
+  .arch { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: center; margin: 4px 0 8px; }
+  .tier { background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--tc); border-radius: 14px; padding: 14px 18px; }
+  .tier b { display: block; font: 800 16px var(--serif); color: var(--head); }
+  .tier span { font-size: 14.5px; color: var(--muted); }
+  .tier code { font: 700 13px var(--mono); color: var(--tc); }
+  .arr { font-size: 26px; color: var(--orange); font-weight: 800; }
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card.soon { background: transparent; border-style: dashed; }
+  .card .num { font: 800 14px var(--font); color: var(--orange); letter-spacing: .1em; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .card h3 { margin: 0; font: 800 20px/1.25 var(--serif); color: var(--head); }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .dur { font-size: 14px; color: var(--muted); }
+  .pill { display: inline-block; padding: 2px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: none; }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+  .pill.soon { background: var(--surface-2); color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; border-radius: 10px; padding: 10px 16px; font: 700 15px var(--font); border: 1px solid var(--line); color: var(--fg); background: var(--surface); cursor: pointer; }
+  .btn:hover { border-color: var(--orange); }
+  .btn.pri { background: var(--orange); border-color: var(--orange); color: #fff; }
+  .btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+  .files { display: grid; gap: 6px; }
+  .file { display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 15px; background: var(--bg); }
+  .file small { color: var(--muted); font-weight: 600; }
+  .file a { color: var(--accent); font: 700 14px var(--font); text-decoration: none; padding: 4px 8px; }
+  .file a:hover { text-decoration: underline; }
+  .empty { color: var(--muted); font-size: 15px; border: 1px dashed var(--line); border-radius: 12px; padding: 16px 18px; }
+  .help { font-size: 14px; color: var(--muted); margin-top: 24px; }
+  kbd { background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 7px; font: 600 12px ui-monospace, Consolas, monospace; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  footer { border-top: 1px solid var(--line); padding: 20px 0 30px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 720px) { .arch { grid-template-columns: 1fr; } .arr { transform: rotate(90deg); justify-self: center; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="plate"><img src="assets/ifiag-logo.png" alt="IFIAG, École de Formation Professionnelle"><span class="vsep"></span><img src="assets/cnam-crop.png" alt="CNAM, partenaire de l’IFIAG"></div>
+    <div class="eyebrow" id="h-ecole"></div>
+    <h1 id="h-titre"></h1>
+    <div class="meta"><span id="h-module"></span><span id="h-ens"></span></div>
+    <p class="fil" id="h-fil"></p>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="toolbar"><button class="tbtn" id="theme" type="button">Thème clair / sombre</button></div>
+
+    <h2>L’application que nous construisons</h2>
+    <div class="arch" aria-label="Architecture à trois étages">
+      <div class="tier t-react" style="--tc:var(--t-react)"><b>React</b><span>Ce que l’utilisateur voit et clique</span><br><code>port 5173</code></div>
+      <div class="arr">→</div>
+      <div class="tier t-node" style="--tc:var(--t-node)"><b>Node.js · Express</b><span>Reçoit, vérifie, transmet</span><br><code>port 3000</code></div>
+      <div class="arr">→</div>
+      <div class="tier t-python" style="--tc:var(--t-python)"><b>Python · Flask</b><span>Calcule : les algorithmes de graphes</span><br><code>port 8000</code></div>
+    </div>
+
+    <h2>Séances</h2>
+    <div class="grid" id="grid"></div>
+    <h2>Ressources du cours</h2>
+    <div id="res"></div>
+    <p class="help">Dans un diaporama : <kbd>→</kbd> avancer, <kbd>←</kbd> reculer, <kbd>O</kbd> aperçu, <kbd>N</kbd> notes, <kbd>F</kbd> plein écran, <kbd>?</kbd> aide.</p>
+  </div>
+</main>
+<footer><div class="wrap">IFIAG · en partenariat avec le CNAM · Année universitaire <span id="f-annee"></span></div></footer>
+
+<script src="assets/course.js"></script>
+<script>
+(function () {
+  var C = window.COURSE, $ = function (id) { return document.getElementById(id); };
+  $('h-ecole').textContent = C.ecole + ' · ' + C.partenaire + ' · ' + C.annee;
+  $('h-titre').textContent = C.titre;
+  $('h-module').textContent = C.module;
+  $('h-ens').innerHTML = 'Enseignant : <b></b>'; $('h-ens').querySelector('b').textContent = C.enseignant;
+  $('h-fil').textContent = C.fil || '';
+  $('f-annee').textContent = C.annee;
+
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function fileRow(f) {
+    var r = el('div', 'file'); var l = el('span', null, f.nom); l.appendChild(el('small', null, ' ' + (f.type || '')));
+    var a = el('a', null, 'Télécharger'); a.href = f.chemin; a.setAttribute('download', f.chemin.split('/').pop());
+    r.append(l, a); return r;
+  }
+  var g = $('grid');
+  C.seances.forEach(function (s) {
+    var ok = s.statut === 'disponible';
+    var c = el('article', 'card' + (ok ? '' : ' soon'));
+    var n = el('div', 'num'); n.append(el('span', null, 'Séance ' + s.n), el('span', 'pill ' + (ok ? 'ok' : 'soon'), ok ? 'Disponible' : 'À venir'));
+    c.append(n, el('h3', null, s.titre), el('p', null, s.resume), el('div', 'dur', s.duree));
+    if (s.fichiers && s.fichiers.length) { var fl = el('div', 'files'); s.fichiers.forEach(function (f) { fl.appendChild(fileRow(f)); }); c.appendChild(fl); }
+    var a = el('div', 'actions');
+    if (s.diaporama) { var d = el('a', 'btn pri', 'Ouvrir le diaporama'); d.href = s.diaporama; a.appendChild(d); }
+    if (s.support) { var p = el('a', 'btn', 'Support de cours'); p.href = s.support; a.appendChild(p); }
+    if (s.tp) { var tpb = el('a', 'btn', 'Sujet de TP'); tpb.href = s.tp; a.appendChild(tpb); }
+    if (a.children.length) c.appendChild(a);
+    g.appendChild(c);
+  });
+  var res = $('res'), all = (C.ressources || []);
+  if (all.length) { var fl2 = el('div', 'files'); all.forEach(function (f) { fl2.appendChild(fileRow(f)); }); res.appendChild(fl2); }
+  else res.appendChild(el('div', 'empty', 'Les fichiers à télécharger (modèles de départ, sujets de TP, corrigés) apparaîtront ici au fil des séances.'));
+
+  $('theme').addEventListener('click', function () {
+    var r = document.documentElement, dark = r.getAttribute('data-theme') === 'dark' || (!r.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    var nt = dark ? 'light' : 'dark'; r.setAttribute('data-theme', nt);
+    try { localStorage.setItem('ifiag-theme', nt); } catch (e) {}
+  });
+  try { var t0 = localStorage.getItem('ifiag-theme'); if (t0) document.documentElement.setAttribute('data-theme', t0); } catch (e) {}
+})();
+</script>
+</body>
+</html>
