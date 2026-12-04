@@ -25,9 +25,12 @@ window.COURSE = {
       ]
     },
     {
-      n: 2, titre: "Un réseau, des messages : JSON et graphes", duree: "2 h", statut: "bientot",
-      resume: "Début de séance : clinique de lancement (on règle les soucis du TP 1). Puis modéliser un réseau de transport : sommets, arêtes, poids, listes et matrices d’adjacence, en JSON.",
-      diaporama: null, support: null, fichiers: []
+      n: 2, titre: "Un réseau, des messages", duree: "2 h de cours, puis TP à terminer à la maison si besoin", statut: "disponible",
+      resume: "Début de séance : clinique de lancement (on règle les soucis du TP 1). Puis on décrit un réseau de villes (sommets, arêtes, poids), on apprend les listes et les boucles en Python, on code une liste d’adjacence et on l’affiche dans React via Node.",
+      diaporama: "s2/slides.html", support: "s2/support.html", tp: "s2/tp.html",
+      fichiers: [
+        { nom: "app.py · le service Python avec le graphe et 4 TODO", chemin: "files/s2/app.py", type: "PY" }
+      ]
     },
     {
       n: 3, titre: "Parcourir un graphe : BFS et DFS", duree: "2 h", statut: "bientot",

@@ -1,0 +1,189 @@
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">3</div>
+  <div class="eyebrow">Chapitre 3</div>
+  <h2>Un graphe dans le code</h2>
+  <div class="q">Comment <b>ranger</b> un graphe dans la mémoire d’un programme Python ?</div>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Un graphe dans le code">
+  <h2 class="title">Première idée : deux listes</h2>
+  <div class="split even" style="align-items:start;grid-template-columns:7fr 5fr">
+    <div class="col" style="gap:20px">
+      <pre class="gx-code step" data-g="1" style="font-size:25px"><span class="cm"># 1. toutes les villes (les sommets)</span>
+villes = [<span class="y">"Rabat"</span>, <span class="y">"Casablanca"</span>, <span class="y">"Fès"</span>, <span class="y">"Marrakech"</span>]</pre>
+      <pre class="gx-code step" data-g="2" style="font-size:25px"><span class="cm"># 2. toutes les routes (les arêtes)</span>
+routes = [
+    {<span class="y">"de"</span>: <span class="y">"Rabat"</span>, <span class="y">"vers"</span>: <span class="y">"Casablanca"</span>, <span class="y">"km"</span>: 90},
+    {<span class="y">"de"</span>: <span class="y">"Rabat"</span>, <span class="y">"vers"</span>: <span class="y">"Fès"</span>, <span class="y">"km"</span>: 200},
+    {<span class="y">"de"</span>: <span class="y">"Casablanca"</span>, <span class="y">"vers"</span>: <span class="y">"Marrakech"</span>, <span class="y">"km"</span>: 240},
+]</pre>
+      <p class="txt step" data-g="3">Ça marche. Mais posons la question : <b>qui sont les voisins de Rabat ?</b></p>
+    </div>
+    <div class="col">
+      <div class="panel gx-fig tall" data-gx="g4" data-w="1" data-label="Le réseau à quatre villes que les deux listes décrivent"></div>
+    </div>
+  </div>
+  <aside class="notes">On garde le dessin du graphe à droite pendant toute la construction : les étudiants relient ce qu’ils voient (4 villes, 3 routes) à ce qu’on écrit. Étape 1 : la liste des villes. Étape 2 : la liste des routes, chacune avec son départ, son arrivée et sa distance. Étape 3 : la question. Sur la diapositive suivante, on voit pourquoi cette organisation est peu pratique.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Un graphe dans le code">
+  <h2 class="title">Deux listes : qui sont les voisins de Rabat ?</h2>
+  <div class="split even" style="align-items:start;grid-template-columns:7fr 5fr">
+    <div class="col" style="gap:24px">
+      <table class="tbl step" data-g="1" style="font-size:30px">
+        <tr><th>Route lue</th><th>Concerne Rabat ?</th></tr>
+        <tr><td>Rabat — Casablanca</td><td class="t-ok">oui</td></tr>
+        <tr><td>Rabat — Fès</td><td class="t-ok">oui</td></tr>
+        <tr><td>Casablanca — Marrakech</td><td class="t-bad">non</td></tr>
+      </table>
+      <div class="callout warn step" data-g="2">Il faut lire <b>toutes les routes</b>, une par une. Avec 3 routes, ça va. Avec <b>10 000 routes</b>, c’est <b>10 000 lectures</b> pour une seule question.</div>
+    </div>
+    <div class="col">
+      <div class="panel gx-fig tall" data-gx="g4" data-w="1" data-hi-node="Rabat" data-nb="auto" data-label="Rabat et ses deux voisins mis en évidence"></div>
+    </div>
+  </div>
+  <aside class="notes">Pour répondre à « qui sont les voisins de Rabat ? », il faut parcourir toutes les routes et garder celles qui parlent de Rabat. Sur un vrai réseau (des milliers de routes) c’est lent. On cherche donc une organisation où la réponse est déjà rangée « à côté » de la ville : c’est la liste d’adjacence, à la diapositive suivante.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Un graphe dans le code">
+  <h2 class="title">La liste d’adjacence : pour chaque ville, ses voisins</h2>
+  <div class="split">
+    <div class="col" style="gap:24px">
+      <div class="def" data-t="Définition" style="font-size:33px">Une <span class="kw">liste d’adjacence</span> range, <b>pour chaque ville</b>, <b>la liste de ses voisins</b> avec la distance.</div>
+      <table class="tbl step" data-g="1" style="font-size:27px">
+        <tr><th>Ville</th><th></th><th>Voisins (distance)</th></tr>
+        <tr><td><b>Rabat</b></td><td class="acc">→</td><td>Casablanca (90), Fès (200)</td></tr>
+        <tr><td><b>Casablanca</b></td><td class="acc">→</td><td>Rabat (90), Marrakech (240)</td></tr>
+        <tr><td><b>Fès</b></td><td class="acc">→</td><td>Rabat (200)</td></tr>
+        <tr><td><b>Marrakech</b></td><td class="acc">→</td><td>Casablanca (240)</td></tr>
+      </table>
+      <div class="callout step" data-g="2" style="font-size:31px">Maintenant, les voisins de Rabat sont <b>déjà là, à côté de Rabat</b>. Plus besoin de tout relire.</div>
+    </div>
+    <div class="panel gx-fig tall" data-gx="g4" data-w="1" data-label="Le graphe à quatre villes avec les distances"></div>
+  </div>
+  <aside class="notes">Définition centrale de la séance. Chaque ligne du tableau correspond à une ville du dessin. Faites remarquer que chaque route apparaît deux fois : la route Rabat — Casablanca (90) est écrite sur la ligne de Rabat et sur la ligne de Casablanca. C’est normal : le réseau est non orienté. Cette organisation est la plus utilisée en pratique, on la retrouvera dans tous les algorithmes du cours.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Un graphe dans le code">
+  <h2 class="title">Démonstration : lire une liste d’adjacence</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Relier <b>chaque ligne</b> de la liste à <b>une ville</b> du dessin.</div>
+    <div class="panel"><span class="tag">Observer</span>Quand on choisit une ville, ses <b>voisins</b> s’allument sur le dessin.</div>
+    <div class="panel"><span class="tag">À essayer</span>Cliquez sur une ville du dessin, ou sur une ligne de la liste.</div>
+  </div>
+  <div class="gate step"><div id="b-adj"></div></div>
+  <aside class="notes">Laissez la classe manipuler. Demandez : combien de voisins a Rabat ? et Fès ? (deux et un). Faites remarquer que le degré est simplement le nombre de voisins de la ligne. Montrez qu’on peut cliquer sur le dessin ou sur la liste : c’est la même information vue de deux manières.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Un graphe dans le code">
+  <h2 class="title">Construire la liste d’adjacence pas à pas</h2>
+  <div class="col" style="gap:20px">
+<pre class="gx-code" style="font-size:30px;line-height:1.7"><span class="step" data-g="1" style="display:block">graphe = {}  <span class="cm"># un dictionnaire vide : aucune ville pour l’instant</span></span><span class="step" data-g="2" style="display:block">graphe[<span class="y">"Rabat"</span>] = []  <span class="cm"># on ajoute Rabat, avec une liste de voisins vide</span></span><span class="step" data-g="3" style="display:block">graphe[<span class="y">"Rabat"</span>].append({<span class="y">"ville"</span>: <span class="y">"Casablanca"</span>, <span class="y">"km"</span>: 90})  <span class="cm"># 1er voisin</span></span><span class="step" data-g="4" style="display:block">graphe[<span class="y">"Rabat"</span>].append({<span class="y">"ville"</span>: <span class="y">"Fès"</span>, <span class="y">"km"</span>: 200})  <span class="cm"># 2e voisin</span></span><span class="step" data-g="5" style="display:block">graphe[<span class="y">"Casablanca"</span>] = []  <span class="cm"># puis la ville suivante...</span></span></pre>
+    <div class="callout step" data-g="6">Chaque <b>ville</b> est une <b>clé</b>, chaque clé reçoit une <b>liste</b>, et chaque voisin est un <b>petit dictionnaire</b> ajouté avec <span class="mono">append</span>. On répète pour les 4 villes.</div>
+    <div class="callout step" data-g="7">Écrit d’un seul bloc, le résultat est le dictionnaire de la slide suivante.</div>
+  </div>
+  <aside class="notes">Construction pas à pas, sans question : on part d’un dictionnaire vide, on ajoute une clé (une ville) avec une liste vide, puis on remplit cette liste avec append, un voisin à la fois. On retrouve les trois outils du jour : dictionnaire, liste, append. On s’arrête à Casablanca pour ne pas surcharger : les deux autres villes suivent le même motif. Ensuite, la slide suivante montre le résultat complet écrit d’un coup, comme dans le fichier app.py du TP.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Un graphe dans le code">
+  <h2 class="title">En Python : un dictionnaire de listes</h2>
+  <div class="col" style="gap:22px">
+<pre class="gx-code" style="font-size:27px">graphe = {
+    <span class="gx-z1">"Rabat"</span>: <span class="gx-z2">[</span><span class="gx-z3">{"ville": "Casablanca", "km": 90}</span>, <span class="gx-z3">{"ville": "Fès", "km": 200}</span><span class="gx-z2">]</span>,
+    <span class="gx-z1">"Casablanca"</span>: <span class="gx-z2">[</span><span class="gx-z3">{"ville": "Rabat", "km": 90}</span>, <span class="gx-z3">{"ville": "Marrakech", "km": 240}</span><span class="gx-z2">]</span>,
+    <span class="gx-z1">"Fès"</span>: <span class="gx-z2">[</span><span class="gx-z3">{"ville": "Rabat", "km": 200}</span><span class="gx-z2">]</span>,
+    <span class="gx-z1">"Marrakech"</span>: <span class="gx-z2">[</span><span class="gx-z3">{"ville": "Casablanca", "km": 240}</span><span class="gx-z2">]</span>,
+}</pre>
+    <div class="gx-legend">
+      <div class="l z1 step" data-g="1"><b>"Rabat"</b><br>La <b>clé</b> : le nom de la ville. C’est ce qu’on cherche dans le dictionnaire.</div>
+      <div class="l z2 step" data-g="2"><b>[ … ]</b><br>La <b>liste</b> des voisins de cette ville. Elle peut en contenir 0, 1, 2…</div>
+      <div class="l z3 step" data-g="3"><b>{ … }</b><br>Un <b>voisin</b> : un petit dictionnaire avec deux informations, <span class="mono">ville</span> et <span class="mono">km</span>.</div>
+    </div>
+    <div class="callout step" data-g="4">C’est <b>la même forme que le JSON</b> vu en séance 1 : ce dictionnaire pourra voyager tel quel jusqu’à React.</div>
+  </div>
+  <aside class="notes">Dictionnaire de listes de petits dictionnaires : trois niveaux imbriqués, que les étudiants ont déjà vus séparément (dictionnaire en séance 1, liste en début de séance). Lisez le code zone par zone : la clé (bleu), la liste (orange), le voisin (vert). C’est exactement le contenu du fichier app.py du TP. Rappelez le JSON imbriqué de la séance 1 avec la fiche d’étudiant : même principe.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Un graphe dans le code">
+  <h2 class="title">Ajouter le poids : voisin + distance</h2>
+  <div class="col" style="gap:16px">
+    <div class="b"><div class="small" style="font-size:31px"><b>Sans poids</b> : on sait <b>qui</b> est voisin, pas à quelle distance.</div>
+<pre class="gx-code" style="font-size:28px;padding:16px 28px">"Rabat": [<span class="y">"Casablanca"</span>, <span class="y">"Fès"</span>]</pre></div>
+    <div class="b step" data-g="1"><div class="small" style="font-size:31px"><b>Avec poids</b> : chaque voisin devient <b>un petit dictionnaire</b> à deux informations.</div>
+<pre class="gx-code" style="font-size:28px;padding:16px 28px">"Rabat": [{<span class="y">"ville"</span>: <span class="y">"Casablanca"</span>, <span class="y">"km"</span>: 90}, {<span class="y">"ville"</span>: <span class="y">"Fès"</span>, <span class="y">"km"</span>: 200}]</pre></div>
+    <table class="tbl gx-tr step" data-g="2" style="font-size:31px">
+      <tr><th>Pour lire…</th><th>On écrit</th><th>On obtient</th></tr>
+      <tr class="step" data-g="3"><td>les voisins de Rabat</td><td class="mono">graphe["Rabat"]</td><td>la liste de ses 2 voisins</td></tr>
+      <tr class="step" data-g="4"><td>le nom du premier voisin</td><td class="mono">graphe["Rabat"][0]["ville"]</td><td class="mono">"Casablanca"</td></tr>
+      <tr class="step" data-g="5"><td>sa distance</td><td class="mono">graphe["Rabat"][0]["km"]</td><td class="mono">90</td></tr>
+    </table>
+  </div>
+  <aside class="notes">Un voisin porte deux informations (son nom et la distance) : on utilise donc un petit dictionnaire, comme pour la fiche d’étudiant. Faites lire le tableau ligne par ligne en rappelant que le premier élément d’une liste est à l’indice 0, vu au début de la séance. Les crochets s’enchaînent de gauche à droite : d’abord la ville, puis le voisin, puis l’information voulue.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Un graphe dans le code">
+  <h2 class="title">Parcourir la structure avec deux for</h2>
+  <div class="split even" style="grid-template-columns:7fr 5fr;gap:48px">
+    <div class="col" style="gap:20px">
+<pre class="gx-code" style="font-size:24px"><span class="k">for</span> ville <span class="k">in</span> graphe:
+    <span class="k">for</span> voisin <span class="k">in</span> graphe[ville]:
+        print(ville, <span class="y">"->"</span>, voisin[<span class="y">"ville"</span>], voisin[<span class="y">"km"</span>])</pre>
+      <div class="txt step" data-g="1" style="font-size:33px">La boucle <b>extérieure</b> prend chaque ville. La boucle <b>intérieure</b> prend chacun de ses voisins.</div>
+    </div>
+    <div class="gx-out">
+      <div class="step" data-g="1"><span class="o">Rabat</span> -> Casablanca 90</div>
+      <div class="step" data-g="1"><span class="o">Rabat</span> -> Fès 200</div>
+      <div class="step" data-g="2"><span class="o">Casablanca</span> -> Rabat 90</div>
+      <div class="step" data-g="2"><span class="o">Casablanca</span> -> Marrakech 240</div>
+      <div class="step" data-g="3"><span class="o">Fès</span> -> Rabat 200</div>
+      <div class="step" data-g="4"><span class="o">Marrakech</span> -> Casablanca 240</div>
+    </div>
+  </div>
+  <div class="callout warn step" data-g="5"><b>On lit toute la structure</b>, ville après ville. On ne suit <b>pas</b> les routes de proche en proche depuis une ville de départ : cela, c’est le <b>parcours BFS/DFS</b> de la séance 3.</div>
+  <aside class="notes">Distinction à répéter clairement : ici « parcourir » veut dire lire toute la structure de données, comme on lirait un tableau. On ne part pas d’une ville pour explorer le réseau en suivant les routes ; cela viendra en séance 3 avec la file et la pile. Faites remarquer que chaque route est affichée deux fois (6 lignes pour 3 routes) : c’est la conséquence du réseau non orienté.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Un graphe dans le code">
+  <h2 class="title">Ce que ce parcours permet de répondre</h2>
+  <table class="tbl gx-tr" style="font-size:30px">
+    <tr><th>Question</th><th>Comment</th><th>Sur notre graphe</th></tr>
+    <tr class="step" data-g="1"><td>Quelles sont les villes ?</td><td>une boucle sur les clés</td><td>Rabat, Casablanca, Fès, Marrakech</td></tr>
+    <tr class="step" data-g="2"><td>Quels sont les voisins de Rabat ?</td><td class="mono">graphe["Rabat"]</td><td>Casablanca, Fès</td></tr>
+    <tr class="step" data-g="3"><td>Quel est le degré de Rabat ?</td><td class="mono">len(graphe["Rabat"])</td><td class="mono">2</td></tr>
+    <tr class="step" data-g="4"><td>Combien de routes ?</td><td>somme des degrés, divisée par 2</td><td class="mono">3</td></tr>
+  </table>
+  <div class="callout step" data-g="5"><b>Pourquoi diviser par 2 ?</b> Chaque route est écrite <b>deux fois</b> : 6 lignes dans la liste pour <b>3 routes</b>.</div>
+  <aside class="notes">Ce tableau résume ce qu’on fait dans le TP : trois petites fonctions (lister les villes, calculer le degré, compter les routes). Pour le dernier calcul, faites compter : degrés 2, 2, 1, 1, soit 6 ; 6 divisé par 2 donne 3 routes. L’opération // de Python donne le quotient entier d’une division, elle sera rappelée dans le TP.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Un graphe dans le code">
+  <h2 class="title">Démonstration : modifier le graphe</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Voir comment la <b>liste d’adjacence</b> et le <b>dessin</b> restent liés.</div>
+    <div class="panel"><span class="tag">Observer</span>Les nombres calculés à droite : <b>villes, routes, degrés</b>.</div>
+    <div class="panel"><span class="tag">À essayer</span>Changez une distance, ajoutez ou retirez un voisin, puis oubliez un sens.</div>
+  </div>
+  <div class="gate step"><div id="b-lab"></div></div>
+  <aside class="notes">Faites trois manipulations devant la classe. 1 : changez une distance sur une ville ; le dessin change, mais la distance de l’autre sens reste ancienne : un avertissement apparaît. 2 : retirez un voisin, puis ajoutez-le. 3 : appuyez sur « Oublier le sens inverse » : le trait devient une flèche en pointillés, le message dit que la route n’existe que dans un sens, et le nombre de routes devient faux (2 au lieu de 3). C’est l’erreur la plus fréquente avec un réseau non orienté.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Un graphe dans le code">
+  <h2 class="title">Les erreurs classiques</h2>
+  <div class="gx-errc">
+    <div class="c step" data-g="1"><h3>Ville inconnue</h3>
+      <div class="gx-err">graphe["Meknès"]
+<span class="r">KeyError: 'Meknès'</span></div>
+      <div class="why">Meknès n’est pas une <b>clé</b> du dictionnaire : la ville n’a pas été ajoutée.</div></div>
+    <div class="c step" data-g="2"><h3>Sens inverse oublié</h3>
+      <div class="gx-err">"Rabat": [{"ville": "Fès", …}]
+"Fès": <span class="r">[]</span></div>
+      <div class="why">Rabat voit Fès, mais Fès ne voit pas Rabat. Le nombre de routes est faux : <b>2 au lieu de 3</b>.</div></div>
+    <div class="c step" data-g="3"><h3>Faute de frappe sur une clé</h3>
+      <div class="gx-err">voisin["Ville"]
+<span class="r">KeyError: 'Ville'</span></div>
+      <div class="why">Python distingue majuscules et minuscules : la clé est <span class="mono">"ville"</span>, pas <span class="mono">"Ville"</span>.</div></div>
+  </div>
+  <div class="callout step" data-g="4">Devant un <b>KeyError</b>, lisez le nom entre apostrophes : c’est <b>la clé qui n’existe pas</b>.</div>
+  <aside class="notes">Trois erreurs que les étudiants feront dans le TP. Pour la première et la troisième, Python affiche un KeyError suivi du nom de la clé introuvable : c’est la phrase à lire. La deuxième ne produit aucune erreur : le programme tourne, mais le résultat est faux. C’est la plus dangereuse, d’où l’habitude de vérifier les nombres (par exemple le nombre de routes) après chaque modification.</aside>
+</section>

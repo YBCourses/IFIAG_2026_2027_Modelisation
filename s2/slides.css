@@ -1,0 +1,55 @@
+/* Éléments communs aux diapositives de la séance 1 */
+  .tiers { display: flex; align-items: stretch; justify-content: center; gap: 30px; flex: 1; min-height: 0; max-height: 560px; }
+  .tier3 { flex: 1; background: var(--surface); border: 3px solid var(--line); border-top: 16px solid var(--tc); border-radius: 22px; padding: 28px 30px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 14px 36px rgba(6,37,74,.08); }
+  .tier3 .nm { font: 800 46px/1.1 var(--serif); color: var(--head); }
+  .tier3 .rl { font-size: 33px; line-height: 1.3; }
+  .tier3 .pt { margin-top: auto; font: 700 34px var(--mono); color: var(--tc); }
+  .tier3 .lg { font-size: 26px; color: var(--muted); }
+  .tiers .ar { align-self: center; font-size: 70px; color: var(--orange); font-weight: 800; line-height: 1; }
+  .rolecol { flex: 1; background: var(--surface); border: 3px solid var(--line); border-top: 16px solid var(--tc); border-radius: 22px; padding: 26px 32px; display: flex; flex-direction: column; gap: 14px; font-size: 33px; line-height: 1.38; }
+  .rolecol .k { font: 800 24px var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--head); }
+  .rolecol h3 { margin: 0; font: 800 42px/1.1 var(--serif); color: var(--head); }
+  .rolecol .eq { margin-top: auto; font: 700 34px var(--mono); color: var(--tc); border-top: 3px solid var(--line); padding-top: 14px; }
+  .cs { display: flex; align-items: center; justify-content: center; gap: 0; flex: 1; max-height: 420px; }
+  .csbox { width: 520px; background: var(--surface); border: 4px solid var(--line); border-radius: 24px; padding: 30px; text-align: center; font-size: 34px; box-shadow: 0 14px 36px rgba(6,37,74,.08); }
+  .csbox b { display: block; font: 800 50px var(--serif); color: var(--head); margin-bottom: 6px; }
+  .csmid { width: 360px; text-align: center; }
+  .csmid .a1, .csmid .a2 { font: 700 30px var(--mono); padding: 8px 0; }
+  .csmid .a1 { color: var(--accent); } .csmid .a2 { color: var(--orange); }
+  .csmid .ln { height: 6px; border-radius: 3px; margin: 6px 0; background: var(--accent); }
+  .csmid .ln.o { background: var(--orange); }
+  .flowrow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; align-items: stretch; flex: 1; max-height: 470px; }
+  .flowrow .c { position: relative; min-width: 0; overflow-wrap: anywhere; background: var(--surface); border: 3px solid var(--line); border-radius: 22px; padding: 28px 14px; text-align: center; font-size: 27px; line-height: 1.3; margin-right: 38px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  .flowrow .c:last-child { margin-right: 0; }
+  .flowrow .c::after { content: "›"; position: absolute; right: -37px; top: 50%; transform: translateY(-58%); font-size: 64px; color: var(--orange); }
+  .flowrow .c:last-child::after { display: none; }
+  .flowrow .c b.n { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: var(--orange); color: #fff; font-size: 32px; }
+  .flowrow .c .d { margin-top: auto; font: 700 28px var(--mono); color: var(--accent); }
+  .flowrow .c.hot { background: var(--cover-bg); color: #fff; border-color: var(--cover-bg); }
+  .flowrow .c.hot .d { color: var(--cover-accent); }
+  .plan { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; flex: 1; max-height: 520px; align-content: start; position: relative; padding-top: 36px; }
+  .plan::before { content: ""; position: absolute; left: 3%; right: 3%; top: 56px; height: 6px; background: var(--line); border-radius: 3px; }
+  .plan .p { position: relative; display: flex; flex-direction: column; gap: 14px; }
+  .plan .dot { width: 44px; height: 44px; border-radius: 50%; background: var(--orange); border: 6px solid var(--bg); margin: 0 auto; z-index: 1; box-shadow: 0 0 0 4px var(--orange-soft); }
+  .plan .panel { padding: 22px 22px; font-size: 27px; flex: 1; }
+  .plan .panel h3 { font-size: 32px; }
+  .plan .t { font: 700 26px var(--mono); color: var(--accent); }
+  .tree { font: 600 31px/1.6 var(--mono); background: var(--code-bg); color: var(--code-fg); border-radius: 18px; padding: 26px 34px; white-space: pre; }
+  .tree .d { color: #FFB57A; } .tree .c { color: var(--code-dim); }
+  .term { font: 600 31px/1.6 var(--mono); background: #0A1B33; color: #E8EFFA; border-radius: 16px; padding: 20px 28px; white-space: pre; }
+  .term .pr { color: #8FD0FF; } .term .g { color: #7ED17E; } .term .w { color: #F3CB4A; } .term .r { color: #FF9C8C; } .term .c { color: #8196B3; }
+  .check { background: var(--ok-soft); border-left: 10px solid var(--ok); border-radius: 14px; padding: 18px 28px; font-size: 32px; line-height: 1.35; }
+  .check b { color: var(--ok); }
+  .hint { background: var(--orange-soft); border-left: 10px solid var(--orange); border-radius: 14px; padding: 18px 28px; font-size: 31px; line-height: 1.35; }
+  .net text { font-family: var(--font); }
+  .big3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; flex: 1; max-height: 560px; }
+  .big3 .c { background: var(--surface); border: 3px solid var(--line); border-radius: 22px; padding: 30px 30px; display: flex; flex-direction: column; gap: 14px; font-size: 36px; line-height: 1.35; }
+  .big3 .c .n { font: 800 90px/1.05 var(--serif); color: var(--orange); }
+  .big3 .c h3 { margin: 0; font: 800 44px/1.1 var(--serif); color: var(--head); }
+  .blank3 { display: flex; gap: 26px; align-items: center; justify-content: center; flex: 1; max-height: 420px; }
+  .blank3 .bx { flex: 1; border: 5px dashed var(--line); border-radius: 22px; min-height: 250px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; font-size: 34px; color: var(--muted); text-align: center; padding: 20px; }
+  .blank3 .bx.f { border-style: solid; border-color: var(--tc); border-top-width: 14px; color: var(--head); background: var(--surface); }
+  .blank3 .bx.f b { font: 800 44px var(--serif); }
+  .blank3 .bx.f .pt { font: 700 34px var(--mono); color: var(--tc); }
+  .blank3 .ar { font-size: 64px; color: var(--orange); font-weight: 800; }
+  .t-ok { color: var(--ok); } .t-warn { color: var(--warn); } .t-bad { color: var(--bad); }

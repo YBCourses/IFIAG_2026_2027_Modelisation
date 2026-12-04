@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TP 2 · Un réseau de villes</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/doc.css">
+<style>
+  /* Encadrés propres au TP : ce que fait le code, ce qu'on doit voir, à compléter */
+  .fait, .voir, .todo { border-left: 6px solid var(--accent); background: var(--accent-soft); border-radius: 0 12px 12px 0; padding: 12px 18px; margin: 14px 0; }
+  .voir { border-left-color: var(--ok); background: var(--ok-soft); }
+  .todo { border-left-color: var(--orange); background: var(--orange-soft); }
+  .fait > b:first-child { color: var(--accent); }
+  .voir > b:first-child { color: var(--ok); }
+  .todo > b:first-child { color: var(--orange); }
+  .fait p, .voir p, .todo p { margin: 6px 0 0; }
+  .fait ul, .voir ul, .todo ul { margin: 6px 0 0; }
+  .arbo { background: var(--code-bg); color: var(--code-fg); font: 500 15px/1.6 var(--mono); border-radius: 12px; padding: 14px 20px; white-space: pre; overflow-x: auto; margin: 14px 0; }
+  .arbo .c { color: var(--code-dim); } .arbo .d { color: #FFB57A; } .arbo .n { color: #7ED17E; }
+  .nb { font-size: 14px; color: var(--muted); }
+  .tag3 { display: inline-block; border-radius: 99px; padding: 1px 12px; font-weight: 800; font-size: 13px; color: #fff; vertical-align: 2px; }
+  .tag3.py { background: #D9A400; color: #1a1f29; } .tag3.nd { background: #3E9B3E; } .tag3.rc { background: #1D8FC4; }
+  .tag3.td { background: var(--orange); }
+  .tbl td code, .tbl td .mono { white-space: nowrap; }
+  details.sol { margin: 8px 0 16px; }
+</style>
+</head>
+<body data-tp="tp2" data-seance="2" data-titre="TP 2 · Un réseau de villes" data-fichiers="une capture d’écran de la page React avec les cartes des villes">
+<header class="top"><div class="gut">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG, École de Formation Professionnelle"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM, partenaire de l’IFIAG" style="height:34px"></div>
+  <div class="eyebrow">Modélisation · Node.js · React · Séance 2</div>
+  <h1>TP 2 · Un réseau de villes</h1>
+  <div class="meta"><span>Un tutoriel avec quelques blancs à compléter</span><span>Environ 2 h, à terminer à la maison si besoin</span><span>Yassine Ben-Aboud</span></div>
+  <nav class="links"><a href="../index.html">Accueil du cours</a><a href="slides.html">Diaporama</a><a href="support.html">Support de cours</a><a class="cur" href="tp.html">Sujet du TP 2</a><button class="tbtn" id="theme" type="button">Thème clair / sombre</button></nav>
+</div></header>
+
+<div class="gut layout">
+<aside class="toc"><h4>Sommaire</h4>
+  <a href="#identite">Vos informations</a>
+  <a href="#mode">Comment utiliser ce TP</a>
+  <a href="#dossier">Votre dossier de travail</a>
+  <a href="#p0">Partie 0 · Tout redémarre ?</a>
+  <a href="#p1">Partie 1 · Python : le graphe</a>
+  <a href="#p2">Partie 2 · Node.js : la route</a>
+  <a href="#p3">Partie 3 · React : les cartes</a>
+  <a href="#p4">Partie 4 · Modifier les données</a>
+  <a href="#p5">Partie 5 · Casser</a>
+  <a href="#p6">Bonus</a>
+  <a href="#preuve">Preuve de lancement</a>
+  <a href="#envoi">Envoyer le compte rendu</a>
+  <a href="#aide">Aide</a>
+</aside>
+<article>
+
+<h2 id="identite">Vos informations</h2>
+<div class="ident">
+  <label>Nom<input id="f-nom" data-k="nom" autocomplete="family-name" placeholder="Nom de famille"></label>
+  <label>Prénom<input id="f-prenom" data-k="prenom" autocomplete="given-name" placeholder="Prénom"></label>
+  <label>Groupe ou filière<input id="f-groupe" data-k="groupe" placeholder="Par exemple : 1A, groupe 2"></label>
+  <label>Binôme (facultatif)<input id="f-binome" data-k="binome" placeholder="Nom et prénom de votre binôme"></label>
+</div>
+<p class="small" style="font-size:14px;color:var(--muted);margin-top:10px">Tout ce que vous saisissez dans cette page est enregistré automatiquement dans votre navigateur : vous pouvez fermer la page et reprendre plus tard, sur le même ordinateur.</p>
+
+<h2 id="mode">Comment utiliser ce TP</h2>
+<div class="callout">Comme le TP 1, c’est un <b>tutoriel</b> : chaque étape est expliquée et vous vérifiez ce que vous devez voir. <b>Nouveauté :</b> quelques <b>blancs</b> sont à compléter, marqués <span class="tag3 td">À compléter</span> : <b>quatre petites fonctions en Python</b>, <b>un mot en Node.js</b> et <b>une ligne en React</b>. Chaque blanc est court, a un <b>indice</b>, un <b>résultat attendu</b> et, en dernier recours, une <b>solution</b> à ouvrir.</div>
+<div class="stepline"><b class="num">1</b><div><b>Suivez les parties dans l’ordre.</b> Chaque étape est numérotée (par exemple <b>3.2</b>). Si vous êtes bloqué(e), notez le numéro de l’étape : c’est la première chose que je vous demanderai.</div></div>
+<div class="stepline"><b class="num">2</b><div>Chaque bloc de code est suivi de <span class="tag3 rc" style="background:var(--accent)">Ce que fait ce code</span> pour comprendre, et de <span class="tag3" style="background:var(--ok)">Vous devez voir</span> pour vérifier. <b>Si vous ne voyez pas ce qui est annoncé, ne continuez pas</b> : consultez la section <a href="#aide">Aide</a>.</div></div>
+<div class="stepline"><b class="num">3</b><div><b>Essayez avant d’ouvrir la solution.</b> Lisez l’indice, tapez votre version, relancez, comparez avec le résultat attendu. Se tromper et lire l’erreur fait partie de l’apprentissage.</div></div>
+<div class="stepline"><b class="num">4</b><div><b>Cochez</b> les cases et <b>répondez avec vos mots</b> aux questions (quelques mots suffisent). À la fin : exportez votre compte rendu et gardez votre capture d’écran.</div></div>
+<div class="warn"><b>Rappel : trois terminaux en même temps</b>, un par étage, et <b>chaque étage lit son fichier une seule fois, au démarrage</b>. Après une modification dans <span class="mono">app.py</span> ou <span class="mono">server.js</span> : <b>Ctrl + C</b> puis on relance la commande. React, lui, se met à jour tout seul à l’enregistrement.</div>
+
+<h2 id="dossier">Votre dossier de travail</h2>
+<p>On <b>continue dans le dossier <span class="mono">seance1</span></b> du TP 1 : rien à recréer. Voici ce qui change aujourd’hui (en vert : ce que vous touchez) :</p>
+<div class="arbo"><span class="d">seance1/</span>
+├─ <span class="n">app.py</span>                <span class="c">← étage 3 : REMPLACÉ par le nouveau fichier fourni</span>
+├─ <span class="n">app_seance1.py</span>        <span class="c">← l'ancien app.py, gardé en copie (on le renomme)</span>
+├─ doctor.py
+├─ <span class="d">api-node/</span>
+│  └─ <span class="n">server.js</span>           <span class="c">← étage 2 : on y AJOUTE une route (un mot à compléter)</span>
+└─ <span class="d">web-react/</span>
+   └─ src/<span class="n">App.jsx</span>         <span class="c">← étage 1 : REMPLACÉ (une ligne à compléter)</span></div>
+<div class="callout">Vous n’avez plus votre dossier <span class="mono">seance1</span>, ou le TP 1 n’a jamais fonctionné ? Pas de panique : refaites d’abord le <a href="../s1/tp.html">TP 1</a> (environ une heure), ou venez avec votre problème au début de la séance 2 : <b>on commence par régler les installations</b>.</div>
+
+<h2 id="p0">Partie 0 · Tout redémarre ? <span class="dur">10 à 15 min</span></h2>
+<p>Avant d’ajouter quoi que ce soit, on vérifie que <b>le point de départ fonctionne</b>. Si quelque chose casse plus tard, vous saurez que c’est vous qui l’avez changé : c’est un bon réflexe, on le gardera toute l’année.</p>
+<div class="step-tp"><b>0.1</b> Ouvrez le dossier <span class="mono">seance1</span> dans VS Code (<b>Fichier, Ouvrir un dossier</b>) et ouvrez <b>trois terminaux</b> (le <b>+</b> du panneau Terminal). Lancez, chacun dans son terminal :
+<pre class="code" data-lang="terminal n°1 · dossier seance1">python app.py</pre>
+<pre class="code" data-lang="terminal n°2 · dossier seance1/api-node">cd api-node
+node server.js</pre>
+<pre class="code" data-lang="terminal n°3 · dossier seance1/web-react">cd web-react
+npm run dev</pre></div>
+<div class="step-tp"><b>0.2</b> Ouvrez <span class="mono">http://localhost:5173</span> et cliquez sur <b>Appeler le serveur</b>.</div>
+<div class="voir"><b>Vous devez voir</b><p><b>« Réponse reçue : Bonjour depuis Python »</b> et la ligne <span class="mono">Chemin : React → node → python</span>, comme à la fin du TP 1. Les trois étages tournent.</p></div>
+<label class="chk"><input type="checkbox" data-k="p0_ok"> <span>Les trois étages du TP 1 redémarrent et la page React répond</span></label>
+<div class="callout">Ça ne marche pas ? <b>Ne cherchez pas à avancer.</b> Regardez la section <a href="#aide">Aide</a> (et celle du <a href="../s1/tp.html#aide">TP 1</a>), notez le message exact, et cochez « pas fini » à la fin : <b>le début de la séance est fait pour ça</b>.</div>
+<ul>
+<li data-q="p0_q1"><b>Question :</b> Au redémarrage, tout fonctionnait-il tout de suite ? Sinon, quel message avez-vous vu et comment l’avez-vous réglé ?</li>
+</ul>
+
+<h2 id="p1">Partie 1 · Python : le graphe <span class="tag3 py">Python</span> <span class="dur">40 min</span></h2>
+<p>Un <b>graphe</b> est un ensemble de <b>sommets</b> (ici des villes) reliés par des <b>arêtes</b> (ici des routes), chacune avec un <b>poids</b> (la distance en km). Dans le code, on le range dans une <b>liste d’adjacence</b> : pour chaque ville, la liste de ses voisins. On travaille ici dans l’étage Python, « la cuisine ».</p>
+<div class="step-tp"><b>1.1</b> <b>Arrêtez Python</b> : terminal n°1, <b>Ctrl + C</b>. Puis dans VS Code, <b>renommez</b> l’ancien <span class="mono">app.py</span> en <span class="mono">app_seance1.py</span> (clic droit sur le fichier, « Renommer ») pour en garder une copie. Téléchargez le nouveau fichier dans <span class="mono">seance1</span> :
+<p><a class="btn" href="../files/s2/app.py" download>Télécharger app.py (séance 2)</a></p></div>
+<div class="step-tp"><b>1.2</b> Lancez-le dans le terminal n°1 (dossier <span class="mono">seance1</span>) :
+<pre class="code" data-lang="terminal n°1">python app.py</pre>
+Puis ouvrez <span class="mono">http://localhost:8000/graph</span> dans le navigateur.</div>
+<div class="voir"><b>Vous devez voir</b><p>Un texte JSON qui ressemble à ceci :</p>
+<pre class="code" style="white-space:pre-wrap;word-break:break-word" data-lang="ce que /graph affiche pour l'instant">{"graphe":{"Casablanca":[{"km":90,"ville":"Rabat"}],"Rabat":[{"km":90,"ville":"Casablanca"},{"km":200,"ville":"Fès"}]},"nombre_routes":0,"villes":[]}</pre>
+<p>Il n’y a que deux villes, <b>la liste <span class="mono">villes</span> est vide</b> et <b>le nombre de routes est 0</b> : c’est normal, c’est à vous de compléter le fichier. Les routes de la séance 1 (<span class="mono">/hello</span>, <span class="mono">/health</span>) fonctionnent toujours : vérifiez <span class="mono">http://localhost:8000/hello</span>.</p></div>
+<div class="step-tp"><b>1.3</b> Ouvrez <span class="mono">app.py</span> dans VS Code. Voici <b>la partie nouvelle</b> du fichier (le reste est celui de la séance 1) :
+<pre class="code" data-lang="app.py (Python), la partie nouvelle"># ---------------------------------------------------------------------------
+# LE GRAPHE : une « liste d'adjacence ».
+# Pour chaque ville, la liste de ses voisins avec la distance en km.
+# Une route entre A et B apparaît DEUX fois : chez A et chez B.
+# ---------------------------------------------------------------------------
+graphe = {
+    "Rabat": [{"ville": "Casablanca", "km": 90}, {"ville": "Fès", "km": 200}],
+    "Casablanca": [{"ville": "Rabat", "km": 90}],
+    # TODO 1 : ajouter "Fès" (voisine de Rabat, 200 km)
+    #          et "Marrakech" (voisine de Casablanca, 240 km).
+    #          Et n'oubliez pas d'ajouter Marrakech chez Casablanca !
+}
+
+
+def lister_villes(graphe):
+    """Retourne la liste des noms de villes, par exemple ["Rabat", "Casablanca"]."""
+    # TODO 2 : parcourir le dictionnaire avec une boucle for,
+    #          ajouter chaque nom de ville à une liste avec append,
+    #          puis retourner la liste.
+    return []
+
+
+def degre(graphe, ville):
+    """Retourne le nombre de routes qui partent de cette ville."""
+    # TODO 3 : combien de voisins a cette ville ? (indice : len)
+    return 0
+
+
+def nombre_routes(graphe):
+    """Retourne le nombre de routes du réseau (chaque route est comptée UNE fois)."""
+    # TODO 4 : pour chaque ville, ajouter son degré à un total,
+    #          puis diviser par 2 (chaque route est vue des deux côtés : utilisez //).
+    return 0
+
+
+@app.get("/graph")
+def get_graph():
+    # On envoie le graphe et quelques informations calculées par nos fonctions.
+    return jsonify(
+        {
+            "villes": lister_villes(graphe),
+            "graphe": graphe,
+            "nombre_routes": nombre_routes(graphe),
+        }
+    )</pre></div>
+<div class="fait"><b>Ce que fait ce code, ligne par ligne</b></div>
+<table class="tbl">
+<tr><th>Repère</th><th>Ce que ça fait</th></tr>
+<tr><td><span class="mono">graphe = { ... }</span></td><td>Le <b>graphe</b>, rangé dans un <b>dictionnaire</b> (vu en séance 1) : chaque <b>clé</b> est le nom d’une ville (un sommet).</td></tr>
+<tr><td><span class="mono">"Rabat": [ ... ]</span></td><td>La <b>valeur</b> de la clé est une <b>liste</b> (entre crochets) : les <b>voisins</b> de Rabat. C’est la <b>liste d’adjacence</b> de cette ville.</td></tr>
+<tr><td><span class="mono">{"ville": "Casablanca", "km": 90}</span></td><td>Un <b>voisin</b> : un petit dictionnaire avec le nom de la ville voisine et la distance (le poids de l’arête). Les éléments de la liste sont séparés par des <b>virgules</b>.</td></tr>
+<tr><td>Une route, deux fois</td><td>La route Rabat–Casablanca apparaît <b>deux fois</b> : chez Rabat (« je vais à Casablanca, 90 km ») et chez Casablanca (« je vais à Rabat, 90 km »). C’est ce qui dit qu’on peut rouler dans les deux sens.</td></tr>
+<tr><td><span class="mono">def lister_villes(graphe):</span></td><td>Une <b>fonction</b> qui reçoit le graphe et doit retourner la liste des noms de villes. Pour l’instant elle retourne une liste vide : <span class="mono">return []</span>. C’est un <b>blanc</b>.</td></tr>
+<tr><td><span class="mono">def degre(...)</span> et <span class="mono">def nombre_routes(...)</span></td><td>Deux autres blancs : le <b>degré</b> d’une ville (son nombre de routes) et le nombre de routes du réseau.</td></tr>
+<tr><td><span class="mono">@app.get("/graph")</span></td><td>La <b>route</b> du graphe, comme <span class="mono">/hello</span> : elle appelle nos fonctions et renvoie le tout en JSON avec <span class="mono">jsonify</span>.</td></tr>
+</table>
+<ul>
+<li data-q="p1_q1"><b>Question :</b> Combien de routes partent de Rabat, et lesquelles ? Où le voyez-vous dans le fichier ?</li>
+</ul>
+
+<h3>À compléter 1 · Les autres villes <span class="tag3 td">À compléter</span></h3>
+<div class="todo"><b>Votre mission (TODO 1)</b><p>Dans <span class="mono">graphe</span>, ajoutez <b>Fès</b> (voisine de Rabat, 200 km) et <b>Marrakech</b> (voisine de Casablanca, 240 km). Il faut <b>trois modifications</b> : une nouvelle entrée <span class="mono">"Fès"</span>, une nouvelle entrée <span class="mono">"Marrakech"</span>, <b>et</b> ajouter Marrakech dans la liste de Casablanca.</p>
+<p><b>Indice :</b> copiez la forme des deux villes déjà écrites, et n’oubliez pas la <b>virgule</b> entre deux éléments. Pensez à la route dans <b>les deux sens</b> : Rabat connaît déjà Fès, mais Fès doit connaître Rabat.</p></div>
+<details class="sol"><summary>Solution du TODO 1 (essayez d’abord !)</summary><div>
+<pre class="code" data-lang="graphe complété (TODO 1)">graphe = {
+    "Rabat": [{"ville": "Casablanca", "km": 90}, {"ville": "Fès", "km": 200}],
+    "Casablanca": [{"ville": "Rabat", "km": 90}, {"ville": "Marrakech", "km": 240}],
+    "Fès": [{"ville": "Rabat", "km": 200}],
+    "Marrakech": [{"ville": "Casablanca", "km": 240}],
+}</pre>
+</div></details>
+<div class="step-tp"><b>1.4</b> Enregistrez (<b>Ctrl + S</b>), relancez Python (<b>Ctrl + C</b>, puis <span class="mono">python app.py</span>) et rechargez <span class="mono">http://localhost:8000/graph</span>.</div>
+<div class="voir"><b>Vous devez voir</b><p>Les <b>quatre villes</b> dans <span class="mono">"graphe"</span> (Casablanca, Fès, Marrakech, Rabat, rangées par ordre alphabétique : voir l’Aide). La liste <span class="mono">villes</span> est toujours vide et <span class="mono">nombre_routes</span> vaut toujours 0 : normal, les trois fonctions ne sont pas encore écrites.</p></div>
+<label class="chk"><input type="checkbox" data-k="p1_todo1"> <span>TODO 1 terminé : <span class="mono">/graph</span> montre les quatre villes</span></label>
+
+<h3>À compléter 2 · Lister les villes <span class="tag3 td">À compléter</span></h3>
+<div class="todo"><b>Votre mission (TODO 2)</b><p>Complétez <span class="mono">lister_villes(graphe)</span> pour qu’elle retourne la liste des noms de villes. <b>Résultat attendu :</b> <span class="mono">["Rabat", "Casablanca", "Fès", "Marrakech"]</span>, dans l’ordre où vous les avez écrites.</p>
+<p><b>Indice :</b> la forme est toujours la même pour « construire une liste en parcourant quelque chose » :</p>
+<pre class="code" data-lang="squelette à compléter">villes = []                # une liste vide au départ
+for ville in graphe:       # pour chaque ville (chaque clé) du dictionnaire...
+    ...                    # ...ajouter son nom à la liste (append)
+return villes              # retourner la liste construite</pre></div>
+<details class="sol"><summary>Solution du TODO 2 (essayez d’abord !)</summary><div>
+<pre class="code" data-lang="lister_villes (TODO 2)">def lister_villes(graphe):
+    """Retourne la liste des noms de villes, par exemple ["Rabat", "Casablanca"]."""
+    villes = []
+    for ville in graphe:
+        villes.append(ville)
+    return villes</pre>
+</div></details>
+<div class="step-tp"><b>1.5</b> Enregistrez, relancez Python, rechargez <span class="mono">/graph</span>.</div>
+<div class="voir"><b>Vous devez voir</b><p><span class="mono">"villes":["Rabat","Casablanca","Fès","Marrakech"]</span> (les <b>quatre noms</b>, dans l’ordre où vous les avez écrits dans le fichier). <span class="mono">nombre_routes</span> est toujours 0.</p></div>
+<label class="chk"><input type="checkbox" data-k="p1_todo2"> <span>TODO 2 terminé : la liste <span class="mono">villes</span> contient les quatre noms</span></label>
+
+<h3>À compléter 3 · Le degré d’une ville <span class="tag3 td">À compléter</span></h3>
+<div class="todo"><b>Votre mission (TODO 3)</b><p>Complétez <span class="mono">degre(graphe, ville)</span> pour qu’elle retourne le <b>nombre de routes qui partent de cette ville</b> (son <b>degré</b>). Une seule ligne suffit.</p>
+<p><b>Indice :</b> <span class="mono">graphe[ville]</span> est la <b>liste des voisins</b> de cette ville. Et <span class="mono">len(une_liste)</span> donne le <b>nombre d’éléments</b> d’une liste.</p></div>
+<details class="sol"><summary>Solution du TODO 3 (essayez d’abord !)</summary><div>
+<pre class="code" data-lang="degre (TODO 3)">def degre(graphe, ville):
+    """Retourne le nombre de routes qui partent de cette ville."""
+    return len(graphe[ville])</pre>
+</div></details>
+<div class="step-tp"><b>1.6</b> Cette fonction n’est pas encore utilisée par <span class="mono">/graph</span> : on la <b>teste directement</b>, sans serveur. Dans un <b>nouveau terminal</b> (dossier <span class="mono">seance1</span>) :
+<pre class="code" data-lang="terminal (dossier seance1)">python -c "from app import graphe, degre; print(degre(graphe, 'Rabat'), degre(graphe, 'Marrakech'))"</pre></div>
+<div class="fait"><b>Ce que fait ce code</b><p><span class="mono">python -c "..."</span> exécute une courte instruction Python. <span class="mono">from app import graphe, degre</span> va chercher le graphe et la fonction <b>dans votre fichier <span class="mono">app.py</span></b>, sans démarrer le serveur (c’est le rôle du bloc <span class="mono">if __name__ == "__main__"</span>). Puis <span class="mono">print</span> affiche les deux degrés. (Si <span class="mono">python</span> n’est pas reconnu : <span class="mono">py</span>.)</p></div>
+<div class="voir"><b>Vous devez voir</b><p>Deux nombres : <span class="mono">2 1</span> (Rabat a 2 routes, Marrakech en a 1). Si vous voyez <span class="mono">0 0</span>, la fonction retourne encore la valeur provisoire.</p></div>
+<label class="chk"><input type="checkbox" data-k="p1_todo3"> <span>TODO 3 terminé : le test affiche <span class="mono">2 1</span></span></label>
+
+<h3>À compléter 4 · Le nombre de routes <span class="tag3 td">À compléter</span></h3>
+<div class="todo"><b>Votre mission (TODO 4)</b><p>Complétez <span class="mono">nombre_routes(graphe)</span> pour qu’elle retourne le <b>nombre de routes du réseau</b>, chaque route comptée <b>une seule fois</b>. <b>Résultat attendu :</b> <span class="mono">3</span> (Rabat–Casablanca, Rabat–Fès, Casablanca–Marrakech).</p>
+<p><b>Indice :</b> additionnez les degrés de toutes les villes. Chaque route est comptée <b>deux fois</b> (une par bout), donc il faut <b>diviser le total par 2</b>, avec <span class="mono">//</span> (la division qui donne un nombre entier). Utilisez votre fonction <span class="mono">degre</span> !</p>
+<pre class="code" data-lang="squelette à compléter">total = 0
+for ville in graphe:
+    ...                # ajouter le degré de cette ville au total
+return ...             # le total divisé par 2 (avec //)</pre></div>
+<details class="sol"><summary>Solution du TODO 4 (essayez d’abord !)</summary><div>
+<pre class="code" data-lang="nombre_routes (TODO 4)">def nombre_routes(graphe):
+    """Retourne le nombre de routes du réseau (chaque route est comptée UNE fois)."""
+    total = 0
+    for ville in graphe:
+        total = total + degre(graphe, ville)
+    return total // 2</pre>
+</div></details>
+<div class="step-tp"><b>1.7</b> Enregistrez, relancez Python (terminal n°1) et rechargez <span class="mono">http://localhost:8000/graph</span>.</div>
+<div class="voir"><b>Vous devez voir</b><p><span class="mono">"nombre_routes":3</span> et <span class="mono">"villes":["Rabat","Casablanca","Fès","Marrakech"]</span>. <b>Le graphe est complet côté Python.</b> Le calcul : degrés 2 + 2 + 1 + 1 = 6 ; 6 ÷ 2 = 3 routes.</p></div>
+<label class="chk"><input type="checkbox" data-k="p1_todo4"> <span>TODO 4 terminé : <span class="mono">/graph</span> affiche <span class="mono">nombre_routes</span> = 3</span></label>
+
+<h3>Comprendre les boucles</h3>
+<div class="fait"><b>Les boucles <span class="mono">for</span> que vous venez d’écrire, ligne par ligne</b></div>
+<table class="tbl">
+<tr><th>Repère</th><th>Ce que ça fait</th></tr>
+<tr><td><span class="mono">for ville in graphe:</span></td><td>« <b>Pour chaque</b> clé du dictionnaire (chaque ville), <b>l’une après l’autre</b>, exécute ce qui est décalé en dessous. » À chaque tour, la variable <span class="mono">ville</span> contient une ville différente : d’abord <span class="mono">"Rabat"</span>, puis <span class="mono">"Casablanca"</span>, etc.</td></tr>
+<tr><td><span class="mono">villes.append(ville)</span></td><td>Ajoute la ville <b>à la fin</b> de la liste <span class="mono">villes</span>. Après quatre tours, la liste contient quatre noms.</td></tr>
+<tr><td><span class="mono">total = total + degre(graphe, ville)</span></td><td>« Le nouveau total, c’est l’ancien total plus le degré de cette ville. » Le total commence à 0 et grandit à chaque tour : <b>2, puis 4, 5, 6</b>.</td></tr>
+<tr><td><span class="mono">return total // 2</span></td><td>Une fois la boucle terminée (le <b>retour à gauche</b> de l’indentation signale la fin), on retourne le total divisé par 2, <b>sans virgule</b> : <span class="mono">//</span> donne un entier.</td></tr>
+</table>
+<div class="step-tp"><b>1.8</b> <b>Voir la boucle tourner.</b> Dans <span class="mono">lister_villes</span>, ajoutez <b>une ligne</b> juste après le <span class="mono">for</span> (avec le même décalage que <span class="mono">villes.append</span>) :
+<pre class="code" data-lang="une ligne à ajouter dans la boucle">        print("je regarde la ville", ville)</pre>
+Enregistrez, relancez Python, rechargez <span class="mono">/graph</span>, et <b>regardez le terminal n°1</b>.</div>
+<div class="voir"><b>Vous devez voir</b><p>Quatre lignes qui apparaissent dans le terminal à chaque rechargement : « je regarde la ville Rabat », puis Casablanca, Fès, Marrakech. <b>C’est la boucle, vue de l’intérieur.</b> Retirez ensuite cette ligne (elle n’est plus utile).</p></div>
+<div class="step-tp"><b>1.9</b> <b>Et si je change ça ?</b> Remplacez <span class="mono">//</span> par <span class="mono">/</span> dans <span class="mono">nombre_routes</span>, relancez, rechargez <span class="mono">/graph</span> : <span class="mono">nombre_routes</span> vaut maintenant <span class="mono">3.0</span> (un nombre décimal). Remettez <span class="mono">//</span>.</div>
+<ul>
+<li data-q="p1_q2"><b>Question :</b> Avec vos mots : que fait la boucle <span class="mono">for</span> de <span class="mono">nombre_routes</span> ? Pourquoi divise-t-on le total par 2 ?</li>
+<li data-q="p1_q3"><b>Question :</b> Dans <span class="mono">/graph</span>, les villes du dictionnaire <span class="mono">"graphe"</span> sont dans l’ordre alphabétique, mais celles de la liste <span class="mono">"villes"</span> non. Pourquoi, à votre avis ? (Aide : relisez la fin de l’Aide.)</li>
+</ul>
+
+<h2 id="p2">Partie 2 · Node.js : la route <span class="tag3 nd">Node.js</span> <span class="dur">15 min</span></h2>
+<p>Au tour du « serveur » du restaurant. Il connaît déjà la route <span class="mono">/api/hello</span> : on lui ajoute <span class="mono">/api/graph</span>, qui fait <b>exactement la même chose</b> mais pour le graphe. Le travail : <b>copier le motif et changer un mot</b>.</p>
+<div class="step-tp"><b>2.1</b> Dans VS Code, ouvrez <span class="mono">api-node/server.js</span>. Repérez la route <span class="mono">app.get('/api/hello', ...)</span> et, tout en bas, le commentaire <span class="mono">// On ouvre la porte 3000 et on attend les demandes.</span></div>
+<div class="step-tp"><b>2.2</b> <b>Collez ce bloc juste avant ce commentaire</b> (après la fin de la route <span class="mono">/api/hello</span>, qui se termine par <span class="mono">});</span>) :
+<pre class="code" data-lang="à coller dans server.js (JavaScript)">// Nouvelle route : Node demande le graphe à Python, puis le relaie à React.
+app.get('/api/graph', async (req, res) =&gt; {
+  try {
+    const reponse = await fetch(PYTHON_URL + '/???');
+    const donnees = await reponse.json();
+    res.json({ ...donnees, relayedBy: 'node' });
+  } catch (erreur) {
+    res.status(502).json({
+      error: 'Le service Python ne répond pas (port 8000). Est-il démarré ?',
+    });
+  }
+});</pre></div>
+<div class="fait"><b>Ce que fait ce code</b><p>C’est la copie de <span class="mono">/api/hello</span> avec deux différences : le nom de la route (<span class="mono">/api/graph</span>) et <b>l’adresse demandée à Python</b>. Node <b>pose la question à Python</b> avec <span class="mono">fetch</span>, attend la réponse (<span class="mono">await</span>), recopie ce que Python a répondu (<span class="mono">...donnees</span>) et <b>ajoute un seul champ</b> : <span class="mono">relayedBy: 'node'</span>. Si Python est éteint, le <span class="mono">catch</span> répond 502 avec un message clair.</p></div>
+<div class="todo"><b>Votre mission (TODO)</b><p>Remplacez <span class="mono">'/???'</span> par <b>l’adresse de la route de Python qui renvoie le graphe</b> (celle que vous avez ouverte au début de la partie 1, après <span class="mono">localhost:8000</span>). Gardez les apostrophes.</p>
+<p><b>Indice :</b> relisez l’adresse que vous avez tapée à l’étape 1.2.</p></div>
+<details class="sol"><summary>Solution (essayez d’abord !)</summary><div><p>L’adresse de Python est <span class="mono">/graph</span>, donc la ligne devient :</p>
+<pre class="code" data-lang="la ligne corrigée">    const reponse = await fetch(PYTHON_URL + '/graph');</pre></div></details>
+<div class="step-tp"><b>2.3</b> Enregistrez <span class="mono">server.js</span> (<b>Ctrl + S</b>). <b>Sans relancer Node</b>, ouvrez <span class="mono">http://localhost:3000/api/graph</span>.</div>
+<div class="voir"><b>Vous devez voir</b><p>Une page d’erreur <b><span class="mono">Cannot GET /api/graph</span></b> (404). Node tourne encore avec <b>l’ancienne version</b> du fichier : il l’a lue au démarrage. Même règle que pour Python.</p></div>
+<div class="step-tp"><b>2.4</b> Terminal n°2 : <b>Ctrl + C</b> pour arrêter Node, puis <span class="mono">node server.js</span> (dossier <span class="mono">api-node</span>). Rechargez <span class="mono">http://localhost:3000/api/graph</span>.</div>
+<div class="voir"><b>Vous devez voir</b><p>Le <b>même JSON que Python</b> (les quatre villes, <span class="mono">nombre_routes: 3</span>), avec <b>un champ en plus</b> : <span class="mono">"relayedBy":"node"</span>. La demande est passée par Node <b>puis</b> par Python.</p></div>
+<label class="chk"><input type="checkbox" data-k="p2_ok"> <span><span class="mono">/api/graph</span> affiche le graphe avec <span class="mono">relayedBy</span></span></label>
+<div class="step-tp"><b>2.5</b> <b>Éteignez Python</b> (terminal n°1, Ctrl + C), rechargez <span class="mono">http://localhost:3000/api/graph</span>. Puis rallumez Python (<span class="mono">python app.py</span>).</div>
+<div class="voir"><b>Vous devez voir</b><p>Le message <span class="mono">Le service Python ne répond pas (port 8000). Est-il démarré ?</span> C’est Node qui répond (502). Après avoir relancé Python, le graphe revient.</p></div>
+<ul>
+<li data-q="p2_q1"><b>Question :</b> Pour créer <span class="mono">/api/graph</span> à partir de <span class="mono">/api/hello</span>, qu’avez-vous changé, et qu’est-ce qui est resté identique ?</li>
+<li data-q="p2_q2"><b>Question :</b> Quel champ Node ajoute-t-il à la réponse de Python ? À quoi cela sert-il, à votre avis ?</li>
+</ul>
+
+<h2 id="p3">Partie 3 · React : les cartes <span class="tag3 rc">React</span> <span class="dur">20 à 25 min</span></h2>
+<p>Enfin la « salle » : la page qui affiche le graphe. Pas de nouvelle commande : on <b>remplace un fichier</b> et on complète <b>une ligne</b>.</p>
+<div class="step-tp"><b>3.1</b> Dans VS Code, ouvrez <span class="mono">web-react/src/App.jsx</span> et <b>remplacez tout son contenu</b> par ce code. (Le terminal n°3 doit tourner : <span class="mono">npm run dev</span> dans <span class="mono">web-react</span>. Sinon, relancez-le.)
+<pre class="code" data-lang="src/App.jsx (React)">import { useState } from 'react';
+
+export default function App() {
+  const [graphe, setGraphe] = useState(null);
+  const [erreur, setErreur] = useState('');
+
+  async function charger() {
+    setErreur('');
+    try {
+      const r = await fetch('/api/graph');
+      const donnees = await r.json();
+      if (r.ok) setGraphe(donnees);
+      else { setGraphe(null); setErreur(donnees.error); }
+    } catch (e) {
+      setGraphe(null);
+      setErreur('Impossible de joindre le serveur Node (port 3000). Est-il démarré ?');
+    }
+  }
+
+  return (
+    &lt;main style={{ fontFamily: 'sans-serif', maxWidth: 760, margin: '40px auto' }}&gt;
+      &lt;h1&gt;Notre réseau de villes&lt;/h1&gt;
+      &lt;button onClick={charger}&gt;Charger le graphe&lt;/button&gt;
+      {erreur &amp;&amp; &lt;p style={{ color: 'crimson' }}&gt;Erreur : {erreur}&lt;/p&gt;}
+
+      {graphe &amp;&amp; (
+        &lt;div&gt;
+          &lt;p&gt;
+            {graphe.villes.length} villes · {graphe.nombre_routes} routes
+            &lt;br /&gt;
+            Chemin : React → {graphe.relayedBy} → python
+          &lt;/p&gt;
+          {graphe.villes.map((nom) =&gt; (
+            &lt;div key={nom} style={{ border: '1px solid #ccc', borderRadius: 8, padding: 12, margin: '10px 0' }}&gt;
+              &lt;b&gt;{nom}&lt;/b&gt; ({graphe.graphe[nom].length} {graphe.graphe[nom].length &gt; 1 ? 'routes' : 'route'})
+              &lt;ul&gt;
+                {graphe.graphe[nom].map((voisin) =&gt; (
+                  &lt;li key={voisin.ville}&gt;
+                    {/* TODO : afficher le nom du voisin et la distance, par exemple « Casablanca : 90 km » */}
+                  &lt;/li&gt;
+                ))}
+              &lt;/ul&gt;
+            &lt;/div&gt;
+          ))}
+        &lt;/div&gt;
+      )}
+    &lt;/main&gt;
+  );
+}</pre></div>
+<div class="fait"><b>Ce que fait ce code, par blocs</b></div>
+<table class="tbl">
+<tr><th>Repère</th><th>Ce que ça fait</th></tr>
+<tr><td><span class="mono">useState(null)</span> et <span class="mono">useState('')</span></td><td>Deux <b>cases mémoire</b> (comme au TP 1) : <span class="mono">graphe</span> (les données reçues, vide au départ) et <span class="mono">erreur</span> (un message éventuel). Remplir une case <b>redessine la page</b>.</td></tr>
+<tr><td><span class="mono">fetch('/api/graph')</span></td><td>Au clic, React <b>demande le graphe à Node</b> (jamais à Python). Le proxy de Vite transmet l’adresse commençant par <span class="mono">/api</span>.</td></tr>
+<tr><td><span class="mono">{graphe &amp;&amp; ( ... )}</span></td><td>« <b>Si</b> on a reçu le graphe, <b>alors</b> affiche ce bloc. » Avant le clic, rien ne s’affiche.</td></tr>
+<tr><td><span class="mono">graphe.villes.length</span></td><td>Le <b>nombre d’éléments</b> de la liste <span class="mono">villes</span> reçue : le nombre de villes. Même idée que <span class="mono">len</span> en Python.</td></tr>
+<tr><td><span class="mono">graphe.villes.map((nom) =&gt; ( ... ))</span></td><td>L’équivalent d’une <b>boucle <span class="mono">for</span></b> en React : « <b>pour chaque</b> nom de la liste <span class="mono">villes</span>, dessine <b>une carte</b> ». À chaque tour, <span class="mono">nom</span> vaut une ville.</td></tr>
+<tr><td><span class="mono">key={nom}</span></td><td>Une <b>étiquette unique</b> par élément dessiné : React s’en sert pour s’y retrouver. À mettre à chaque fois qu’on utilise <span class="mono">map</span> (à admettre pour l’instant).</td></tr>
+<tr><td><span class="mono">graphe.graphe[nom]</span></td><td>La <b>liste des voisins</b> de cette ville : c’est la liste d’adjacence reçue de Python. Un deuxième <span class="mono">map</span> en dessous <b>dessine un point de liste par voisin</b>. Un <b>boucle dans la boucle</b>.</td></tr>
+<tr><td><span class="mono">&lt;li&gt; ... &lt;/li&gt;</span></td><td>Un élément de liste HTML. <b>Le contenu est vide : c’est votre blanc.</b></td></tr>
+</table>
+<div class="step-tp"><b>3.2</b> Enregistrez (<b>Ctrl + S</b>). La page <span class="mono">http://localhost:5173</span> se met à jour <b>toute seule</b>. Cliquez sur <b>Charger le graphe</b>.</div>
+<div class="voir"><b>Vous devez voir</b><p>« <b>4 villes · 3 routes</b> » et la ligne <span class="mono">Chemin : React → node → python</span>, puis <b>quatre cartes</b> (Rabat, Casablanca, Fès, Marrakech), chacune avec son nombre de routes, <b>mais avec des puces vides</b> : on ne voit pas encore les voisins.</p></div>
+<div class="todo"><b>Votre mission (TODO React)</b><p>Dans le <span class="mono">&lt;li&gt;</span>, remplacez le commentaire <span class="mono">{/* TODO ... */}</span> par <b>une ligne</b> qui affiche le nom du voisin et la distance. <b>Résultat attendu :</b> <span class="mono">Casablanca : 90 km</span>.</p>
+<p><b>Indice :</b> dans le JSX, on insère une valeur avec des <b>accolades</b>. Le voisin courant s’appelle <span class="mono">voisin</span> et possède deux champs : <span class="mono">voisin.ville</span> et <span class="mono">voisin.km</span>. Le reste est du texte simple.</p></div>
+<details class="sol"><summary>Solution (essayez d’abord !)</summary><div><pre class="code" data-lang="à la place du commentaire, dans le &lt;li&gt;">{voisin.ville} : {voisin.km} km</pre></div></details>
+<div class="step-tp"><b>3.3</b> Enregistrez : la page se met à jour d’elle-même. Si les cartes sont déjà affichées, <b>cliquez de nouveau</b> sur le bouton.</div>
+<div class="voir"><b>Vous devez voir</b><p>Dans chaque carte, <b>la liste de ses voisins avec les distances</b> : par exemple Rabat → « Casablanca : 90 km » et « Fès : 200 km » ; Marrakech → « Casablanca : 240 km ». <b>Les données viennent de la liste d’adjacence de Python</b>, après un voyage par Node.</p></div>
+<label class="chk"><input type="checkbox" data-k="p3_ok"> <span>Je vois les quatre cartes avec les voisins et les distances</span></label>
+<ul>
+<li data-q="p3_q1"><b>Question :</b> Quelle ligne de <span class="mono">App.jsx</span> demande les données, et à qui ?</li>
+<li data-q="p3_q2"><b>Question :</b> Avec vos mots : que fait <span class="mono">.map(...)</span> ici ? Combien de fois est-il utilisé dans le fichier, et pourquoi ?</li>
+</ul>
+
+<h2 id="p4">Partie 4 · Modifier les données <span class="dur">15 min</span></h2>
+<p>La preuve que <b>les données pilotent l’affichage</b> : on change <b>uniquement</b> le graphe dans Python, et les trois étages suivent.</p>
+<div class="step-tp"><b>4.1</b> Dans <span class="mono">app.py</span>, ajoutez la ville <b>Meknès</b>, voisine de Rabat (140 km) et de Fès (60 km). Ce sont <b>trois modifications</b>, comme pour Marrakech :
+<ul>
+<li>une nouvelle entrée <span class="mono">"Meknès"</span> avec ses deux voisins (Rabat, 140 km ; Fès, 60 km) ;</li>
+<li>Meknès ajouté dans la liste de <b>Rabat</b> (140 km) ;</li>
+<li>Meknès ajouté dans la liste de <b>Fès</b> (60 km).</li>
+</ul></div>
+<details class="sol"><summary>Solution (essayez d’abord !)</summary><div>
+<pre class="code" data-lang="graphe avec Meknès">graphe = {
+    "Rabat": [{"ville": "Casablanca", "km": 90}, {"ville": "Fès", "km": 200}, {"ville": "Meknès", "km": 140}],
+    "Casablanca": [{"ville": "Rabat", "km": 90}, {"ville": "Marrakech", "km": 240}],
+    "Fès": [{"ville": "Rabat", "km": 200}, {"ville": "Meknès", "km": 60}],
+    "Marrakech": [{"ville": "Casablanca", "km": 240}],
+    "Meknès": [{"ville": "Rabat", "km": 140}, {"ville": "Fès", "km": 60}],
+}</pre>
+</div></details>
+<div class="step-tp"><b>4.2</b> Enregistrez et <b>relancez uniquement Python</b> (terminal n°1 : Ctrl + C, puis <span class="mono">python app.py</span>). <b>Ne touchez ni à Node ni à React.</b> Dans la page React, cliquez de nouveau sur <b>Charger le graphe</b>.</div>
+<div class="voir"><b>Vous devez voir</b><p>« <b>5 villes · 5 routes</b> », une <b>nouvelle carte Meknès</b> avec ses deux voisins, et la carte de Rabat qui indique maintenant <b>3 routes</b> (Casablanca, Fès, Meknès). Un seul étage modifié ; le résultat se voit à l’autre bout de la chaîne.</p></div>
+<label class="chk"><input type="checkbox" data-k="p4_ok"> <span>Meknès apparaît dans React sans que j’aie touché à Node ni à React</span></label>
+<div class="step-tp"><b>4.3</b> <b>L’erreur classique : oublier le sens inverse.</b> Dans <span class="mono">app.py</span>, <b>supprimez</b> les deux lignes que vous avez ajoutées pour Meknès dans les listes de <b>Rabat</b> et de <b>Fès</b> (gardez l’entrée <span class="mono">"Meknès"</span> elle-même). Enregistrez, relancez Python, cliquez dans React.</div>
+<div class="voir"><b>Vous devez voir</b><p>« 5 villes · <b>4 routes</b> » (et non 5), Rabat qui n’a plus que <b>2 routes</b> et Fès <b>1 route</b>, alors que la carte de Meknès affiche toujours ses deux voisins. <b>Le graphe est devenu incohérent</b> : de Meknès on peut aller à Rabat, mais de Rabat on ne peut plus aller à Meknès. C’est une route <b>à sens unique</b>. Rétablissez ensuite les deux lignes.</p></div>
+<label class="chk"><input type="checkbox" data-k="p4_oubli"> <span>J’ai constaté l’incohérence, puis rétabli les deux lignes (retour à 5 routes)</span></label>
+<div class="fait"><b>Ce qu’il faut retenir</b><p>Le nombre « <span class="mono">(3 routes)</span> » affiché sur une carte est le <b>degré</b> de la ville : le nombre de routes qui en partent. Quand le graphe est cohérent, <b>chaque route est comptée par ses deux bouts</b>, ce qui explique la division par 2.</p></div>
+<ul>
+<li data-q="p4_q1"><b>Question :</b> Quel(s) fichier(s) avez-vous modifié(s) pour ajouter Meknès ? Pourquoi n’a-t-il pas fallu toucher à Node ni à React ?</li>
+<li data-q="p4_q2"><b>Question :</b> Après l’oubli du sens inverse, combien de routes React affiche-t-il, et pourquoi ce n’est pas 5 ?</li>
+</ul>
+
+<h2 id="p5">Partie 5 · Casser pour comprendre <span class="dur">10 min</span></h2>
+<p>Quatre pannes provoquées volontairement. Pour chacune : <b>cassez</b>, <b>regardez</b> (page React, terminaux, et <b>la console du navigateur</b> : touche <b>F12</b>, onglet « Console »), <b>notez</b> dans le tableau, puis <b>réparez</b> avant de passer à la suivante.</p>
+<div class="step-tp"><b>5.1</b> <b>Une clé mal écrite.</b> Dans <span class="mono">app.py</span>, dans la route <span class="mono">/graph</span>, changez <span class="mono">"villes"</span> en <span class="mono">"villle"</span> (trois « l »). Enregistrez, relancez Python, cliquez dans React.</div>
+<div class="step-tp"><b>5.2</b> <b>Une virgule oubliée.</b> Remettez <span class="mono">"villes"</span>. Dans le dictionnaire <span class="mono">graphe</span>, supprimez <b>une virgule</b> entre deux voisins d’une même liste. Enregistrez, puis relancez Python et lisez le terminal n°1.</div>
+<div class="step-tp"><b>5.3</b> <b>Python éteint.</b> Réparez la virgule, relancez Python, puis éteignez-le (Ctrl + C). Cliquez dans React. Rallumez Python.</div>
+<div class="step-tp"><b>5.4</b> <b>Node éteint.</b> Terminal n°2 : Ctrl + C. Cliquez dans React. Rallumez Node (<span class="mono">node server.js</span>).</div>
+<table class="tbl" data-table="casse2" data-title="Casser un étage">
+  <tr><th>Ce que je fais</th><th>Ce que je vois</th><th>Où est le problème ?</th></tr>
+  <tr><td><b>5.1</b> clé « villle » mal écrite</td><td data-in></td><td data-in></td></tr>
+  <tr><td><b>5.2</b> virgule oubliée dans le graphe</td><td data-in></td><td data-in></td></tr>
+  <tr><td><b>5.3</b> Python éteint</td><td data-in></td><td data-in></td></tr>
+  <tr><td><b>5.4</b> Node éteint</td><td data-in></td><td data-in></td></tr>
+</table>
+<div class="voir"><b>Pour vérifier vos observations</b><ul>
+<li><b>5.1 :</b> la <b>page React devient blanche</b> (ou n’affiche plus rien d’utile) et la console affiche <span class="mono">Cannot read properties of undefined (reading 'length')</span>. React cherche <span class="mono">graphe.villes</span>, qui n’existe plus : <b>les noms des champs sont un accord entre Python et React</b>.</li>
+<li><b>5.2 :</b> <b>Python refuse de démarrer</b> et écrit une erreur <span class="mono">SyntaxError: invalid syntax. Perhaps you forgot a comma?</span> avec une flèche qui montre l’endroit. Rien ne tourne : React affichera donc une erreur de connexion.</li>
+<li><b>5.3 :</b> le message <span class="mono">Le service Python ne répond pas (port 8000). Est-il démarré ?</span> (c’est Node qui parle).</li>
+<li><b>5.4 :</b> le message <span class="mono">Impossible de joindre le serveur Node (port 3000). Est-il démarré ?</span> (c’est React qui parle).</li>
+</ul></div>
+<ul>
+<li data-q="p5_q1"><b>Question :</b> Dans le cas 5.1, quel étage « se plaint » et quel étage est à l’origine du problème ? Comment l’avez-vous su ?</li>
+</ul>
+
+<h2 id="p6">Bonus · Pour les rapides <span class="dur">facultatif</span></h2>
+<p>Écrivez une <b>cinquième fonction</b> : la ville <b>la plus connectée</b> du réseau, celle qui a le plus grand degré.</p>
+<div class="step-tp"><b>B.1</b> Dans <span class="mono">app.py</span>, <b>sous</b> la fonction <span class="mono">nombre_routes</span>, écrivez <span class="mono">ville_la_plus_connectee(graphe)</span> : elle <b>retourne le nom</b> de la ville dont le degré est le plus grand. <b>Résultat attendu</b> avec Meknès ajouté : <span class="mono">Rabat</span> (3 routes).
+<p><b>Indice :</b> parcourez les villes avec un <span class="mono">for</span> en retenant, dans deux variables, <b>la meilleure ville</b> et <b>son degré</b>. Si le degré de la ville courante est <b>plus grand</b> (<span class="mono">&gt;</span>), elle devient la meilleure.</p>
+<pre class="code" data-lang="squelette à compléter">def ville_la_plus_connectee(graphe):
+    meilleure = ""
+    meilleur_degre = -1
+    for ville in graphe:
+        if ...:                       # le degré de cette ville est-il plus grand que meilleur_degre ?
+            ...                       # alors elle devient la meilleure (nom et degré)
+    return meilleure</pre></div>
+<details class="sol"><summary>Solution (essayez d’abord !)</summary><div>
+<pre class="code" data-lang="ville_la_plus_connectee (bonus)">def ville_la_plus_connectee(graphe):
+    """Retourne le nom de la ville qui a le plus de routes."""
+    meilleure = ""
+    meilleur_degre = -1
+    for ville in graphe:
+        if degre(graphe, ville) &gt; meilleur_degre:
+            meilleure = ville
+            meilleur_degre = degre(graphe, ville)
+    return meilleure</pre>
+</div></details>
+<div class="step-tp"><b>B.2</b> Faites-la apparaître dans la route <span class="mono">/graph</span> : ajoutez une ligne dans le dictionnaire retourné par <span class="mono">jsonify</span> (sans oublier la <b>virgule</b>) :
+<pre class="code" data-lang="dans get_graph(), à côté des autres champs">            "plus_connectee": ville_la_plus_connectee(graphe),</pre>
+Puis, dans <span class="mono">App.jsx</span>, juste <b>sous</b> le paragraphe « N villes · N routes », ajoutez cette ligne :
+<pre class="code" data-lang="dans App.jsx, sous le paragraphe des totaux">{graphe.plus_connectee && <p>Ville la plus connectée : <b>{graphe.plus_connectee}</b></p>}</pre></div>
+<div class="voir"><b>Vous devez voir</b><p>Dans <span class="mono">/graph</span> le champ <span class="mono">"plus_connectee":"Rabat"</span>, puis, après avoir relancé Python et cliqué dans React, la ligne « Ville la plus connectée : <b>Rabat</b> ». (Avec le graphe à quatre villes, Rabat et Casablanca ont toutes deux 2 routes : avec <span class="mono">&gt;</span> strict, la première rencontrée, Rabat, gagne.)</p></div>
+<label class="chk"><input type="checkbox" data-k="bonus_ok"> <span>« Ville la plus connectée » s’affiche dans la page React</span></label>
+<ul>
+<li data-q="bonus_q1"><b>Question :</b> Quels étages avez-vous dû modifier pour ce bonus ? Node a-t-il eu besoin de changer ? Pourquoi ?</li>
+</ul>
+
+<h2 id="preuve">Preuve de lancement</h2>
+<div class="warn"><b>Capture d’écran à conserver.</b> Avec les trois terminaux allumés, prenez une capture de la page <span class="mono">http://localhost:5173</span> <b>après avoir cliqué sur « Charger le graphe »</b> : on doit y voir « N villes · N routes », la ligne <span class="mono">Chemin : React → node → python</span> et <b>les cartes des villes (quatre ou cinq) avec leurs voisins et leurs distances</b>. Vous la déposerez avec votre compte rendu.</div>
+<label class="chk"><input type="checkbox" data-k="preuve_ok"> <span>J’ai pris ma capture d’écran (cartes visibles avec leurs voisins)</span></label>
+<div class="callout">Pas pu terminer ? <b>Aucun souci</b> : dites jusqu’à quelle étape vous êtes arrivé(e) (par exemple « 1.7 »), notez le message d’erreur exact, et exportez quand même votre compte rendu. La séance 3 commence par un point sur les blocages.</div>
+
+<h2 id="envoi">Envoyer le compte rendu</h2>
+<div class="callout">Votre compte rendu se compose de <b>deux éléments</b> : l’export JSON de cette page et votre <b>capture d’écran</b> de la page React avec les cartes des villes.</div>
+<div class="stepline"><b class="num">1</b><div><b>Vérifiez</b> vos cases et vos réponses, puis cochez :
+  <label class="chk"><input type="checkbox" data-k="envoi_ok"> <span>J’ai répondu aux questions avec mes propres mots</span></label>
+  <label class="chk"><input type="checkbox" data-k="envoi_etape"> <span>Je suis allé(e) au bout (sinon : j’indique dans la question ci-dessous mon étape)</span></label></div></div>
+<ul>
+<li data-q="envoi_q1"><b>Où en êtes-vous ?</b> Dernière étape réussie (par exemple « 3.3 »), ou problème rencontré :</li>
+</ul>
+<div class="stepline"><b class="num">2</b><div><b>Exportez</b> votre compte rendu. Le fichier <code>TP2_NOM_Prenom.json</code> contient vos informations, vos réponses et les cases cochées.
+  <div class="btns"><button class="btn" id="btn-export" type="button">Exporter mon compte rendu (JSON)</button><button class="btn sec" id="btn-copy" type="button">Copier le JSON</button></div>
+  <div id="export-msg" class="msg" role="status"></div></div></div>
+<div class="stepline"><b class="num">3</b><div><b>Déposez</b> le fichier JSON et la capture d’écran comme l’indique l’enseignant, en une seule remise.</div></div>
+<div class="warn" style="margin-top:16px"><b>Reprendre un travail plus tard</b><br>Sur le même ordinateur, la page se souvient de tout. Sur un autre ordinateur, importez votre JSON : <label class="btn sec" style="cursor:pointer;margin-left:6px">Importer un JSON<input id="file-import" type="file" accept=".json,application/json" style="display:none"></label> <button class="btn sec" id="btn-reset" type="button" style="margin-left:6px">Tout effacer</button></div>
+<div class="savebar"><span id="save-status">Brouillon enregistré dans ce navigateur.</span><b id="progress"></b></div>
+
+<h2 id="aide">Aide</h2>
+<p class="nb">Cherchez le message que vous voyez. Pour les installations et les terminaux, voir aussi l’<a href="../s1/tp.html#aide">aide du TP 1</a>.</p>
+<details><summary><span class="mono">SyntaxError: invalid syntax. Perhaps you forgot a comma?</span> au lancement de Python</summary><div>Python refuse de démarrer car le fichier contient une faute d’écriture : <b>une virgule oubliée</b> entre deux éléments d’une liste ou d’un dictionnaire. L’erreur affiche la ligne en cause et une flèche <span class="mono">^^^^</span> sous l’endroit. Relisez cette ligne : il faut une virgule entre <span class="mono">{...}</span> et <span class="mono">{...}</span>, et entre deux paires <span class="mono">"nom": valeur</span>. Autres causes : une accolade, un crochet ou un guillemet non fermé.</div></details>
+<details><summary><span class="mono">IndentationError: expected an indented block</span></summary><div>Après <span class="mono">def ...:</span>, <span class="mono">for ...:</span> ou <span class="mono">if ...:</span>, les lignes qui <b>appartiennent</b> à la fonction, à la boucle ou à la condition doivent être <b>décalées de 4 espaces</b> vers la droite. Le plus simple : appuyez sur la touche <b>Tab</b> au début de la ligne. Dans <span class="mono">for</span>, la ligne en dessous est décalée de 4 espaces de plus que le <span class="mono">for</span>.</div></details>
+<details><summary><span class="mono">NameError: name 'villes' is not defined</span> (ou <span class="mono">'total'</span>)</summary><div>Vous utilisez un nom avant de l’avoir créé. Il faut écrire <span class="mono">villes = []</span> (ou <span class="mono">total = 0</span>) <b>avant</b> la boucle <span class="mono">for</span>. Vérifiez aussi l’orthographe : <span class="mono">ville</span> (une ville) et <span class="mono">villes</span> (la liste) sont deux noms différents.</div></details>
+<details><summary>Dans <span class="mono">/graph</span>, j’obtiens <span class="mono">null</span> à la place de la liste ou du nombre</summary><div>Votre fonction <b>ne retourne rien</b> : il manque le mot <span class="mono">return</span> (ou il est écrit avant la fin de la boucle). Une fonction sans <span class="mono">return</span> renvoie « rien », que le JSON écrit <span class="mono">null</span>. Le <span class="mono">return</span> doit être <b>à gauche de la boucle</b> (même décalage que le <span class="mono">for</span>), sinon la fonction s’arrête au premier tour.</div></details>
+<details><summary><span class="mono">KeyError: 'Marrakech'</span> (ou un autre nom de ville)</summary><div>Python cherche une ville qui n’existe pas <b>comme clé</b> du dictionnaire. Vérifiez l’orthographe (majuscule, accent : « Fès », « Meknès ») et qu’il existe bien une entrée <span class="mono">"Marrakech": [ ... ]</span>. Toute ville citée comme voisine doit aussi exister comme clé.</div></details>
+<details><summary><span class="mono">nombre_routes</span> affiche <span class="mono">3.0</span> ou un nombre qui ne tombe pas juste</summary><div><span class="mono">3.0</span> : vous avez écrit <span class="mono">/</span> à la place de <span class="mono">//</span>. Un nombre incorrect (par exemple 6) : vous avez oublié de <b>diviser par 2</b>, ou le graphe est incohérent (une route écrite d’un seul côté : voir partie 4).</div></details>
+<details><summary>Les clés de <span class="mono">/graph</span> sont rangées par ordre alphabétique et <span class="mono">km</span> vient avant <span class="mono">ville</span></summary><div>C’est normal : <b>Flask range les noms de champs par ordre alphabétique</b> quand il fabrique le JSON. Cela concerne les noms (clés) des dictionnaires. Une <b>liste</b>, elle, <b>garde l’ordre</b> dans lequel vous l’avez écrite, c’est pourquoi <span class="mono">villes</span> est dans l’ordre du fichier.</div></details>
+<details><summary><span class="mono">Cannot GET /api/graph</span> sur le port 3000</summary><div>Node ne connaît pas la route. Deux causes : vous n’avez pas <b>relancé Node</b> après l’ajout (terminal n°2 : Ctrl + C puis <span class="mono">node server.js</span>), ou le bloc a été collé <b>au mauvais endroit</b> (en dehors du fichier, ou après <span class="mono">app.listen</span> : il doit venir <b>avant</b> le commentaire « On ouvre la porte 3000 »).</div></details>
+<details><summary>Node répond « Le service Python ne répond pas » alors que Python tourne bien</summary><div>Node n’arrive pas à lire la réponse de Python. Cause la plus fréquente : l’adresse dans <span class="mono">fetch(PYTHON_URL + '...')</span> est mauvaise (par exemple <span class="mono">'/???'</span> pas remplacé, ou une faute dans <span class="mono">'/graph'</span>). Testez d’abord <span class="mono">http://localhost:8000/graph</span> : si le graphe s’affiche, corrigez la ligne dans <span class="mono">server.js</span>, enregistrez et <b>relancez Node</b>.</div></details>
+<details><summary>Node affiche une erreur au démarrage (<span class="mono">SyntaxError</span>, <span class="mono">Unexpected token</span>)</summary><div>Le bloc collé est incomplet, ou collé au milieu d’une autre route. Une route se termine par <span class="mono">});</span>. Vérifiez qu’il y a bien <b>deux</b> routes complètes (<span class="mono">/api/hello</span> et <span class="mono">/api/graph</span>) l’une après l’autre, et que <span class="mono">'/???'</span> a bien été remplacé en gardant les apostrophes.</div></details>
+<details><summary>La page React est blanche après une modification</summary><div>Ouvrez la <b>console du navigateur</b> (<b>F12</b>, onglet « Console ») : elle donne la cause. <span class="mono">Cannot read properties of undefined</span> : React cherche un champ que Python n’envoie pas (nom mal écrit, ou Python/Node pas relancé après un changement). Une erreur de syntaxe dans <span class="mono">App.jsx</span> s’affiche aussi dans le <b>terminal n°3</b> (celui de Vite) avec le fichier et la ligne : souvent une accolade, une parenthèse ou une balise non fermée.</div></details>
+<details><summary>Les cartes s’affichent, mais les puces sont vides</summary><div>C’est normal tant que le <b>blanc de la partie 3</b> n’est pas complété : remplacez le commentaire <span class="mono">{/* TODO ... */}</span> par <span class="mono">{voisin.ville} : {voisin.km} km</span>, puis enregistrez.</div></details>
+<details><summary>Le bouton affiche « Impossible de joindre le serveur Node (port 3000) »</summary><div>Node est éteint : terminal n°2, <span class="mono">node server.js</span> dans <span class="mono">api-node</span>. Sinon, vérifiez que <span class="mono">vite.config.js</span> contient toujours le <span class="mono">proxy</span> (voir TP 1) et relancez Vite (<b>Ctrl + C</b>, puis <span class="mono">npm run dev</span>).</div></details>
+<details><summary>Le bouton affiche « Le service Python ne répond pas (port 8000) »</summary><div>C’est Node qui parle : Python est éteint ou a planté. Regardez le terminal n°1 : s’il montre une erreur (<span class="mono">SyntaxError</span>, <span class="mono">IndentationError</span>…), corrigez le fichier, puis relancez <span class="mono">python app.py</span>.</div></details>
+<details><summary>« Address already in use » / « port déjà utilisé » en relançant</summary><div>L’ancien programme tourne encore : vous avez relancé sans l’arrêter. Faites d’abord <b>Ctrl + C</b> dans le terminal du programme (cliquez dedans avant), ou fermez ce terminal, puis relancez. En dernier recours, redémarrez l’ordinateur.</div></details>
+<details><summary>J’ai changé le code mais rien ne change</summary><div>Avez-vous <b>enregistré</b> (Ctrl + S) ? Avez-vous <b>relancé</b> Python ou Node (Ctrl + C, puis la commande) ? Dans la page React, avez-vous <b>cliqué de nouveau</b> sur « Charger le graphe » ? Seul React se met à jour tout seul.</div></details>
+<details><summary><span class="mono">python</span> n’est pas reconnu / <span class="mono">No module named flask</span></summary><div>Essayez <span class="mono">py</span> à la place de <span class="mono">python</span> (Windows), et <span class="mono">python -m pip install flask</span> si Flask manque. Détails dans l’<a href="../s1/tp.html#aide">aide du TP 1</a>.</div></details>
+<details><summary>Le bouton d’export ne télécharge rien</summary><div>Utilisez « Copier le JSON », collez le contenu dans un fichier texte nommé <code>TP2_NOM_Prenom.json</code>, puis envoyez ce fichier.</div></details>
+</article>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/tp.js"></script>
+</body>
+</html>

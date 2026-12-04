@@ -1,0 +1,363 @@
+<!-- ============ Chapitre 4 : Le graphe voyage en JSON ============ -->
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">4</div>
+  <div class="eyebrow">Chapitre 4</div>
+  <h2>Le graphe voyage en JSON</h2>
+  <div class="q">Le graphe vit dans <b>Python</b>. Il traverse <b>Node</b>, puis s’affiche dans <b>React</b>.</div>
+  <aside class="notes">Retour aux trois étages de la séance 1. Le graphe est stocké dans Python (la cuisine). Il doit arriver à React (la salle) en passant par Node (le serveur). Le moyen de transport est le JSON, que les étudiants connaissent depuis la séance 1. Ce chapitre montre les trois fichiers qu’ils vont utiliser dans le TP.</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Le graphe voyage en JSON">
+  <h2 class="title">Le même graphe en JSON</h2>
+  <div class="vs" style="margin-top:4px">
+    <div class="c" style="font-size:26px;line-height:1.5"><span class="lb">En Python : un dictionnaire</span>graphe = {
+  <span class="y">"Rabat"</span>: [
+    { <span class="y">"ville"</span>: <span class="y">"Casablanca"</span>, <span class="y">"km"</span>: <span class="n">90</span> },
+    { <span class="y">"ville"</span>: <span class="y">"Fès"</span>, <span class="y">"km"</span>: <span class="n">200</span> }
+  ],
+  <span class="y">"Fès"</span>: [
+    { <span class="y">"ville"</span>: <span class="y">"Rabat"</span>, <span class="y">"km"</span>: <span class="n">200</span> }
+  ]
+}</div>
+    <div class="c step" data-g="1" style="font-size:26px;line-height:1.5"><span class="lb">En JSON : le message envoyé</span>{
+  <span class="y">"Rabat"</span>: [
+    { <span class="y">"ville"</span>: <span class="y">"Casablanca"</span>, <span class="y">"km"</span>: <span class="n">90</span> },
+    { <span class="y">"ville"</span>: <span class="y">"Fès"</span>, <span class="y">"km"</span>: <span class="n">200</span> }
+  ],
+  <span class="y">"Fès"</span>: [
+    { <span class="y">"ville"</span>: <span class="y">"Rabat"</span>, <span class="y">"km"</span>: <span class="n">200</span> }
+  ]
+}</div>
+  </div>
+  <div class="split even step" data-g="2" style="align-items:center;flex:none;margin-top:6px">
+    <div class="check"><b>Même forme.</b> Un objet qui contient des <b>tableaux</b> d’<b>objets</b>.</div>
+    <div class="callout" style="font-size:30px"><span class="mono">jsonify()</span> fait la traduction : <b>aucun travail</b> à faire.</div>
+  </div>
+  <aside class="notes">C’est le moment clé du chapitre : le dictionnaire Python et le JSON sont presque identiques. Un objet de tableaux d’objets, comme la fiche d’étudiant de la séance 1 (nom, notes, adresse). Aucune conversion manuelle n’est nécessaire : jsonify s’en charge. Demandez aux étudiants de repérer les crochets et les accolades.</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Le graphe voyage en JSON">
+  <h2 class="title">Python, JSON, JavaScript : appliqué au graphe</h2>
+  <table class="tbl" style="font-size:30px">
+    <tr><th>Ce qu’on veut lire</th><th>En Python</th><th>En JavaScript (React)</th></tr>
+    <tr class="step" data-g="1"><td>Les voisins de Rabat</td><td class="mono">graphe["Rabat"]</td><td class="mono">graphe.graphe["Rabat"]</td></tr>
+    <tr class="step" data-g="2"><td>Le premier voisin</td><td class="mono">graphe["Rabat"][0]</td><td class="mono">graphe.graphe["Rabat"][0]</td></tr>
+    <tr class="step" data-g="3"><td>Sa distance</td><td class="mono">voisin["km"]</td><td class="mono">voisin.km</td></tr>
+    <tr class="step" data-g="4"><td>Le nombre de voisins</td><td class="mono">len(graphe["Rabat"])</td><td class="mono">graphe.graphe["Rabat"].length</td></tr>
+  </table>
+  <div class="callout step" data-g="5"><b>Deux différences à retenir :</b> <span class="mono">len(liste)</span> devient <span class="mono">liste.length</span>, et <span class="mono">voisin["km"]</span> peut s’écrire <span class="mono">voisin.km</span> en JavaScript.</div>
+  <aside class="notes">Ce tableau reprend la correspondance vue en séance 1, avec le graphe. Dans React, le message reçu s’appelle graphe et contient lui-même un champ graphe (le dictionnaire) : d’où graphe.graphe. Ne vous attardez pas sur ce nom : le TP le fait manipuler. Les deux différences à retenir : len devient .length, et les crochets avec guillemets peuvent devenir un point.</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Le graphe voyage en JSON">
+  <h2 class="title">Une nouvelle route : /graph</h2>
+  <p class="sub">Le menu de chaque étage gagne <b>une ligne</b>.</p>
+  <table class="tbl" style="font-size:33px">
+    <tr><th>Étage</th><th>Ce qu’on peut lui demander</th></tr>
+    <tr class="step" data-g="1"><td class="acc">Python <span class="small">(porte 8000)</span></td><td class="mono">GET /hello · GET /health · <span class="acc">GET /graph</span></td></tr>
+    <tr class="step" data-g="2"><td class="acc">Node.js <span class="small">(porte 3000)</span></td><td class="mono">GET /api/hello · GET /api/health · <span class="acc">GET /api/graph</span></td></tr>
+    <tr class="step" data-g="3"><td class="acc">React <span class="small">(porte 5173)</span></td><td>aucune : c’est la page, avec un <b>nouveau bouton</b></td></tr>
+  </table>
+  <div class="callout step" data-g="4">C’est la <b>même mécanique</b> qu’en séance 1 : React demande à Node, Node demande à Python. La seule différence : la réponse est <b>un graphe</b> et non un message.</div>
+  <aside class="notes">Reprenez la notion d’API, le menu du restaurant. Chaque étage a une nouvelle ligne : /graph chez Python, /api/graph chez Node. Les routes /hello et /health restent en place. Précisez que Python fait le travail (il connaît le graphe), Node relaie, React affiche.</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Le graphe voyage en JSON">
+  <h2 class="title">Python : renvoyer le graphe</h2>
+  <div class="zsplit">
+    <div class="zcode" style="font-size:21px;line-height:1.38">
+      <div class="cap">app.py</div>
+      <div class="zn z1"><span class="zb">1</span>graphe = {
+    <span class="y">"Rabat"</span>: [{<span class="y">"ville"</span>: <span class="y">"Casablanca"</span>, <span class="y">"km"</span>: 90}, …],
+    …
+}</div>
+      <div class="zn z2"><span class="zb">2</span><span class="k">def</span> lister_villes(graphe):
+    villes = []
+    <span class="k">for</span> ville <span class="k">in</span> graphe:
+        villes.append(ville)
+    <span class="k">return</span> villes</div>
+      <div class="zn z3"><span class="zb">3</span><span class="k">def</span> nombre_routes(graphe):
+    total = 0
+    <span class="k">for</span> ville <span class="k">in</span> graphe:
+        total = total + degre(graphe, ville)
+    <span class="k">return</span> total // 2</div>
+      <div class="zn z4"><span class="zb">4</span><span class="k">@app.get</span>(<span class="y">"/graph"</span>)
+<span class="k">def</span> get_graph():
+    <span class="k">return</span> jsonify({<span class="y">"villes"</span>: lister_villes(graphe), …})</div>
+    </div>
+    <div class="zleg">
+      <div class="it z1 step" data-g="1"><i>1</i><span><b>Les données :</b> le graphe, en liste d’adjacence.</span></div>
+      <div class="it z2 step" data-g="2"><i>2</i><span><b>Lister</b> les villes : liste vide, <span class="mono">for</span>, <span class="mono">append</span>.</span></div>
+      <div class="it z3 step" data-g="3"><i>3</i><span><b>Compter</b> les routes : chaque route est vue <b>deux fois</b>, donc on divise par 2.</span></div>
+      <div class="it z4 step" data-g="4"><i>4</i><span><b>La route</b> <span class="mono">/graph</span> : elle envoie le tout en JSON.</span></div>
+    </div>
+  </div>
+  <div class="zwhy step" data-g="5"><b>Pourquoi ce fichier :</b> le graphe et les calculs restent <b>dans Python</b>. Les algorithmes des prochaines séances s’ajouteront ici.</div>
+  <aside class="notes">Version abrégée du fichier terminé : la diapo montre le résultat visé, pas ce que les étudiants écrivent. Faites relier chaque zone aux notions vues : dictionnaire, liste, for, append, //. Le // est la division entière : 6 // 2 donne 3. Dans le TP, ils compléteront les quatre fonctions et les données ; le fichier fourni contient des TODO et des valeurs provisoires.</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Le graphe voyage en JSON">
+  <h2 class="title">Node : relayer /api/graph</h2>
+  <div class="vs">
+    <div class="c" style="font-size:25px;line-height:1.5"><span class="lb">La route de la séance 1</span>app.get(<span class="y">'/api/hello'</span>, <span class="k">async</span> (req, res) =&gt; {
+  <span class="k">const</span> reponse = <span class="k">await</span> fetch(
+    PYTHON_URL + <span class="y">'/hello'</span>);
+  <span class="k">const</span> donnees = <span class="k">await</span> reponse.json();
+  res.json({ ...donnees,
+    relayedBy: <span class="y">'node'</span>, nodePort: PORT });
+});</div>
+    <div class="c step" data-g="1" style="font-size:25px;line-height:1.5"><span class="lb">La nouvelle route</span>app.get(<span class="y">'</span><span class="dfh">/api/graph</span><span class="y">'</span>, <span class="k">async</span> (req, res) =&gt; {
+  <span class="k">const</span> reponse = <span class="k">await</span> fetch(
+    PYTHON_URL + <span class="y">'</span><span class="dfh">/graph</span><span class="y">'</span>);
+  <span class="k">const</span> donnees = <span class="k">await</span> reponse.json();
+  res.json({ ...donnees,
+    relayedBy: <span class="y">'node'</span> });
+});</div>
+  </div>
+  <ul class="lst sm step" data-g="2" style="font-size:31px;gap:8px">
+    <li><b>Deux mots changent</b> : l’adresse reçue et l’adresse demandée à Python.</li>
+    <li>Node <b>ne lit pas</b> le graphe : il le relaie tel quel et ajoute <span class="mono">relayedBy</span>.</li>
+  </ul>
+  <div class="callout step" data-g="3">Le <span class="mono">try / catch</span> (le 502 quand Python est éteint) est identique : il est omis ici pour la lisibilité.</div>
+  <aside class="notes">La nouvelle route est une copie de celle de la séance 1 avec deux mots changés. Les différences sont en orange. Node n’a pas besoin de comprendre le graphe : c’est un relais. C’est une bonne illustration de la séparation des rôles : si le graphe change, Node ne bouge pas. Dans le TP, les étudiants ne changent qu’un mot (le chemin demandé à Python).</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Le graphe voyage en JSON">
+  <h2 class="title">React : afficher une liste</h2>
+  <div class="nrows sm t-react">
+    <div class="nrow step" data-g="1"><div class="nc">graphe.villes.map((nom) =&gt; (
+  &lt;div&gt;{nom}&lt;/div&gt;
+))</div><div class="eq">=</div><div class="nf"><b>Pour chaque</b> ville de la liste, fabriquer <b>un morceau d’écran</b>. <span class="mono">map</span> est le <span class="mono">for</span> de React.</div></div>
+    <div class="nrow step" data-g="2"><div class="nc">&lt;div key={nom}&gt;</div><div class="eq">=</div><div class="nf"><span class="mono">key</span> = une <b>étiquette unique</b> par élément, pour que React retrouve chaque carte. <span class="adm">À admettre</span></div></div>
+    <div class="nrow step" data-g="3"><div class="nc">&lt;b&gt;{nom}&lt;/b&gt;</div><div class="eq">=</div><div class="nf">Les <b>accolades</b> ouvrent un petit morceau de <b>JavaScript</b> dans l’écran : ici, afficher le nom.</div></div>
+  </div>
+  <div class="callout step" data-g="4">Une liste de <b>4 villes</b> donne <b>4 cartes</b>. Si on ajoute une ville dans Python, une carte de plus apparaît : <b>personne ne touche à React</b>.</div>
+  <aside class="notes">Notion nouvelle côté React : map. Image : un tampon qui imprime une carte pour chaque ville de la liste. C’est le for de la page. key est une formule à admettre : elle aide React à suivre les cartes. Les accolades dans le JSX ouvrent du JavaScript, comme en séance 1 avec {reponse.message}. Insistez sur le dernier point : les données pilotent l’affichage.</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Le graphe voyage en JSON">
+  <h2 class="title">App.jsx : l’affichage du graphe, zone par zone</h2>
+  <div class="zsplit">
+    <div class="zcode" style="font-size:22px;line-height:1.45">
+      <div class="cap">App.jsx (extrait)</div>
+      <div class="zn z1"><span class="zb">1</span>{graphe.villes.map((nom) =&gt; (
+  &lt;div key={nom}&gt;</div>
+      <div class="zn z2"><span class="zb">2</span>    &lt;b&gt;{nom}&lt;/b&gt; ({graphe.graphe[nom].length} routes)</div>
+      <div class="zn z3"><span class="zb">3</span>    &lt;ul&gt;
+      {graphe.graphe[nom].map((voisin) =&gt; (</div>
+      <div class="zn z4"><span class="zb">4</span>        &lt;li key={voisin.ville}&gt;
+          {voisin.ville} : {voisin.km} km
+        &lt;/li&gt;</div>
+      <div class="zn z5"><span class="zb">5</span>      ))}
+    &lt;/ul&gt;
+  &lt;/div&gt;
+))}</div>
+    </div>
+    <div class="zleg">
+      <div class="it z1 step" data-g="1"><i>1</i><span><b>Boucle sur les villes :</b> une carte par ville.</span></div>
+      <div class="it z2 step" data-g="2"><i>2</i><span><b>Le titre :</b> le nom et le nombre de routes (<span class="mono">.length</span>).</span></div>
+      <div class="it z3 step" data-g="3"><i>3</i><span><b>Boucle sur les voisins :</b> une ligne par route.</span></div>
+      <div class="it z4 step" data-g="4"><i>4</i><span><b>Une ligne :</b> « Casablanca : 90 km ».</span></div>
+      <div class="it z5 step" data-g="5"><i>5</i><span><b>Fermer</b> les boucles et les balises.</span></div>
+    </div>
+  </div>
+  <div class="zwhy step" data-g="6"><b>Pourquoi ce fichier :</b> c’est <b>tout l’affichage</b>. Il utilise deux <span class="mono">map</span> l’un dans l’autre, comme les deux <span class="mono">for</span> de Python.</div>
+  <aside class="notes">Faites le parallèle avec les deux boucles for imbriquées vues en Python : une boucle sur les villes, une boucle sur les voisins de chaque ville. Zone 4 : c’est la seule ligne que les étudiants complètent dans le TP, le reste leur est fourni et expliqué. Zone 2 : .length est l’équivalent de len en Python. Le fichier réel contient aussi le bouton, la mémoire (useState) et la gestion d’erreur, identiques à la séance 1.</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Le graphe voyage en JSON">
+  <h2 class="title">Si je change cette donnée… (React)</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Voir que <b>les données pilotent l’affichage</b>.</div>
+    <div class="panel"><span class="tag">Observer</span>Une carte apparaît ou disparaît avec chaque ville de la liste.</div>
+    <div class="panel"><span class="tag">À essayer</span>Ajoutez <span class="mono">"Meknès"</span> à la liste, puis <span class="mono">"Fès"</span> en moins.</div>
+  </div>
+  <div class="gate step"><div id="c-lab-map"></div></div>
+  <aside class="notes">Pas de question : manipulation. Ajouter « Meknès » à la liste provoque une erreur : la ville est dans la liste mais pas dans le dictionnaire du graphe. C’est un cas réel du TP (partie 4) : il faut ajouter la ville aux deux endroits dans Python. Dans le TP, les étudiants modifient Python seulement, et la page React se met à jour sans changement de leur côté.</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Le graphe voyage en JSON">
+  <h2 class="title">La chaîne complète : un clic, un graphe</h2>
+  <div class="chain3">
+    <div class="t t-react" style="--tc:var(--t-react)"><b>React</b>affiche les cartes<div class="pn">porte 5173</div></div>
+    <div class="lk">→</div>
+    <div class="t t-node" style="--tc:var(--t-node)"><b>Node.js</b>relaie sans lire<div class="pn">porte 3000</div></div>
+    <div class="lk">→</div>
+    <div class="t t-python" style="--tc:var(--t-python)"><b>Python</b>connaît le graphe<div class="pn">porte 8000</div></div>
+  </div>
+  <ol class="flow6" style="margin-top:6px">
+    <li class="step" data-g="1"><span>Vous cliquez sur <b>Charger le graphe</b>.</span></li>
+    <li class="step" data-g="2"><span>React demande <span class="mono">GET /api/graph</span> à Node (3000).</span></li>
+    <li class="step" data-g="3"><span>Node demande <span class="mono">GET /graph</span> à Python (8000).</span></li>
+    <li class="step" data-g="4"><span>Python construit la réponse et l’envoie en <b>JSON</b>.</span></li>
+    <li class="step" data-g="5"><span>Node la relaie en ajoutant <span class="mono">relayedBy</span>.</span></li>
+    <li class="step" data-g="6"><span>React la range dans sa <b>mémoire</b> et dessine les <b>cartes</b>.</span></li>
+  </ol>
+  <aside class="notes">Reprenez le voyage d’un clic de la séance 1 en remplaçant le message par un graphe. Les trois étages gardent leur rôle et leur porte : React affiche, Node relaie, Python connaît le graphe. Faites nommer chaque flèche à voix haute. Insistez : si une des trois portes est éteinte, on retrouve les erreurs de la séance 1 (message de React, ou 502 de Node).</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Le graphe voyage en JSON">
+  <h2 class="title">Ce que je touche, ce que je ne touche jamais</h2>
+  <div class="ftreewrap">
+    <div class="ftree">
+      <div class="fl dir"><span class="nm">seance1/</span></div>
+      <div class="fl i1 touch" style="--tc:#D9A400"><span class="nm">app.py</span><small>les données et 4 fonctions</small></div>
+      <div class="fl i1 dir"><span class="nm">api-node/</span></div>
+      <div class="fl i2 touch" style="--tc:#3E9B3E"><span class="nm">server.js</span><small>une route ajoutée</small></div>
+      <div class="fl i2 never"><span class="nm">package.json</span><small>jamais</small></div>
+      <div class="fl i1 dir"><span class="nm">web-react/</span></div>
+      <div class="fl i2 touch" style="--tc:#1D8FC4"><span class="nm">src/App.jsx</span><small>une ligne à compléter</small></div>
+      <div class="fl i2 never"><span class="nm">vite.config.js</span><small>jamais</small></div>
+    </div>
+    <div class="fleg">
+      <div class="lg touch"><span>MODIFIER</span><div><b>app.py</b> le plus : c’est là que vit le graphe.</div></div>
+      <div class="lg read"><span>COMPLÉTER</span><div><b>server.js</b> : une route. <b>App.jsx</b> : une ligne.</div></div>
+      <div class="lg never"><span>JAMAIS</span><div>Les fichiers de réglage : <b>package.json</b>, <b>vite.config.js</b>.</div></div>
+    </div>
+  </div>
+  <div class="callout step" data-g="1">Après chaque modification : <b>Python</b> et <b>Node</b> se relancent (<b>Ctrl + C</b>, puis la commande). <b>React</b> ne demande rien.</div>
+  <aside class="notes">Même carte du projet qu’en séance 1, mais on y repère maintenant trois fichiers à toucher, dans l’ordre d’importance : app.py (les données et les fonctions), server.js (une route), App.jsx (une ligne). Rappelez la règle de relance : Python et Node lisent leur fichier au démarrage, React se rafraîchit tout seul.</aside>
+</section>
+
+<!-- ============ Chapitre 5 : Ce que vous allez construire ============ -->
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">5</div>
+  <div class="eyebrow">Chapitre 5</div>
+  <h2>Ce que vous allez construire</h2>
+  <div class="q">Le <b>TP</b> : votre premier graphe, <b>lu en Python</b> et <b>affiché dans React</b>.</div>
+  <aside class="notes">On passe à l’annonce du TP. Rappelez le fonctionnement de la séance 1 : le TP est dans la page du TP (pas dans les diapos), il se fait à son rythme et se termine à la maison si besoin. Les diapositives qui suivent montrent seulement le résultat attendu.</aside>
+</section>
+
+<section class="slide" data-ch="5" data-chname="Ce que vous allez construire">
+  <h2 class="title">Le résultat à la fin du TP</h2>
+  <div class="split even" style="align-items:start;grid-template-columns:7fr 5fr">
+    <div class="mock mockg">
+      <div class="mu"><i></i><i></i><i></i> localhost:5173</div>
+      <div class="mp" style="padding:16px 24px">
+        <h3 style="font-size:38px;margin-bottom:8px">Notre réseau de villes</h3>
+        <span class="mb" style="font-size:26px">Charger le graphe</span>
+        <p style="margin:10px 0 2px;font-size:26px"><b>4 villes · 3 routes</b> · Chemin : React → node → python</p>
+        <div class="mgrid">
+          <div class="mc"><div><b>Rabat</b><small>2 routes</small></div><div>Casablanca<i>90 km</i></div><div>Fès<i>200 km</i></div></div>
+          <div class="mc"><div><b>Casablanca</b><small>2 routes</small></div><div>Rabat<i>90 km</i></div><div>Marrakech<i>240 km</i></div></div>
+          <div class="mc"><div><b>Fès</b><small>1 route</small></div><div>Rabat<i>200 km</i></div></div>
+          <div class="mc"><div><b>Marrakech</b><small>1 route</small></div><div>Casablanca<i>240 km</i></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="col" style="gap:20px">
+      <div class="check step" data-g="1"><b>Une carte par ville</b>, avec ses voisins et les distances.</div>
+      <div class="check step" data-g="2"><b>Les données viennent de Python</b> : React ne les connaît pas à l’avance.</div>
+      <div class="check step" data-g="3"><b>Le total des routes</b> est calculé par <b>vos</b> fonctions Python.</div>
+      <div class="callout step" data-g="4">C’est ce résultat que vous <b>capturerez</b> et apporterez à la séance 3.</div>
+    </div>
+  </div>
+  <aside class="notes">Maquette de la page finale : un bouton, le total « 4 villes · 3 routes », et une carte par ville avec ses voisins. Notez que les distances sont exactement celles du dictionnaire Python. Les étudiants doivent pouvoir se représenter l’objectif avant de commencer. Si leurs fonctions Python ne sont pas encore complètes, la page affiche 0 villes ou 0 route : c’est le signal de ce qu’il reste à écrire.</aside>
+</section>
+
+<section class="slide" data-ch="5" data-chname="Ce que vous allez construire">
+  <h2 class="title">Le projet à la fin du TP</h2>
+  <div class="ftreewrap">
+    <div class="ftree">
+      <div class="fl dir"><span class="nm">seance1/</span></div>
+      <div class="fl i1 read" style="outline:3px solid #D9A400"><span class="nm">app.py</span><small>fourni · 4 TODO</small></div>
+      <div class="fl i1 dir"><span class="nm">api-node/</span><small style="background:#3E9B3E;color:#06223F">étage 2 · 3000</small></div>
+      <div class="fl i2"><span class="nm">server.js</span><small>+ une route</small></div>
+      <div class="fl i1 dir"><span class="nm">web-react/</span><small style="background:#1D8FC4;color:#06223F">étage 1 · 5173</small></div>
+      <div class="fl i2"><span class="nm">src/App.jsx</span><small>1 TODO</small></div>
+    </div>
+    <div class="fleg">
+      <div class="lg read"><span>FOURNI</span><div><b>app.py</b> à jour, avec ses <b>4 TODO</b> et des valeurs provisoires.</div></div>
+      <div class="lg touch"><span>À COMPLÉTER</span><div>Les <b>TODO</b> : un graphe, trois fonctions, une ligne React.</div></div>
+      <div class="lg never"><span>DÉJÀ LÀ</span><div>Les projets <b>api-node</b> et <b>web-react</b> de la séance 1 : on les <b>réutilise</b>.</div></div>
+    </div>
+  </div>
+  <aside class="notes">Rien n’est à recréer : les projets Node et React de la séance 1 restent en place. On remplace app.py par la nouvelle version, on ajoute une route dans server.js, on remplace App.jsx. Les TODO sont des commentaires qui indiquent où écrire du code ; chacun est court et vérifiable (la page du TP donne le résultat attendu).</aside>
+</section>
+
+<section class="slide" data-ch="5" data-chname="Ce que vous allez construire">
+  <h2 class="title">Les parties du TP</h2>
+  <div class="road road6">
+    <div class="st"><div class="n">Partie 0</div><h3>Relancer</h3><div>Redémarrer les trois étages de la séance 1.</div><div class="res">La page fonctionne</div></div>
+    <div class="st t-python" style="--tc:var(--t-python)"><div class="n">Partie 1</div><h3>Python</h3><div>Le graphe et les <b>TODO 1 à 4</b>.</div><div class="res">JSON sur /graph</div></div>
+    <div class="st t-node" style="--tc:var(--t-node)"><div class="n">Partie 2</div><h3>Node.js</h3><div>Ajouter <b>une route</b> qui relaie.</div><div class="res">JSON sur /api/graph</div></div>
+    <div class="st t-react" style="--tc:var(--t-react)"><div class="n">Partie 3</div><h3>React</h3><div>Afficher les cartes, <b>1 TODO</b>.</div><div class="res">Les cartes de villes</div></div>
+    <div class="st"><div class="n">Partie 4</div><h3>Modifier</h3><div>Ajouter <b>Meknès</b> dans Python.</div><div class="res">Une carte de plus</div></div>
+    <div class="st"><div class="n">Partie 5</div><h3>Casser</h3><div>Oublier un sens, éteindre un étage.</div><div class="res">Les erreurs lues</div></div>
+  </div>
+  <div class="callout step" data-g="1">Bonus pour les rapides, puis la <b>preuve de lancement</b> et le <b>compte rendu</b> à exporter. Chaque partie a ses <b>consignes</b>, son <b>code</b> et un cadre <b>« Vous devez voir… »</b>.</div>
+  <aside class="notes">Cette feuille de route est un résumé : le détail des commandes et du code est exclusivement dans la page du TP. Partie 0 : relancer les trois étages de la séance 1 (la clinique de lancement a servi à les réparer). Partie 4 : montrer qu’ajouter une ville dans Python fait apparaître une carte sans toucher ni à Node ni à React. Partie 5 : l’oubli du sens inverse et l’arrêt d’un étage.</aside>
+</section>
+
+<section class="slide" data-ch="5" data-chname="Ce que vous allez construire">
+  <h2 class="title">Comment s’y prendre</h2>
+  <div class="big3">
+    <div class="c step" data-g="1"><div class="n">1</div><h3>Dans l’ordre</h3>Suivez les parties l’une après l’autre. Chacune prépare la suivante.</div>
+    <div class="c step" data-g="2"><div class="n">2</div><h3>Vérifier à chaque cadre</h3>À la fin de chaque partie, un cadre vert « <b>Vous devez voir</b> ». Si vous ne le voyez pas, <b>ne continuez pas</b>.</div>
+    <div class="c step" data-g="3"><div class="n">3</div><h3>Ne pas rester bloqué</h3>Notez où vous en êtes (« partie 1, TODO 3 ») et le message d’erreur. Vous pouvez <b>finir chez vous</b>.</div>
+  </div>
+  <div class="keep step" data-g="4">Un TODO à la fois : <b>enregistrez, relancez Python, regardez le résultat</b> avant de passer au suivant.</div>
+  <aside class="notes">Même méthode qu’en séance 1 : le TP est un tutoriel, on exécute et on comprend. Nouveauté : les TODO. Conseillez de les faire un par un, en vérifiant le résultat à chaque fois dans le navigateur. Une erreur dans un TODO produit une page vide ou un message précis : c’est le signal à lire avec la méthode de la séance 1 (ligne, mot-clé).</aside>
+</section>
+
+<section class="slide" data-ch="5" data-chname="Ce que vous allez construire">
+  <h2 class="title">À apporter à la séance 3</h2>
+  <div class="split even" style="align-items:start">
+    <div class="col" style="gap:26px">
+      <div class="def" data-t="Preuve de lancement">Une <b>capture d’écran</b> de la page React qui <b>fonctionne</b> : les cartes des villes avec leurs voisins.</div>
+      <div class="callout step" data-g="1">Si vous n’y êtes pas arrivé : apportez <b>le dernier message d’erreur</b> et dites <b>à quel TODO</b> vous vous êtes arrêté.</div>
+    </div>
+    <div class="col" style="gap:22px">
+      <div class="panel step" data-g="2"><span class="tag">Début de la séance 3</span><br><b>Clinique de lancement</b> : on règle les soucis ensemble et on vérifie que les trois étages démarrent chez chacun.</div>
+      <div class="panel tint step" data-g="3">Ensuite, les <b>questions orales</b> sur la séance 2, puis la suite du cours.</div>
+    </div>
+  </div>
+  <aside class="notes">Même organisation qu’à la fin de la séance 1 : d’abord la clinique de lancement, puis les questions orales, puis le contenu nouveau. Un étudiant qui n’a pas fini n’est pas pénalisé : il apporte un message d’erreur précis et dit où il s’est arrêté, ce qui permet de l’aider vite.</aside>
+</section>
+
+<!-- ============ Bilan ============ -->
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">6</div>
+  <div class="eyebrow">Chapitre 6</div>
+  <h2>Bilan</h2>
+  <div class="q">Qu’est-ce que vous <b>savez expliquer</b> à quelqu’un d’autre ?</div>
+  <aside class="notes">Moment de bilan : trois questions rapides, les points à retenir, puis le travail à la maison. Invitez les étudiants à répondre avec leurs propres mots, pas à réciter.</aside>
+</section>
+
+<section class="slide" data-ch="6" data-chname="Bilan">
+  <h2 class="title">Trois questions pour vérifier</h2>
+  <div class="grid3" style="align-items:start;gap:24px">
+    <div id="c-q3"></div>
+    <div id="c-q4"></div>
+    <div id="c-q5"></div>
+  </div>
+  <aside class="notes">Laissez répondre à voix haute avant de cliquer. Si la classe se trompe sur la première, revenez à la liste d’adjacence. Sur la deuxième, revenez à la démonstration de la boucle dans la boucle (une route est vue deux fois). Sur la troisième, revenez à la chaîne complète : qui a le graphe, qui le relaie, qui l’affiche.</aside>
+</section>
+
+<section class="slide" data-ch="6" data-chname="Bilan">
+  <h2 class="title">Ce qu’il faut retenir</h2>
+  <ul class="lst" style="gap:20px;font-size:36px">
+    <li class="step" data-g="1">Un graphe : des <b>sommets</b> (les villes), des <b>arêtes</b> (les routes), des <b>poids</b> (les distances).</li>
+    <li class="step" data-g="2">La <b>liste d’adjacence</b> : un dictionnaire où chaque ville a une <b>liste de voisins</b>.</li>
+    <li class="step" data-g="3">La boucle <span class="mono">for</span> <b>parcourt la structure</b> : toutes les villes, puis tous les voisins.</li>
+    <li class="step" data-g="4">Une route relie <b>deux</b> villes : elle apparaît <b>deux fois</b> dans la liste d’adjacence.</li>
+    <li class="step" data-g="5">Le graphe <b>voyage en JSON</b> : Python → Node → React, sans conversion.</li>
+  </ul>
+  <aside class="notes">Faites répéter chaque point par un étudiant différent avant de passer au suivant. Les trois premiers points viennent de la partie « décrire un réseau » et du mini-cours Python ; le quatrième explique la division par 2 de nombre_routes ; le cinquième relie tout aux trois étages de la séance 1.</aside>
+</section>
+
+<section class="slide" data-ch="6" data-chname="Bilan">
+  <h2 class="title">Travail à la maison : le TP</h2>
+  <ol class="num" style="gap:26px;font-size:36px">
+    <li class="step" data-g="1"><span>Ouvrez la <b>page du TP 2</b> et suivez-la <b>dans l’ordre</b>, partie par partie.</span></li>
+    <li class="step" data-g="2"><span>Faites les <b>TODO un par un</b>, et vérifiez le cadre « Vous devez voir » après chacun.</span></li>
+    <li class="step" data-g="3"><span>Si vous êtes bloqué, notez <b>le TODO</b> et <b>le message d’erreur exact</b>.</span></li>
+    <li class="step" data-g="4"><span>Prenez une <b>capture d’écran</b> de la page React avec les cartes des villes.</span></li>
+    <li class="step" data-g="5"><span><b>Expliquez avec vos mots</b> ce que fait chacune de vos quatre fonctions Python.</span></li>
+  </ol>
+  <div class="callout step" data-g="6">Début de la séance 3 : <b>clinique de lancement</b>, puis <b>questions orales</b>. Environ deux heures de travail au total.</div>
+  <aside class="notes">Précisez que l’oral n’est pas un piège : il vérifie qu’on a compris, pas qu’on a une réponse parfaite. Expliquer avec ses propres mots est la consigne centrale : un étudiant qui recopie sans comprendre sera vite repéré à l’oral. Rappelez l’adresse de la page du TP (page d’accueil du cours).</aside>
+</section>

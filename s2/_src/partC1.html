@@ -1,0 +1,178 @@
+<!-- ============ Chapitre 2 : Python, ce qu'il manque ============ -->
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">2</div>
+  <div class="eyebrow">Chapitre 2</div>
+  <h2>Python : ce qu’il manque</h2>
+  <div class="q">Pour décrire un réseau, il nous faut <b>trois outils</b> : la liste, la boucle et la condition.</div>
+  <aside class="notes">Annoncez la couleur : ce chapitre est un mini-cours de Python, limité à ce qui sert dans le TP. Pas de cours complet. Trois outils seulement : la liste, la boucle for et la condition if. Rassurez ceux qui n’ont jamais programmé : on avance pas à pas, avec des démonstrations, et on se trompe volontairement pour apprendre à lire les erreurs.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Python : ce qu’il manque">
+  <h2 class="title">Ce qu’on sait déjà</h2>
+  <div class="nrows sm t-python">
+    <div class="nrow step" data-g="1"><div class="nc">message = <span class="y">"Bonjour"</span></div><div class="eq">=</div><div class="nf">Une <b>variable</b> : une boîte avec une étiquette.</div></div>
+    <div class="nrow step" data-g="2"><div class="nc">{ <span class="y">"ville"</span>: <span class="y">"Rabat"</span>, <span class="y">"km"</span>: <span class="n">90</span> }</div><div class="eq">=</div><div class="nf">Un <b>dictionnaire</b> : des paires nom → valeur. Cousin du JSON.</div></div>
+    <div class="nrow step" data-g="3"><div class="nc"><span class="k">def</span> hello():
+    <span class="k">return</span> <span class="y">"Bonjour"</span></div><div class="eq">=</div><div class="nf">Une <b>fonction</b> : une recette nommée, avec <b>4 espaces</b> devant son contenu.</div></div>
+  </div>
+  <div class="callout step" data-g="4">Aujourd’hui, <b>trois nouveautés</b> seulement : la <b>liste</b>, la boucle <span class="mono">for</span> et la condition <span class="mono">if</span>. Rien d’autre.</div>
+  <aside class="notes">Faites un rappel rapide de la séance 1 : variable, dictionnaire, fonction. Interrogez à voix haute : « qui se souvient de ce que fait jsonify ? ». Ces trois notions suffisent pour lire app.py de la séance 1. Annoncez les trois nouveautés du jour.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Python : ce qu’il manque">
+  <h2 class="title">La liste : plusieurs valeurs dans l’ordre</h2>
+  <div class="nrows t-python">
+    <div class="nrow step" data-g="1"><div class="nc">villes = [<span class="y">"Rabat"</span>, <span class="y">"Casablanca"</span>,
+          <span class="y">"Fès"</span>]</div><div class="eq">=</div><div class="nf">Une <b>liste</b> : plusieurs valeurs <b>rangées dans l’ordre</b>, entre <b>crochets</b>, séparées par des <b>virgules</b>.</div></div>
+  </div>
+  <table class="tbl step" data-g="2" style="font-size:31px">
+    <tr><th>&nbsp;</th><th>Dictionnaire</th><th>Liste</th></tr>
+    <tr><td><b>Symbole</b></td><td class="mono">{ }</td><td class="mono">[ ]</td></tr>
+    <tr><td><b>On cherche par…</b></td><td>le <b>nom</b> : <span class="mono">reponse["port"]</span></td><td>la <b>position</b> : <span class="mono">villes[0]</span></td></tr>
+    <tr><td><b>Exemple</b></td><td>une ville et sa distance</td><td>toutes les villes du réseau</td></tr>
+  </table>
+  <aside class="notes">Image : une liste de courses, ou la liste des étudiants présents. Le dictionnaire, c’est un annuaire : on cherche par nom. La liste, c’est une file d’éléments : on cherche par place. Faites remarquer que le JSON a déjà montré les crochets (notes de l’étudiant Amina en séance 1).</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Python : ce qu’il manque">
+  <h2 class="title">Lire un élément : l’indice commence à 0</h2>
+  <div class="llrow">
+    <div class="ll-cell"><div class="ll-box">"Rabat"</div><div class="ll-idx">[0]</div></div>
+    <div class="ll-cell"><div class="ll-box">"Casablanca"</div><div class="ll-idx">[1]</div></div>
+    <div class="ll-cell"><div class="ll-box">"Fès"</div><div class="ll-idx">[2]</div></div>
+  </div>
+  <div class="nrows sm t-python" style="flex:none;margin-top:10px">
+    <div class="nrow step" data-g="1"><div class="nc">villes[<span class="n">0</span>]</div><div class="eq">→</div><div class="nf"><span class="mono">"Rabat"</span> : la <b>première</b> place porte le numéro <b>0</b>.</div></div>
+    <div class="nrow step" data-g="2"><div class="nc">villes[<span class="n">2</span>]</div><div class="eq">→</div><div class="nf"><span class="mono">"Fès"</span> : la <b>troisième</b> et dernière place.</div></div>
+    <div class="nrow step" data-g="3"><div class="nc">villes[<span class="n">3</span>]</div><div class="eq">→</div><div class="nf"><b class="bad">Erreur</b> : il n’y a pas de place n°3.</div></div>
+  </div>
+  <aside class="notes">Point essentiel, source d’erreurs numéro un : on compte à partir de zéro. Rappel : en séance 1, notes[0] était la première note. Les trois places d’une liste de trois éléments portent les numéros 0, 1 et 2. Le dernier indice est toujours le nombre d’éléments moins un. La troisième ligne annonce la future erreur IndexError, vue plus loin.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Python : ce qu’il manque">
+  <h2 class="title">Ajouter et compter : append, len</h2>
+  <div class="nrows t-python">
+    <div class="nrow step" data-g="1"><div class="nc">villes = []</div><div class="eq">=</div><div class="nf">Une liste <b>vide</b> : deux crochets, rien dedans. Le point de départ pour la remplir.</div></div>
+    <div class="nrow step" data-g="2"><div class="nc">villes.append(<span class="y">"Meknès"</span>)</div><div class="eq">=</div><div class="nf"><b>Ajouter</b> un élément <b>à la fin</b> de la liste.</div></div>
+    <div class="nrow step" data-g="3"><div class="nc">len(villes)</div><div class="eq">=</div><div class="nf"><b>Compter</b> les éléments. Pour 4 villes, le résultat est <b>4</b>.</div></div>
+  </div>
+  <div class="callout step" data-g="4"><b>Recette classique :</b> partir d’une liste vide, puis ajouter les éléments un par un avec <span class="mono">append</span>.</div>
+  <aside class="notes">Trois gestes à retenir. Une liste vide pour commencer, append pour ajouter à la fin, len pour compter. La recette « liste vide puis append » servira dans le TP pour construire la liste des noms de villes. Montrez que len donne le nombre d’éléments et que le dernier indice vaut len moins un.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Python : ce qu’il manque">
+  <h2 class="title">Démonstration : une liste pas à pas</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Voir une liste se remplir et se lire, case après case.</div>
+    <div class="panel"><span class="tag">Observer</span>Les numéros sous les cases. Quelle case change quand on ajoute ? Quand on lit ?</div>
+    <div class="panel"><span class="tag">À essayer</span>Ajoutez une ville, lisez l’indice 0, puis l’indice 5 (trop grand).</div>
+  </div>
+  <div class="gate step"><div id="c-list"></div></div>
+  <aside class="notes">Pas de question : manipulez en direct ou laissez les étudiants manipuler. Faites ajouter Meknès, lire l’indice 0 puis l’indice 3, puis demander len. Provoquez volontairement l’erreur en lisant un indice trop grand : on lira le message complet plus loin dans le chapitre. Ne cherchez pas à tout expliquer : l’idée est de voir la liste vivre.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Python : ce qu’il manque">
+  <h2 class="title">La boucle for : répéter pour chaque élément</h2>
+  <div class="nrows t-python">
+    <div class="nrow step" data-g="1"><div class="nc"><span class="k">for</span> ville <span class="k">in</span> villes:
+    print(ville)</div><div class="eq">=</div><div class="nf">« <b>Pour chaque</b> élément de la liste <span class="mono">villes</span>, appelé <span class="mono">ville</span> : <b>fais ce qui est décalé</b> en dessous. »</div></div>
+  </div>
+  <ul class="lst sm step" data-g="2" style="font-size:31px">
+    <li><span class="mono">for</span> se termine par <b>deux-points</b>, comme <span class="mono">def</span>.</li>
+    <li>La ligne décalée de <b>4 espaces</b> est répétée à <b>chaque tour</b>.</li>
+    <li><span class="mono">print(…)</span> affiche une valeur dans le <b>terminal</b>.</li>
+  </ul>
+  <div class="keep step" data-g="3">Avec 3 villes dans la liste, la ligne décalée s’exécute <b>3 fois</b>. Avec 100 villes, <b>100 fois</b>, sans réécrire le code.</div>
+  <aside class="notes">La boucle for est l’outil le plus puissant du jour : elle évite de recopier la même instruction. Lecture à voix haute : « pour chaque ville dans villes, afficher la ville ». Insistez sur le nom ville : c’est un nom de variable choisi librement, qui prend successivement la valeur de chaque élément. La règle des 4 espaces est la même que pour def.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Python : ce qu’il manque">
+  <h2 class="title">Démonstration : suivre une boucle pas à pas</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Comprendre ce que Python fait à chaque tour de boucle.</div>
+    <div class="panel"><span class="tag">Observer</span>La ligne éclairée, la variable <span class="mono">ville</span> qui change, et l’affichage qui s’allonge.</div>
+    <div class="panel"><span class="tag">À essayer</span>Avancez étape par étape, puis revenez en arrière avec « Précédent ».</div>
+  </div>
+  <div class="gate step"><div id="c-loop"></div></div>
+  <aside class="notes">Pas de question : démonstration pas à pas. Cliquez sur « Étape suivante » en lisant à voix haute la note sous le code. Faites observer deux choses : la ligne 2 revient à chaque tour (ville change de valeur) et la ligne 4, non décalée, ne s’exécute qu’une fois à la fin. C’est ce qui distingue ce qui est dans la boucle de ce qui est après.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Python : ce qu’il manque">
+  <h2 class="title">La boucle dans la boucle : for imbriqués</h2>
+  <div class="nrows sm t-python">
+    <div class="nrow step" data-g="1"><div class="nc">emploi = {
+    <span class="y">"Lundi"</span>: [<span class="y">"Maths"</span>, <span class="y">"Python"</span>],
+    <span class="y">"Mardi"</span>: [<span class="y">"React"</span>] }</div><div class="eq">=</div><div class="nf">Les données : un dictionnaire dont <b>chaque valeur est une liste</b> (les cours de chaque jour).</div></div>
+    <div class="nrow step" data-g="2"><div class="nc"><span class="k">for</span> jour <span class="k">in</span> emploi:</div><div class="eq">=</div><div class="nf">Parcourir <b>tous les jours</b> : sur un dictionnaire, <span class="mono">for</span> prend les <b>noms</b>.</div></div>
+    <div class="nrow step" data-g="3"><div class="nc">    <span class="k">for</span> cours <span class="k">in</span> emploi[jour]:</div><div class="eq">=</div><div class="nf">Pour chaque jour, parcourir <b>ses cours</b>. Cette boucle est <b>décalée</b> : elle est <b>dans</b> la première.</div></div>
+    <div class="nrow step" data-g="4"><div class="nc">        print(jour, cours)</div><div class="eq">=</div><div class="nf">Le contenu de la boucle intérieure est décalé de <b>8 espaces</b> : 4 de plus.</div></div>
+  </div>
+  <div class="callout step" data-g="5"><span class="mono">emploi[jour]</span> est <b>la liste</b> du jour en cours : la boucle intérieure parcourt cette liste, la boucle extérieure parcourt les jours.</div>
+  <aside class="notes">Deux boucles l’une dans l’autre : la grande boucle prend un jour, la petite boucle parcourt tous les cours de ce jour. Montrez d’abord les données (étape 1) : c’est ce que chaque boucle parcourt. Comparez à un facteur : pour chaque rue, pour chaque maison de la rue. Chaque niveau de boucle ajoute 4 espaces. Aucun graphe ici : on garde un exemple du quotidien, le graphe arrive au chapitre suivant.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Python : ce qu’il manque">
+  <h2 class="title">Démonstration : une boucle dans la boucle</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Voir ce que chacune des deux boucles parcourt.</div>
+    <div class="panel"><span class="tag">Observer</span>Les données au départ. La boucle extérieure change <b>peu</b> ; la boucle intérieure change <b>souvent</b>.</div>
+    <div class="panel"><span class="tag">À essayer</span>Avancez jusqu’au bout, puis comptez les jours et les lignes affichées.</div>
+  </div>
+  <div class="gate step"><div id="c-loop2"></div></div>
+  <aside class="notes">Démonstration pas à pas, sans question. La première étape montre l’initialisation : un dictionnaire de listes. Faites remarquer que la boucle extérieure prend les jours et que la boucle intérieure prend les cours du jour. À la fin : 3 jours, 5 lignes affichées. Pas de lien avec le graphe à ce stade.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Python : ce qu’il manque">
+  <h2 class="title">La condition if : décider</h2>
+  <div class="nrows sm t-python">
+    <div class="nrow step" data-g="1"><div class="nc"><span class="k">if</span> degre &gt; <span class="n">1</span>:
+    print(<span class="y">"Carrefour"</span>)
+<span class="k">else</span>:
+    print(<span class="y">"Impasse"</span>)</div><div class="eq">=</div><div class="nf">« <b>Si</b> le nombre de routes est supérieur à 1, affiche <b>Carrefour</b>. <b>Sinon</b>, affiche <b>Impasse</b>. »</div></div>
+  </div>
+  <ul class="lst sm step" data-g="2" style="font-size:31px">
+    <li>Comparer : <span class="mono">&gt;</span> plus grand, <span class="mono">&lt;</span> plus petit, <span class="mono">==</span> égal.</li>
+    <li>Même règle : <b>deux-points</b> et <b>4 espaces</b> devant le bloc.</li>
+  </ul>
+  <div class="callout step" data-g="3">Attention : pour tester l’égalité on écrit <b>deux</b> signes <span class="mono">==</span>. Un seul <span class="mono">=</span> sert à <b>ranger</b> une valeur.</div>
+  <aside class="notes">La condition if sert à choisir entre deux comportements. On ne l’utilisera presque pas dans le TP (c’est utile pour le bonus) mais elle fait partie des trois outils du jour. Piège classique : confondre = (ranger) et == (comparer). Un degré est le nombre de routes d’une ville : une impasse n’a qu’une route.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Python : ce qu’il manque">
+  <h2 class="title">Si je change cette valeur… (la condition)</h2>
+  <div id="c-lab-if"></div>
+  <aside class="notes">Laissez manipuler : mettre le degré à 1, à 2, à 0. Montrez que la condition est vraie ou fausse selon la valeur. Saisir une lettre fait apparaître une erreur : l’occasion de rappeler qu’un nombre s’écrit sans guillemets.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Python : ce qu’il manque">
+  <h2 class="title">Une liste d’objets (dictionnaires)</h2>
+  <div class="nrows sm t-python">
+    <div class="nrow step" data-g="1"><div class="nc">etudiant = { <span class="y">"nom"</span>: <span class="y">"Amina"</span>, <span class="y">"age"</span>: <span class="n">20</span> }</div><div class="eq">=</div><div class="nf">Un <b>dictionnaire</b> : un étudiant avec son nom et son âge.</div></div>
+    <div class="nrow step" data-g="2"><div class="nc">etudiant[<span class="y">"age"</span>]</div><div class="eq">→</div><div class="nf"><span class="mono">20</span> : on lit une valeur par son <b>nom</b>, entre crochets et guillemets.</div></div>
+    <div class="nrow step" data-g="3"><div class="nc">classe = [ {<span class="y">"nom"</span>: <span class="y">"Amina"</span>, <span class="y">"age"</span>: <span class="n">20</span>}, {<span class="y">"nom"</span>: <span class="y">"Karim"</span>, <span class="y">"age"</span>: <span class="n">22</span>} ]</div><div class="eq">=</div><div class="nf">Une <b>liste de dictionnaires</b> : plusieurs étudiants rangés dans l’ordre.</div></div>
+    <div class="nrow step" data-g="4"><div class="nc">classe[<span class="n">1</span>][<span class="y">"nom"</span>]</div><div class="eq">→</div><div class="nf"><span class="mono">"Karim"</span> : le <b>deuxième</b> étudiant (indice 1), son <b>nom</b>.</div></div>
+  </div>
+  <aside class="notes">Deux crochets enchaînés se lisent de gauche à droite : on ouvre la liste (position 1), puis le dictionnaire (clé "nom"). Faites lire la dernière ligne à voix haute, morceau par morceau. C’est la forme exacte du JSON de la séance 1 (la fiche d’étudiant avec ses notes). Au chapitre suivant, on retrouvera cette forme pour les voisins d’une ville.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Python : ce qu’il manque">
+  <h2 class="title">Lire un message d’erreur Python (liste et boucle)</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Reconnaître les trois erreurs de débutant liées aux listes et aux boucles.</div>
+    <div class="panel"><span class="tag">Observer</span>Le message donne le <b>fichier</b>, la <b>ligne</b> et la <b>nature</b> du problème.</div>
+    <div class="panel"><span class="tag">À essayer</span>Choisissez un cas, lancez le programme, puis réparez.</div>
+  </div>
+  <div class="gate step"><div id="c-err-py2"></div></div>
+  <aside class="notes">Pas de question : démonstration. Rappelez la méthode de la séance 1 : chercher le numéro de ligne et le mot-clé (IndexError, SyntaxError, KeyError). IndexError : indice trop grand, rappelez que les indices vont de 0 à len moins 1. KeyError : une faute de frappe dans le nom d’une clé du dictionnaire (distance au lieu de km). Ces erreurs seront rencontrées dans le TP : c’est normal et utile.</aside>
+</section>
+
+<section class="slide" data-ch="2" data-chname="Python : ce qu’il manque">
+  <h2 class="title">Vérifions ce que vous avez compris</h2>
+  <div class="grid2" style="align-items:start">
+    <div id="c-q1"></div>
+    <div id="c-q2"></div>
+  </div>
+  <aside class="notes">Laissez les étudiants répondre à voix haute avant de cliquer. Si la classe hésite sur la première question, revenez à la démonstration de la liste et au rappel « on compte à partir de 0 ». Pour la seconde, revenez à la démonstration de la boucle.</aside>
+</section>
+

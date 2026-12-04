@@ -1,0 +1,205 @@
+<section class="slide cover">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG, École de Formation Professionnelle"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM, partenaire de l’IFIAG"></div>
+  <div class="eyebrow">Modélisation par les graphes · Node.js · React</div>
+  <h1>Un réseau, des messages</h1>
+  <div class="sub2">Séance 2 · Décrire un graphe et le faire voyager</div>
+  <div class="who"><b>Yassine Ben-Aboud</b><br><span>IFIAG · CNAM · Année universitaire 2026–2027</span></div>
+  <aside class="notes">Accueil. Rappelez que la séance 1 a posé la machine : trois programmes qui se parlent. Aujourd’hui apparaît pour la première fois la matière du cours : le graphe. Annoncez que la séance commence par un point sur les installations, puis par quelques questions orales sur la séance 1.</aside>
+</section>
+
+<section class="slide" data-ch="•" data-chname="Bienvenue">
+  <h2 class="title">Clinique de lancement : où en êtes-vous ?</h2>
+  <div class="split even" style="align-items:start">
+    <ol class="num" style="gap:30px;font-size:38px">
+      <li class="step" data-g="1"><span>Les <b>trois programmes</b> démarrent chez vous : Python, Node.js, React.</span></li>
+      <li class="step" data-g="2"><span>La page React affiche <b>la réponse</b> quand vous cliquez.</span></li>
+      <li class="step" data-g="3"><span>Vous avez votre <b>capture d’écran</b> de la page qui fonctionne.</span></li>
+    </ol>
+    <div class="col" style="gap:26px">
+      <div class="check step" data-g="4"><b>Objectif :</b> tout le monde au vert avant de passer à la suite.</div>
+      <div class="callout step" data-g="5">Un blocage ? <b>On le règle ensemble.</b> Notez l’étape où vous êtes (« partie 2, étape 2.3 ») et <b>le message d’erreur exact</b>.</div>
+      <div class="hint step" data-g="6">Les pannes les plus courantes sont dans la section <b>Aide</b> du TP 1.</div>
+    </div>
+  </div>
+  <aside class="notes">Faites un tour de salle : qui a la page React qui fonctionne ? Pour ceux qui n’y arrivent pas, ne pas bloquer la classe : proposez de travailler en binôme avec un voisin, puis passez les voir pendant le TP. Les causes fréquentes (PATH Windows, PowerShell, port occupé, Node trop ancien) sont dans la partie Aide du TP 1. Ne tapez pas de commande au tableau ici.</aside>
+</section>
+
+<section class="slide" data-ch="•" data-chname="Bienvenue">
+  <h2 class="title">Questions sur la séance 1</h2>
+  <div class="gx-prompts">
+    <div class="q step" data-g="1"><div class="n">1</div><div class="t">Les trois étages</div>Dessinez-les au tableau, avec le rôle et la porte de chacun.</div>
+    <div class="q step" data-g="2"><div class="n">2</div><div class="t">Un clic</div>Que se passe-t-il quand on clique sur le bouton ? Dans quel ordre ?</div>
+    <div class="q step" data-g="3"><div class="n">3</div><div class="t">Une panne</div>Python est éteint et vous cliquez. Quel code, et pourquoi ce code-là ?</div>
+    <div class="q step" data-g="4"><div class="n">4</div><div class="t">Le JSON</div>Qu’est-ce que c’est ? Donnez un petit exemple.</div>
+  </div>
+  <aside class="notes">Questions orales, une par étudiant différent. Réponses attendues. 1 : React affiche et reçoit les clics (5173), Node.js transmet et vérifie (3000), Python calcule (8000), les flèches vont de React vers Node puis Python. 2 : React demande à Node, Node demande à Python, Python répond en JSON, Node ajoute des champs et renvoie, React affiche. 3 : un 502, car Node répond mais n’obtient rien de Python. 4 : un format texte pour échanger des informations, avec des noms entre guillemets et des valeurs. Acceptez les formulations imparfaites : on vérifie la compréhension, pas la récitation.</aside>
+</section>
+
+<section class="slide" data-ch="•" data-chname="Bienvenue">
+  <h2 class="title">Le plan d’aujourd’hui</h2>
+  <div class="gx-plan">
+    <div class="r step" data-g="1"><span class="n">1</span><b>Décrire un réseau</b><span class="d">sommets, arêtes, poids</span></div>
+    <div class="r step" data-g="2"><span class="n">2</span><b>Python : ce qu’il manque</b><span class="d">listes, boucles, conditions</span></div>
+    <div class="r step" data-g="3"><span class="n">3</span><b>Un graphe dans le code</b><span class="d">la liste d’adjacence</span></div>
+    <div class="r step" data-g="4"><span class="n">4</span><b>Le graphe voyage en JSON</b><span class="d">de Python jusqu’à React</span></div>
+    <div class="r step" data-g="5"><span class="n">5</span><b>Ce que vous allez construire</b><span class="d">le résultat du TP</span></div>
+    <div class="r fin step" data-g="6"><span class="n">6</span><b>TP</b><span class="d">à la fin, à terminer chez vous si besoin</span></div>
+  </div>
+  <aside class="notes">Pas de durées : on avance au rythme de la classe. Insistez sur la logique : on comprend d’abord ce qu’est un graphe, on apprend les quelques éléments de Python qui manquent, on range le graphe dans le code, puis on le fait voyager jusqu’à l’écran. Le TP est à la fin ; ce qui n’est pas fini se termine à la maison, et le début de la séance 3 sert à régler les soucis.</aside>
+</section>
+
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">1</div>
+  <div class="eyebrow">Chapitre 1</div>
+  <h2>Décrire un réseau</h2>
+  <div class="q">Comment dire à un ordinateur <b>où sont les villes et les routes</b> ?</div>
+</section>
+
+<section class="slide" data-ch="1" data-chname="Décrire un réseau">
+  <h2 class="title">Un problème réel : relier des villes</h2>
+  <div class="split">
+    <div class="col" style="gap:28px">
+      <p class="lead">Vous partez de <b>Tanger</b> et vous voulez arriver à <b>Agadir</b>.</p>
+      <p class="txt step" data-g="1">Plusieurs routes sont possibles, de longueurs différentes.</p>
+      <div class="callout step" data-g="2">Quel est <b>le meilleur trajet</b> ? Pour répondre, un ordinateur doit d’abord <b>connaître le réseau</b>.</div>
+    </div>
+    <div class="panel gx-fig" data-gx="g6" data-w="1" data-label="Un réseau de six villes marocaines avec les distances en kilomètres"></div>
+  </div>
+  <aside class="notes">Reprenez le dessin de la séance 1 : c’est le réseau qui servira de fil rouge. Les nombres sont des distances en kilomètres, arrondies. Posez la question naturelle : quel est le meilleur trajet ? Annoncez que la réponse viendra dans quelques séances, mais qu’il faut d’abord apprendre à décrire ce réseau à un ordinateur.</aside>
+</section>
+
+<section class="slide" data-ch="1" data-chname="Décrire un réseau">
+  <h2 class="title">Comment décrire ce réseau à un ordinateur ?</h2>
+  <div class="split even">
+    <div class="col" style="gap:20px">
+      <div class="small"><b>Ce que vous voyez</b> : un dessin</div>
+      <div class="panel gx-fig small" data-gx="g6" data-w="1" data-label="Le réseau dessiné"></div>
+    </div>
+    <div class="col step" data-g="1" style="gap:20px">
+      <div class="small"><b>Ce que l’ordinateur reçoit</b> : des données</div>
+<pre class="gx-code">villes
+  Tanger   Rabat   Fès
+  Casablanca   Marrakech   Agadir
+
+routes (en km)
+  Tanger — Rabat : 250
+  Rabat — Fès : 200
+  Rabat — Casablanca : 90
+  …</pre>
+    </div>
+  </div>
+  <div class="callout step" data-g="2">Un ordinateur ne lit pas un dessin. Il lit <b>des noms et des nombres</b>, rangés dans un format précis.</div>
+  <aside class="notes">Point de bascule : l’image est faite pour nous, pas pour la machine. Décrire un réseau, c’est choisir quelles informations écrire (les villes, les routes, les distances) et comment les ranger. Le format précis viendra dans le chapitre 3. Pour l’instant, retenez qu’on passe d’un dessin à des listes.</aside>
+</section>
+
+<section class="slide" data-ch="1" data-chname="Décrire un réseau">
+  <h2 class="title">Sommet (une ville)</h2>
+  <div class="split">
+    <div class="col" style="gap:28px">
+      <div class="def" data-t="Définition">Un <span class="kw">sommet</span> est <b>un point</b> du réseau. Chez nous : <b>une ville</b>.</div>
+      <p class="txt step" data-g="1">Sur le dessin, c’est un <b>rond</b>. Ici, <b>Casablanca</b> est un sommet.</p>
+      <div class="callout step" data-g="2">On dit aussi <b>nœud</b> (en anglais : <span class="mono">node</span> ou <span class="mono">vertex</span>).</div>
+    </div>
+    <div class="panel gx-fig" data-gx="g6" data-hi-node="Casablanca" data-label="Le sommet Casablanca est mis en évidence"></div>
+  </div>
+  <aside class="notes">Premier mot de vocabulaire. Ne pas confondre avec le mot « nœud » de Node.js, qui n’a aucun rapport : c’est un hasard de traduction. Dans ce cours on dira toujours « sommet ». Chaque sommet a un nom : ici, le nom de la ville.</aside>
+</section>
+
+<section class="slide" data-ch="1" data-chname="Décrire un réseau">
+  <h2 class="title">Arête (une route)</h2>
+  <div class="split">
+    <div class="col" style="gap:28px">
+      <div class="def" data-t="Définition">Une <span class="kw">arête</span> est <b>un lien</b> entre deux sommets. Chez nous : <b>une route</b>.</div>
+      <p class="txt step" data-g="1">Sur le dessin, c’est <b>un trait</b>. Ici, la route entre <b>Rabat</b> et <b>Casablanca</b>.</p>
+      <div class="callout step" data-g="2">Une arête relie <b>toujours deux sommets</b>. Pas un, pas trois.</div>
+    </div>
+    <div class="panel gx-fig" data-gx="g6" data-hi-edge="Rabat-Casablanca" data-hi-node="Rabat,Casablanca" data-label="L’arête entre Rabat et Casablanca est mise en évidence"></div>
+  </div>
+  <aside class="notes">Deuxième mot de vocabulaire. Une arête relie exactement deux sommets. Faites remarquer qu’il n’y a pas de route entre Tanger et Marrakech sur ce dessin : l’absence d’arête est une information, elle dit « pas de route directe ».</aside>
+</section>
+
+<section class="slide" data-ch="1" data-chname="Décrire un réseau">
+  <h2 class="title">Poids (une distance)</h2>
+  <div class="split">
+    <div class="col" style="gap:28px">
+      <div class="def" data-t="Définition">Un <span class="kw">poids</span> est <b>un nombre</b> attaché à une arête. Chez nous : <b>la distance en km</b>.</div>
+      <p class="txt step" data-g="1">Sur le dessin, c’est <b>le nombre écrit sur le trait</b>.</p>
+      <div class="callout step" data-g="2">Le poids peut aussi être <b>une durée</b> ou <b>un prix</b>. Selon le poids choisi, <b>le meilleur trajet change</b>.</div>
+    </div>
+    <div class="panel gx-fig" data-gx="g6" data-w="1" data-hi-edge="Rabat-Casablanca,Casablanca-Marrakech" data-label="Les poids des arêtes sont les distances en kilomètres"></div>
+  </div>
+  <aside class="notes">Troisième mot de vocabulaire. Le poids n’est pas forcément une distance : une route plus courte peut être plus lente, ou payante. On choisit le poids selon la question posée. Dans ce cours, ce sera presque toujours des kilomètres. Un graphe sans poids existe aussi (on s’intéresse alors seulement à qui est relié à qui).</aside>
+</section>
+
+<section class="slide" data-ch="1" data-chname="Décrire un réseau">
+  <h2 class="title">Orienté ou non orienté</h2>
+  <div class="gx-pair">
+    <div class="c step" data-g="1">
+      <h3>Route à double sens</h3>
+      <div class="gx-fig" data-gx="pair-und" data-w="1" data-label="Une arête sans flèche entre deux villes"></div>
+      <div><b>Non orienté</b> : on peut aller de A vers B et de B vers A.</div>
+    </div>
+    <div class="c step" data-g="2">
+      <h3>Route à sens unique</h3>
+      <div class="gx-fig" data-gx="pair-dir" data-w="1" data-label="Une arête avec une flèche de A vers B"></div>
+      <div><b>Orienté</b> : on peut aller de A vers B, pas l’inverse. On dessine <b>une flèche</b>.</div>
+    </div>
+  </div>
+  <div class="callout step" data-g="3">Notre réseau est <b>non orienté</b>. En code, on écrira donc chaque route <b>deux fois</b> : une fois dans chaque sens.</div>
+  <aside class="notes">Distinction importante pour la suite. Notre réseau routier est non orienté : une route relie A et B dans les deux sens. Annoncez dès maintenant la conséquence en code : on écrira chaque route deux fois, une chez chaque ville. C’est une source d’erreurs classique, qu’on verra dans la démonstration.</aside>
+</section>
+
+<section class="slide" data-ch="1" data-chname="Décrire un réseau">
+  <h2 class="title">Voisins et degré d’un sommet</h2>
+  <div class="split">
+    <div class="col" style="gap:22px">
+      <div class="def" data-t="Voisin">Deux sommets sont <span class="kw">voisins</span> s’il existe <b>une arête</b> entre eux.</div>
+      <div class="def step" data-g="1" data-t="Degré">Le <span class="kw">degré</span> d’un sommet est <b>son nombre de voisins</b>.</div>
+      <table class="tbl step" data-g="2" style="font-size:29px">
+        <tr><th>Ville</th><th>Voisins</th><th class="num">Degré</th></tr>
+        <tr><td><b>Rabat</b></td><td>Casablanca, Fès</td><td class="num">2</td></tr>
+        <tr><td><b>Casablanca</b></td><td>Rabat, Marrakech</td><td class="num">2</td></tr>
+        <tr><td><b>Fès</b></td><td>Rabat</td><td class="num">1</td></tr>
+        <tr><td><b>Marrakech</b></td><td>Casablanca</td><td class="num">1</td></tr>
+      </table>
+    </div>
+    <div class="col" style="gap:14px">
+      <div class="panel gx-fig tall" data-gx="g4" data-w="1" data-hi-node="Rabat" data-nb="auto" data-label="Rabat et ses deux voisins, Casablanca et Fès, sont mis en évidence"></div>
+      <div class="small step" data-g="3">Version simplifiée à <b>quatre villes</b> : c’est celle que nous utiliserons dans le code.</div>
+    </div>
+  </div>
+  <aside class="notes">Ici apparaît le graphe à quatre villes, qui servira de support dans tout le reste de la séance et dans le TP. Rabat est mis en évidence avec ses deux voisins. Faites calculer le degré à voix haute pour chaque ville avant de révéler le tableau. Le degré servira à compter les routes : la somme des degrés vaut le double du nombre de routes.</aside>
+</section>
+
+<section class="slide" data-ch="1" data-chname="Décrire un réseau">
+  <h2 class="title">Démonstration : construire un graphe pas à pas</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Décrire un réseau avec des <b>sommets</b>, des <b>arêtes</b> et des <b>poids</b>.</div>
+    <div class="panel"><span class="tag">Observer</span>Ce qu’on ajoute à chaque étape, et <b>ce que l’ordinateur retient</b> à droite.</div>
+    <div class="panel"><span class="tag">À essayer</span>Avancez étape par étape. Vous pouvez revenir en arrière.</div>
+  </div>
+  <div class="gate step"><div id="b-build"></div></div>
+  <aside class="notes">Démonstration pas à pas, sans question. Commentez chaque étape à voix haute en reprenant le vocabulaire : sommet, arête, poids. Insistez sur le panneau de droite : c’est ce qu’on enverra réellement à l’ordinateur, trois listes (sommets, arêtes, poids). Au dernier écran : quatre sommets, trois arêtes, un poids par arête.</aside>
+</section>
+
+<section class="slide" data-ch="1" data-chname="Décrire un réseau">
+  <h2 class="title">Un graphe, c’est un modèle</h2>
+  <div class="grid2" style="align-items:start">
+    <div class="gx-keepcol step" data-g="1"><h3>Ce qu’on garde</h3>
+      <ul class="gx-lst"><li>les <b>villes</b></li><li>les <b>routes</b> qui les relient</li><li>les <b>kilomètres</b></li></ul></div>
+    <div class="gx-dropcol step" data-g="2"><h3>Ce qu’on ignore</h3>
+      <ul class="gx-lst"><li>la <b>forme</b> des routes</li><li>le <b>trafic</b></li><li>les <b>paysages</b>, les péages…</li></ul></div>
+  </div>
+  <div class="callout step" data-g="3">Un modèle est <b>une simplification</b>, choisie selon <b>la question qu’on pose</b>.</div>
+  <aside class="notes">Message de modélisation, au cœur du titre du cours. Le graphe n’est pas la réalité : c’est une version simplifiée qui garde seulement ce qui sert à répondre à la question. Pour chercher le trajet le plus court en kilomètres, on n’a pas besoin du paysage. Si la question changeait (le trajet le plus rapide), on garderait peut-être le trafic. Demandez aux étudiants ce qu’ils garderaient pour un réseau de métro.</aside>
+</section>
+
+<section class="slide" data-ch="1" data-chname="Décrire un réseau">
+  <h2 class="title">Vérifions ce que vous avez compris</h2>
+  <div class="grid2" style="align-items:start">
+    <div id="b-q1"></div>
+    <div id="b-q2"></div>
+  </div>
+  <aside class="notes">Laissez les étudiants répondre à voix haute avant de cliquer. Question 1 : Casablanca est reliée à Rabat et à Marrakech, donc deux voisins. Question 2 : une route à sens unique se représente par une arête orientée, avec une flèche. Si la classe hésite, revenez à la diapositive sur orienté et non orienté.</aside>
+</section>

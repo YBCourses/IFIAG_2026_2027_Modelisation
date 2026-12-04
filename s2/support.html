@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support de cours · Séance 2</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/doc.css">
+</head>
+<body>
+<header class="top"><div class="gut">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG, École de Formation Professionnelle"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM, partenaire de l’IFIAG" style="height:34px"></div>
+  <div class="eyebrow">Modélisation · Node.js · React · Séance 2</div>
+  <h1>Un réseau, des messages</h1>
+  <div class="meta"><span>Support de cours</span><span>Yassine Ben-Aboud</span><span>IFIAG · CNAM · 2026–2027</span></div>
+  <nav class="links"><a href="../index.html">Accueil du cours</a><a href="slides.html">Diaporama</a><a class="cur" href="support.html">Support de cours</a><a href="tp.html">Sujet du TP 2</a><button class="tbtn" id="theme" type="button">Thème clair / sombre</button></nav>
+</div></header>
+
+<div class="gut layout">
+<aside class="toc"><h4>Sommaire</h4>
+  <a href="#graphe">1 · Le graphe</a>
+  <a href="#vocabulaire">2 · Le vocabulaire</a>
+  <a href="#adjacence">3 · La liste d’adjacence</a>
+  <a href="#python">4 · Python : ce qu’il manque</a>
+  <a href="#structure">5 · Parcourir la structure</a>
+  <a href="#codage">6 · Le graphe en Python</a>
+  <a href="#json">7 · Le graphe en JSON</a>
+  <a href="#react">8 · React : map et key</a>
+  <a href="#depannage">9 · Dépannage</a>
+  <a href="#revision">10 · Questions de révision</a>
+  <a href="#glossaire">11 · Glossaire</a>
+</aside>
+<article>
+
+<div class="callout">Ce document reprend la séance 2, <b>dans le même ordre</b>, avec plus de détails. Lisez-le avec l’ordinateur ouvert à côté : chaque fois que vous voyez du code Python, <b>tapez-le</b> et regardez ce qu’il affiche. Le <a href="tp.html">sujet du TP</a> contient le pas-à-pas complet. Les notions de la séance 1 (trois étages, HTTP, ports, JSON, API) sont dans le <a href="../s1/support.html">support de la séance 1</a>.</div>
+
+<h2 id="graphe"><span class="n">1</span>Le graphe : décrire un réseau</h2>
+<div class="def" data-t="Graphe">Un <b>graphe</b> est un <b>modèle</b> d’un réseau : un ensemble de <b>sommets</b> (les « points ») reliés par des <b>arêtes</b> (les « liens »). Dans notre fil rouge, les sommets sont des <b>villes</b> et les arêtes des <b>routes</b>.</div>
+<p>Pour décrire à un ordinateur « un réseau de villes reliées par des routes », on garde <b>trois informations</b> et on laisse le reste de côté :</p>
+<ul>
+<li>les <b>villes</b> (les sommets) ;</li>
+<li>les <b>routes</b> qui les relient (les arêtes) ;</li>
+<li>la <b>distance</b> en kilomètres de chaque route (le <b>poids</b> de l’arête).</li>
+</ul>
+<p>Le reste (le paysage, l’état de la route, le nombre de voies…) est <b>ignoré</b> : un modèle garde ce qui sert à répondre à la question posée, pas tout. Ici, la question sera bientôt « quel est le trajet le plus court ? ».</p>
+<h3>Notre réseau d’exemple</h3>
+<table class="tbl">
+  <tr><th>Route</th><th class="num">Distance (km)</th></tr>
+  <tr><td>Rabat — Casablanca</td><td class="num">90</td></tr>
+  <tr><td>Rabat — Fès</td><td class="num">200</td></tr>
+  <tr><td>Casablanca — Marrakech</td><td class="num">240</td></tr>
+</table>
+<p>Quatre sommets (Rabat, Casablanca, Fès, Marrakech) et trois arêtes. C’est le réseau que vous construisez dans le TP.</p>
+
+<h2 id="vocabulaire"><span class="n">2</span>Le vocabulaire</h2>
+<table class="tbl">
+  <tr><th>Mot</th><th>Dans notre réseau</th><th>Définition</th></tr>
+  <tr><td><b>Sommet</b></td><td>une ville</td><td>Un point du graphe.</td></tr>
+  <tr><td><b>Arête</b></td><td>une route</td><td>Un lien entre deux sommets.</td></tr>
+  <tr><td><b>Poids</b></td><td>la distance en km</td><td>Un nombre associé à une arête : ce qu’elle « coûte ».</td></tr>
+  <tr><td><b>Voisins</b> d’un sommet</td><td>les villes reliées directement à cette ville</td><td>Les sommets qu’on atteint en suivant <b>une seule</b> arête.</td></tr>
+  <tr><td><b>Degré</b> d’un sommet</td><td>le nombre de routes qui partent de la ville</td><td>Le nombre de voisins (ou d’arêtes qui partent du sommet).</td></tr>
+  <tr><td><b>Non orienté</b></td><td>une route à double sens</td><td>L’arête se parcourt dans les <b>deux</b> sens : Rabat–Casablanca, c’est aussi Casablanca–Rabat.</td></tr>
+  <tr><td><b>Orienté</b></td><td>une route à sens unique</td><td>L’arête se parcourt dans <b>un seul</b> sens, indiqué par une flèche.</td></tr>
+</table>
+<div class="exemple"><b>Exemple</b>Rabat a pour voisins Casablanca et Fès : son <b>degré</b> est 2. Marrakech n’a qu’un voisin (Casablanca) : son degré est 1.</div>
+<p>Dans cette séance, <b>toutes les routes sont à double sens</b> (graphe non orienté). Le graphe orienté reviendra quand on en aura besoin.</p>
+
+<h2 id="adjacence"><span class="n">3</span>La liste d’adjacence</h2>
+<p>Comment ranger un graphe dans un programme ? Une façon simple : pour <b>chaque ville</b>, on note la <b>liste de ses voisins</b> avec la distance. C’est la <b>liste d’adjacence</b>.</p>
+<table class="tbl">
+  <tr><th>Ville</th><th>Ses voisins (distance en km)</th></tr>
+  <tr><td>Rabat</td><td>Casablanca (90), Fès (200)</td></tr>
+  <tr><td>Casablanca</td><td>Rabat (90), Marrakech (240)</td></tr>
+  <tr><td>Fès</td><td>Rabat (200)</td></tr>
+  <tr><td>Marrakech</td><td>Casablanca (240)</td></tr>
+</table>
+<div class="warn"><b>Chaque route est écrite deux fois</b><br>La route Rabat–Casablanca apparaît chez Rabat <b>et</b> chez Casablanca. C’est ce qui exprime le double sens. Si on l’écrit d’un seul côté, la route devient <b>à sens unique</b> (le TP vous le fait constater avec Meknès).</div>
+<p><b>Pourquoi cette forme ?</b> Elle est très naturelle à lire (« depuis cette ville, où peut-on aller ? ») et à parcourir. Il existe une autre représentation, la <b>matrice d’adjacence</b> (un tableau à deux entrées) : <b>vous la verrez plus tard</b> dans le cours. Aujourd’hui, on n’utilise que la liste d’adjacence.</p>
+
+<h2 id="python"><span class="n">4</span>Python : ce qu’il manque</h2>
+<p>Pour écrire notre graphe et le lire, il faut <b>trois notions de Python</b> qui n’ont pas été vues : les <b>listes</b>, la <b>boucle <span class="mono">for</span></b> et la <b>condition <span class="mono">if</span></b>. On connaît déjà les variables, les dictionnaires et les fonctions (séance 1).</p>
+<h3>La liste : plusieurs valeurs, dans l’ordre</h3>
+<pre class="code" data-lang="python">villes = ["Rabat", "Casablanca", "Fès"]
+
+print(villes[0])      # Rabat       : on compte à partir de 0 !
+print(villes[2])      # Fès
+print(len(villes))    # 3           : len = le nombre d'éléments
+
+villes.append("Marrakech")   # ajoute à la FIN de la liste
+print(len(villes))    # 4</pre>
+<ul>
+<li>Une liste s’écrit entre <b>crochets</b>, éléments séparés par des <b>virgules</b>.</li>
+<li>Le <b>premier</b> élément a l’<b>indice 0</b>, le deuxième l’indice 1, etc. Le dernier d’une liste de 3 éléments a l’indice <b>2</b>.</li>
+<li><span class="mono">len(liste)</span> donne le <b>nombre d’éléments</b>. <span class="mono">liste.append(x)</span> ajoute <span class="mono">x</span> à la fin.</li>
+<li>Une liste peut contenir des <b>dictionnaires</b> : c’est ainsi qu’on range les voisins.</li>
+</ul>
+<h3>La boucle <span class="mono">for</span> : répéter pour chaque élément</h3>
+<pre class="code" data-lang="python">for ville in villes:
+    print(ville)</pre>
+<p>Lecture : « <b>pour chaque</b> <span class="mono">ville</span> <b>dans</b> <span class="mono">villes</span>, affiche-la ». Le bloc <b>décalé de 4 espaces</b> sous le <span class="mono">for</span> est répété <b>une fois par élément</b>. À chaque tour, la variable <span class="mono">ville</span> prend la valeur suivante :</p>
+<table class="tbl">
+  <tr><th>Tour</th><th>Valeur de <span class="mono">ville</span></th><th>Ce qui s’affiche</th></tr>
+  <tr><td class="num">1</td><td class="mono">"Rabat"</td><td class="mono">Rabat</td></tr>
+  <tr><td class="num">2</td><td class="mono">"Casablanca"</td><td class="mono">Casablanca</td></tr>
+  <tr><td class="num">3</td><td class="mono">"Fès"</td><td class="mono">Fès</td></tr>
+</table>
+<div class="warn"><b>L’indentation est le sens</b><br>Ce qui est décalé de 4 espaces sous le <span class="mono">for</span> est <b>dans</b> la boucle ; la première ligne revenue à gauche est <b>après</b> la boucle. Un <span class="mono">return</span> décalé par erreur dans la boucle arrête tout au premier tour.</div>
+<h3>Accumuler : un total qui grandit</h3>
+<pre class="code" data-lang="python">total = 0                       # on part de 0
+for ville in graphe:
+    total = total + 1           # à chaque tour, on ajoute 1
+print(total)                    # le nombre de villes</pre>
+<p>La ligne <span class="mono">total = total + 1</span> se lit « le nouveau total est l’ancien total plus 1 ». Ce motif (<b>départ à 0, boucle, ajout</b>) sert à compter ou à additionner.</p>
+<h3>La condition <span class="mono">if</span> : décider</h3>
+<pre class="code" data-lang="python">if degre(graphe, ville) &gt; 2:
+    print(ville, "est un carrefour")
+else:
+    print(ville, "est une ville simple")</pre>
+<table class="tbl">
+  <tr><th>Écriture</th><th>Se lit</th></tr>
+  <tr><td class="mono">a == b</td><td>a est <b>égal</b> à b (deux signes « = »)</td></tr>
+  <tr><td class="mono">a != b</td><td>a est <b>différent</b> de b</td></tr>
+  <tr><td class="mono">a &gt; b</td><td>a est strictement plus grand que b</td></tr>
+  <tr><td class="mono">a &lt; b, a &gt;= b, a &lt;= b</td><td>plus petit, plus grand ou égal, plus petit ou égal</td></tr>
+</table>
+<p>Le bloc sous le <span class="mono">if</span> (décalé de 4 espaces) ne s’exécute <b>que si la condition est vraie</b>. <span class="mono">else</span> donne le cas contraire. Un seul <span class="mono">=</span> <b>affecte</b> une valeur à une variable ; deux <span class="mono">==</span> <b>comparent</b>.</p>
+<div class="callout">On n’utilise pas <span class="mono">range</span> aujourd’hui : notre boucle parcourt directement les villes et les voisins.</div>
+
+<h2 id="structure"><span class="n">5</span>Parcourir la structure</h2>
+<p>« Parcourir la structure » veut dire : <b>lire tout le graphe</b>, ville après ville, voisin après voisin, avec des boucles <span class="mono">for</span>. On ne cherche pas encore un chemin.</p>
+<h3>Parcourir toutes les villes</h3>
+<pre class="code" data-lang="python">for ville in graphe:          # parcourir un dictionnaire donne ses CLÉS
+    print(ville)</pre>
+<h3>Parcourir les voisins d’une ville</h3>
+<pre class="code" data-lang="python">for voisin in graphe["Rabat"]:       # graphe["Rabat"] est la liste de ses voisins
+    print(voisin["ville"], voisin["km"])</pre>
+<h3>Deux boucles l’une dans l’autre : toutes les routes</h3>
+<pre class="code" data-lang="python">for ville in graphe:                    # pour chaque ville...
+    for voisin in graphe[ville]:        # ...pour chacun de ses voisins
+        print(ville, "-&gt;", voisin["ville"], voisin["km"])</pre>
+<p>Avec notre réseau, cela affiche six lignes (chaque route est vue des <b>deux</b> côtés) :</p>
+<pre class="code" data-lang="ce que ça affiche">Rabat -&gt; Casablanca 90
+Rabat -&gt; Fès 200
+Casablanca -&gt; Rabat 90
+Casablanca -&gt; Marrakech 240
+Fès -&gt; Rabat 200
+Marrakech -&gt; Casablanca 240</pre>
+<h3>Ce qu’on peut répondre avec de simples boucles</h3>
+<table class="tbl">
+  <tr><th>Question</th><th>Idée</th></tr>
+  <tr><td>Quelles sont les villes ?</td><td>Un <span class="mono">for</span> sur le dictionnaire, <span class="mono">append</span> dans une liste (le TODO 2).</td></tr>
+  <tr><td>Combien de routes partent de Rabat ?</td><td><span class="mono">len(graphe["Rabat"])</span> : le degré (le TODO 3).</td></tr>
+  <tr><td>Combien de routes au total ?</td><td>Additionner les degrés, diviser par 2 (le TODO 4).</td></tr>
+  <tr><td>Quelle est la distance totale du réseau ?</td><td>Additionner tous les <span class="mono">km</span> avec deux boucles, diviser par 2 : ici 530.</td></tr>
+  <tr><td>Deux villes sont-elles reliées directement ?</td><td>Un <span class="mono">for</span> sur les voisins de la première et un <span class="mono">if</span> sur le nom.</td></tr>
+</table>
+<pre class="code" data-lang="python">def sont_voisines(graphe, a, b):
+    for voisin in graphe[a]:
+        if voisin["ville"] == b:
+            return True          # trouvé : on s'arrête tout de suite
+    return False                 # on a tout regardé sans trouver</pre>
+<div class="keep"><b>Parcourir la structure n’est pas explorer le graphe.</b> Ici, on lit <b>tout</b>, dans l’ordre où c’est écrit, sans point de départ. Les <b>parcours d’exploration</b> (BFS et DFS), qui partent d’une ville et <b>suivent les routes de voisin en voisin</b> pour savoir ce qu’on peut atteindre, arrivent à la <b>séance 3</b>.</div>
+<table class="tbl">
+  <tr><th></th><th>Séance 2 : parcourir la structure</th><th>Séance 3 : BFS et DFS</th></tr>
+  <tr><td>Point de départ</td><td>aucun : on lit tout</td><td>une ville choisie</td></tr>
+  <tr><td>Ce qu’on suit</td><td>l’ordre d’écriture du dictionnaire</td><td>les routes, de voisin en voisin</td></tr>
+  <tr><td>Question</td><td>« que contient le graphe ? »</td><td>« que peut-on atteindre depuis ici ? »</td></tr>
+  <tr><td>Outils en plus</td><td>aucun</td><td>une file ou une pile, et une liste des villes déjà vues</td></tr>
+</table>
+
+<h2 id="codage"><span class="n">6</span>Le graphe en Python : un dictionnaire de listes d’objets</h2>
+<pre class="code" data-lang="app.py (Python)">graphe = {
+    "Rabat": [{"ville": "Casablanca", "km": 90}, {"ville": "Fès", "km": 200}],
+    "Casablanca": [{"ville": "Rabat", "km": 90}, {"ville": "Marrakech", "km": 240}],
+    "Fès": [{"ville": "Rabat", "km": 200}],
+    "Marrakech": [{"ville": "Casablanca", "km": 240}],
+}</pre>
+<p>Lisez la structure de l’extérieur vers l’intérieur :</p>
+<table class="tbl">
+  <tr><th>Niveau</th><th>Écriture</th><th>Ce que c’est</th></tr>
+  <tr><td>1</td><td class="mono">graphe</td><td>Un <b>dictionnaire</b> : une clé par ville.</td></tr>
+  <tr><td>2</td><td class="mono">graphe["Rabat"]</td><td>Une <b>liste</b> : les voisins de Rabat.</td></tr>
+  <tr><td>3</td><td class="mono">graphe["Rabat"][0]</td><td>Un <b>dictionnaire</b> : le premier voisin de Rabat.</td></tr>
+  <tr><td>4</td><td class="mono">graphe["Rabat"][0]["km"]</td><td>Un <b>nombre</b> : la distance vers ce voisin (90).</td></tr>
+</table>
+<p>Pourquoi un petit dictionnaire <span class="mono">{"ville": ..., "km": ...}</span> pour chaque voisin ? Parce qu’il <b>nomme</b> chaque information : on écrit <span class="mono">voisin["km"]</span> plutôt que de se souvenir que « le deuxième élément est la distance ». Et en JSON, cette forme se lit très bien.</p>
+<h3>Les quatre fonctions du TP</h3>
+<pre class="code" data-lang="app.py (Python)">def lister_villes(graphe):
+    villes = []
+    for ville in graphe:
+        villes.append(ville)
+    return villes
+
+def degre(graphe, ville):
+    return len(graphe[ville])
+
+def nombre_routes(graphe):
+    total = 0
+    for ville in graphe:
+        total = total + degre(graphe, ville)
+    return total // 2</pre>
+<ul>
+<li><span class="mono">//</span> est la <b>division entière</b> : <span class="mono">6 // 2</span> vaut <span class="mono">3</span> (alors que <span class="mono">6 / 2</span> vaut <span class="mono">3.0</span>, un décimal).</li>
+<li>On <b>divise par 2</b> parce que chaque route est comptée par ses deux bouts : degrés 2 + 2 + 1 + 1 = 6, soit 3 routes.</li>
+<li>On peut <b>tester une fonction sans serveur</b> : <span class="mono">python -c "from app import graphe, degre; print(degre(graphe, 'Rabat'))"</span> (le bloc <span class="mono">if __name__ == "__main__"</span> empêche le serveur de démarrer à l’import).</li>
+</ul>
+
+<h2 id="json"><span class="n">7</span>Le graphe en JSON, à travers les trois étages</h2>
+<p>La route <span class="mono">/graph</span> de Python renvoie ceci (mis en forme ici pour la lecture ; Flask l’envoie sur une seule ligne) :</p>
+<pre class="code" data-lang="réponse de /graph (JSON)">{
+  "graphe": {
+    "Casablanca": [{"km": 90, "ville": "Rabat"}, {"km": 240, "ville": "Marrakech"}],
+    "Fès": [{"km": 200, "ville": "Rabat"}],
+    "Marrakech": [{"km": 240, "ville": "Casablanca"}],
+    "Rabat": [{"km": 90, "ville": "Casablanca"}, {"km": 200, "ville": "Fès"}]
+  },
+  "nombre_routes": 3,
+  "villes": ["Rabat", "Casablanca", "Fès", "Marrakech"]
+}</pre>
+<p>Observez : le <b>dictionnaire Python</b>, la <b>liste</b> et les <b>nombres</b> sont devenus du <b>JSON</b>, avec la même structure. Deux détails :</p>
+<ul>
+<li>Flask range les <b>noms de champs par ordre alphabétique</b> (<span class="mono">km</span> avant <span class="mono">ville</span>, <span class="mono">Casablanca</span> avant <span class="mono">Rabat</span>). Une <b>liste</b>, elle, garde l’ordre où elle a été écrite : <span class="mono">villes</span> est dans l’ordre du fichier.</li>
+<li>Les <b>noms des champs</b> (<span class="mono">villes</span>, <span class="mono">graphe</span>, <span class="mono">nombre_routes</span>, <span class="mono">km</span>, <span class="mono">ville</span>) sont <b>un accord</b> entre Python et React : si Python en change un, React ne trouve plus ce qu’il cherche.</li>
+</ul>
+<h3>Le voyage de la donnée</h3>
+<table class="tbl">
+  <tr><th>Étage</th><th>Ce qu’il fait</th><th>Sous quelle forme est le graphe ?</th></tr>
+  <tr><td><span class="tier-chip python">Python</span></td><td><span class="mono">jsonify(...)</span> fabrique le JSON et l’envoie</td><td>dictionnaire Python → texte JSON</td></tr>
+  <tr><td><span class="tier-chip node">Node.js</span></td><td><span class="mono">fetch</span> reçoit, <span class="mono">reponse.json()</span> lit, <span class="mono">res.json({ ...donnees, relayedBy: 'node' })</span> renvoie avec un champ en plus</td><td>texte JSON → objet JavaScript → texte JSON</td></tr>
+  <tr><td><span class="tier-chip react">React</span></td><td><span class="mono">fetch('/api/graph')</span> demande, <span class="mono">setGraphe(donnees)</span> range en mémoire, <span class="mono">.map</span> dessine</td><td>texte JSON → objet JavaScript, puis cartes à l’écran</td></tr>
+</table>
+<h3>Lire la même valeur dans les trois langages</h3>
+<table class="tbl">
+  <tr><th>Pour lire…</th><th>Python</th><th>JavaScript (React)</th></tr>
+  <tr><td>les voisins de Rabat</td><td class="mono">graphe["Rabat"]</td><td class="mono">graphe.graphe["Rabat"]</td></tr>
+  <tr><td>la distance du premier voisin</td><td class="mono">graphe["Rabat"][0]["km"]</td><td class="mono">graphe.graphe["Rabat"][0].km</td></tr>
+  <tr><td>le nombre de villes</td><td class="mono">len(villes)</td><td class="mono">graphe.villes.length</td></tr>
+</table>
+<p>Dans React, la variable s’appelle <span class="mono">graphe</span> (la réponse reçue) et contient elle-même un champ <span class="mono">graphe</span> (le graphe lui-même) : d’où le <span class="mono">graphe.graphe</span>.</p>
+
+<h2 id="react"><span class="n">8</span>React : <span class="mono">map</span> et <span class="mono">key</span> (aide-mémoire)</h2>
+<p>En Python on écrit une boucle <span class="mono">for</span>. Dans l’affichage React, on utilise <b><span class="mono">.map</span></b> : « pour chaque élément de la liste, dessine ceci ».</p>
+<pre class="code" data-lang="App.jsx (React)">{graphe.villes.map((nom) =&gt; (
+  &lt;div key={nom}&gt;
+    &lt;b&gt;{nom}&lt;/b&gt;
+    &lt;ul&gt;
+      {graphe.graphe[nom].map((voisin) =&gt; (
+        &lt;li key={voisin.ville}&gt;{voisin.ville} : {voisin.km} km&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  &lt;/div&gt;
+))}</pre>
+<table class="tbl">
+  <tr><th>Écriture</th><th>Se lit</th></tr>
+  <tr><td class="mono">liste.map((x) =&gt; ( ... ))</td><td>« Pour chaque <span class="mono">x</span> de la liste, dessine ce qui est entre parenthèses. » Équivalent d’un <span class="mono">for</span>.</td></tr>
+  <tr><td class="mono">key={...}</td><td>Une <b>étiquette unique</b> pour chaque élément dessiné (ici le nom de la ville). React s’en sert pour s’y retrouver. <b>À mettre à chaque <span class="mono">map</span></b>.</td></tr>
+  <tr><td class="mono">{nom}</td><td>Les <b>accolades</b> insèrent une valeur JavaScript dans le HTML.</td></tr>
+  <tr><td class="mono">{graphe &amp;&amp; ( ... )}</td><td>« <b>Si</b> <span class="mono">graphe</span> existe, <b>alors</b> affiche ce bloc. » Avant le clic, il n’y a rien à afficher.</td></tr>
+  <tr><td class="mono">liste.length</td><td>Le nombre d’éléments (comme <span class="mono">len</span> en Python).</td></tr>
+</table>
+<div class="warn"><b>Page blanche ?</b><br>Si React cherche un champ qui n’existe pas (par exemple <span class="mono">graphe.villes</span> alors que Python a renvoyé <span class="mono">villle</span>), la page devient blanche. Ouvrez la console du navigateur (<b>F12</b>) : elle indique <span class="mono">Cannot read properties of undefined</span> et la ligne concernée.</div>
+<p>Rappel des règles de redémarrage : <b>Python et Node.js</b> lisent leur fichier au démarrage (Ctrl + C puis relancer après chaque modification) ; <b>React</b> (Vite) se met à jour tout seul à l’enregistrement.</p>
+
+<h2 id="depannage"><span class="n">9</span>Dépannage</h2>
+<details><summary><span class="mono">SyntaxError: invalid syntax. Perhaps you forgot a comma?</span></summary><div>Python refuse de démarrer : il manque une <b>virgule</b> entre deux éléments d’une liste ou d’un dictionnaire (ou un crochet, une accolade, un guillemet n’est pas fermé). L’erreur donne la ligne et une flèche <span class="mono">^^^^</span> sous l’endroit.</div></details>
+<details><summary><span class="mono">IndentationError: expected an indented block</span></summary><div>Après <span class="mono">def</span>, <span class="mono">for</span>, <span class="mono">if</span> et <span class="mono">else</span>, la ligne suivante doit être <b>décalée de 4 espaces</b> (touche Tab).</div></details>
+<details><summary><span class="mono">NameError: name 'villes' is not defined</span></summary><div>On utilise un nom avant de l’avoir créé. Écrire <span class="mono">villes = []</span> (ou <span class="mono">total = 0</span>) <b>avant</b> la boucle.</div></details>
+<details><summary>Dans <span class="mono">/graph</span>, une liste ou un nombre vaut <span class="mono">null</span></summary><div>La fonction <b>ne retourne rien</b> : il manque <span class="mono">return</span>, ou il est mal placé (dans la boucle au lieu d’après).</div></details>
+<details><summary><span class="mono">KeyError: 'Marrakech'</span></summary><div>La ville n’existe pas comme <b>clé</b> du dictionnaire. Vérifiez l’orthographe, les accents et qu’une entrée <span class="mono">"Marrakech": [...]</span> existe.</div></details>
+<details><summary>Le nombre de routes est faux</summary><div>Valeur décimale (<span class="mono">3.0</span>) : <span class="mono">/</span> au lieu de <span class="mono">//</span>. Nombre trop grand : division par 2 oubliée. Nombre impair ou incohérent : une route n’est écrite que d’un seul côté.</div></details>
+<details><summary><span class="mono">Cannot GET /api/graph</span></summary><div>Node n’a pas été <b>relancé</b> après l’ajout de la route, ou la route est collée au mauvais endroit (elle doit être <b>avant</b> <span class="mono">app.listen</span>).</div></details>
+<details><summary>Node répond « Le service Python ne répond pas » alors que Python tourne</summary><div>L’adresse dans <span class="mono">fetch(PYTHON_URL + '...')</span> est mauvaise (<span class="mono">'/???'</span> pas remplacé, faute de frappe). Testez <span class="mono">http://localhost:8000/graph</span> directement.</div></details>
+<details><summary>La page React est blanche, ou les puces sont vides</summary><div>Blanche : console du navigateur (F12) et terminal de Vite. Puces vides : le blanc <span class="mono">{/* TODO */}</span> n’est pas encore complété.</div></details>
+<details><summary>J’ai changé le code mais rien ne change</summary><div>Enregistré (Ctrl + S) ? Python ou Node relancé (Ctrl + C puis la commande) ? Dans React, bouton « Charger le graphe » recliqué ? Les autres problèmes d’installation sont dans l’aide du <a href="../s1/tp.html#aide">TP 1</a>.</div></details>
+
+<h2 id="revision"><span class="n">10</span>Questions de révision</h2>
+<p>Essayez de répondre <b>à voix haute</b> avant d’ouvrir la réponse. Ce sont ce genre de questions qui seront posées à l’oral.</p>
+<details><summary>Qu’est-ce qu’un sommet, une arête, un poids ?</summary><div>Un sommet est un point du graphe (une ville), une arête un lien entre deux sommets (une route), et le poids un nombre associé à l’arête (la distance en km).</div></details>
+<details><summary>Qu’est-ce que le degré d’une ville ? Quel est celui de Rabat dans notre réseau ?</summary><div>Le nombre de routes qui partent de la ville. Rabat est reliée à Casablanca et à Fès : son degré est 2.</div></details>
+<details><summary>Qu’est-ce qu’une liste d’adjacence ? Pourquoi chaque route y apparaît-elle deux fois ?</summary><div>Pour chaque ville, la liste de ses voisins avec la distance. Une route à double sens se lit depuis ses deux bouts, donc elle est écrite chez les deux villes. Écrite d’un seul côté, elle serait à sens unique.</div></details>
+<details><summary>Comment écrit-on un graphe en Python ? Que vaut <span class="mono">graphe["Rabat"][0]["km"]</span> ?</summary><div>Un dictionnaire dont les clés sont les villes et dont les valeurs sont des listes de voisins (chaque voisin est un petit dictionnaire avec <span class="mono">ville</span> et <span class="mono">km</span>). Cette expression vaut 90 : la distance vers le premier voisin de Rabat, Casablanca.</div></details>
+<details><summary>Que fait <span class="mono">for ville in graphe:</span> ? Quelle valeur prend <span class="mono">ville</span> ?</summary><div>Elle répète le bloc décalé en dessous <b>une fois par clé</b> du dictionnaire. À chaque tour, <span class="mono">ville</span> contient le nom d’une ville : d’abord la première écrite, puis la suivante, etc.</div></details>
+<details><summary>Pourquoi divise-t-on par 2 pour compter les routes ?</summary><div>Chaque route est comptée une fois par chacun de ses deux bouts quand on additionne les degrés. Le total est donc le double du nombre de routes.</div></details>
+<details><summary>« Parcourir la structure » et « BFS / DFS » : quelle différence ?</summary><div>Parcourir la structure, c’est lire tout le graphe avec des boucles, sans point de départ. BFS et DFS partent d’une ville et suivent les routes de voisin en voisin pour savoir ce qu’on peut atteindre : séance 3.</div></details>
+<details><summary>J’ajoute une ville dans <span class="mono">app.py</span> : quels étages dois-je modifier ?</summary><div>Seulement Python (et relancer Python). Node relaie ce qu’il reçoit, et React dessine une carte par ville de la liste : les trois étages suivent sans autre changement.</div></details>
+<details><summary>Que fait <span class="mono">.map</span> dans React ? À quoi sert <span class="mono">key</span> ?</summary><div><span class="mono">.map</span> dessine un élément pour chaque élément d’une liste (comme un <span class="mono">for</span>). <span class="mono">key</span> donne à chaque élément une étiquette unique pour que React s’y retrouve.</div></details>
+
+<h2 id="glossaire"><span class="n">11</span>Glossaire</h2>
+<table class="tbl">
+  <tr><th>Mot</th><th>Définition simple</th></tr>
+  <tr><td><b>Graphe</b></td><td>Un modèle d’un réseau : des sommets reliés par des arêtes.</td></tr>
+  <tr><td><b>Sommet</b></td><td>Un point du graphe (ici, une ville).</td></tr>
+  <tr><td><b>Arête</b></td><td>Un lien entre deux sommets (ici, une route).</td></tr>
+  <tr><td><b>Poids</b></td><td>Le nombre associé à une arête (ici, la distance en km).</td></tr>
+  <tr><td><b>Voisin</b></td><td>Un sommet relié directement à un autre.</td></tr>
+  <tr><td><b>Degré</b></td><td>Le nombre de routes qui partent d’un sommet.</td></tr>
+  <tr><td><b>Orienté / non orienté</b></td><td>Arêtes à sens unique, ou à double sens.</td></tr>
+  <tr><td><b>Liste d’adjacence</b></td><td>Pour chaque sommet, la liste de ses voisins (avec le poids).</td></tr>
+  <tr><td><b>Liste (Python)</b></td><td>Plusieurs valeurs rangées dans l’ordre, entre crochets ; le premier indice est 0.</td></tr>
+  <tr><td><b>Boucle <span class="mono">for</span></b></td><td>Répète un bloc pour chaque élément d’une liste ou d’un dictionnaire.</td></tr>
+  <tr><td><b>Condition <span class="mono">if</span></b></td><td>Exécute un bloc seulement si une condition est vraie.</td></tr>
+  <tr><td><b>Parcourir la structure</b></td><td>Lire tout le graphe avec des boucles, sans point de départ.</td></tr>
+  <tr><td><b>Parcours d’exploration</b></td><td>BFS, DFS : partir d’un sommet et suivre les arêtes (séance 3).</td></tr>
+  <tr><td><b><span class="mono">map</span> (React)</b></td><td>Dessine un élément pour chaque élément d’une liste.</td></tr>
+  <tr><td><b><span class="mono">key</span> (React)</b></td><td>Étiquette unique donnée à chaque élément dessiné par <span class="mono">map</span>.</td></tr>
+  <tr><td><b>Route (serveur)</b></td><td>Une adresse précise du menu d’un serveur, comme <span class="mono">/graph</span>.</td></tr>
+  <tr><td><b>JSON</b></td><td>Le format texte des messages entre programmes.</td></tr>
+</table>
+
+</article>
+</div>
+<script src="../assets/doc.js"></script>
+</body>
+</html>
