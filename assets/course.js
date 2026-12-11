@@ -33,33 +33,36 @@ window.COURSE = {
       ]
     },
     {
-      n: 3, titre: "Parcourir un graphe : BFS et DFS", duree: "2 h", statut: "bientot",
-      resume: "File et pile, connexité. Le serveur Express relaie les demandes vers l’API Python.",
+      n: 3, titre: "Mesurer un algorithme", duree: "2 h de cours, puis TP à terminer à la maison si besoin", statut: "disponible",
+      resume: "Début de séance : clinique de lancement (on règle les soucis du TP 2). Puis toute la séance porte sur la complexité : compter des opérations, familles de croissance, notation O, meilleur et pire cas, analyse de boucles, application au réseau. Le TP est une mesure en Python seul : on compte à la main, puis on chronomètre.",
+      diaporama: "s3/slides.html", support: "s3/support.html", tp: "s3/tp.html",
+      fichiers: [
+        { nom: "mesure.py · le script qui chronomètre les algorithmes (Python seul)", chemin: "files/s3/mesure.py", type: "PY" }
+      ]
+    },
+    {
+      n: 4, titre: "Pile, file et parcours en largeur", duree: "2 h", statut: "bientot",
+      resume: "La boucle while, la pile et la file, puis le parcours en largeur « par vagues » du réseau, avec un paramètre dans l’adresse. React : une liste ordonnée.",
       diaporama: null, support: null, fichiers: []
     },
     {
-      n: 4, titre: "Le plus court chemin", duree: "2 h", statut: "bientot",
-      resume: "BFS puis Dijkstra. Premiers composants React : JSX, props, listes.",
+      n: 5, titre: "Parcours en profondeur et composantes connexes", duree: "2 h", statut: "bientot",
+      resume: "Parcours en profondeur avec une pile, récursivité guidée, composantes connexes. React : composants et props.",
       diaporama: null, support: null, fichiers: []
     },
     {
-      n: 5, titre: "Dépendances et planning", duree: "2 h", statut: "bientot",
-      resume: "Tri topologique, chemin critique. L’état React : useState et useEffect.",
+      n: 6, titre: "Le plus court chemin", duree: "2 h", statut: "bientot",
+      resume: "Chemins pondérés et algorithme de Dijkstra. React : useState et useEffect.",
       diaporama: null, support: null, fichiers: []
     },
     {
-      n: 6, titre: "Relier au moindre coût", duree: "2 h", statut: "bientot",
-      resume: "Arbres couvrants : Kruskal et Union-Find. Formulaires et requêtes POST.",
-      diaporama: null, support: null, fichiers: []
-    },
-    {
-      n: 7, titre: "Faire circuler : les flots", duree: "2 h", statut: "bientot",
-      resume: "Ford-Fulkerson et Edmonds-Karp. Erreurs, validation et robustesse.",
+      n: 7, titre: "Dépendances et planning", duree: "2 h", statut: "bientot",
+      resume: "Tri topologique, chemin critique. Formulaires et requêtes POST.",
       diaporama: null, support: null, fichiers: []
     },
     {
       n: 8, titre: "Modéliser un vrai problème", duree: "2 h", statut: "bientot",
-      resume: "Choisir le bon graphe et le bon algorithme, puis assembler les trois étages.",
+      resume: "Choisir le bon graphe et le bon algorithme, puis assembler les trois étages. Erreurs, validation et robustesse.",
       diaporama: null, support: null, fichiers: []
     }
   ],

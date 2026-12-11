@@ -1,0 +1,155 @@
+/* Simulations de la séance 3, partie complexité, chapitres 3 à 6 (voir sim-cplx2.js). Classes préfixées cy-. */
+.cy {
+  --cy-one: #2E9D6B; --cy-log: #1D8FC4; --cy-n: #6A5ACD; --cy-nlog: #C99700; --cy-n2: #F47B20; --cy-exp: #D6402B;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cy { --cy-one: #4CC58A; --cy-log: #6DB4F0; --cy-n: #A99BFF; --cy-nlog: #F0C84D; --cy-n2: #FFA05A; --cy-exp: #FF8E7D; }
+}
+:root[data-theme="dark"] .cy { --cy-one: #4CC58A; --cy-log: #6DB4F0; --cy-n: #A99BFF; --cy-nlog: #F0C84D; --cy-n2: #FFA05A; --cy-exp: #FF8E7D; }
+.cy .cy-cap { font: 800 21px var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 6px 0 8px; }
+.cy .ctl { flex-wrap: wrap; align-items: center; gap: 14px; }
+.cy .ctl label { display: inline-flex; align-items: center; gap: 14px; font-size: 27px; font-weight: 700; }
+.cy input[type=range] { accent-color: var(--orange); width: 360px; }
+.cy select { font: 700 26px var(--font); padding: 8px 14px; border-radius: 10px; border: 3px solid var(--line); background: var(--surface); color: var(--fg); }
+.cy code, .cy .cy-code, .cy .cy-chip, .cy .mono { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+.cy .cy-val { font: 800 28px var(--mono); color: var(--orange); min-width: 3ch; }
+
+/* ----- tableaux et messages ----- */
+.cy-tbl { width: 100%; border-collapse: collapse; font-size: 28px; }
+.cy-tbl th { text-align: left; font: 800 19px var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 6px 14px; border-bottom: 3px solid var(--line); }
+.cy-tbl td { padding: 7px 14px; border-bottom: 2px solid var(--line); }
+.cy-tbl td.num, .cy-tbl th.num { text-align: right; font-family: var(--mono); font-weight: 700; }
+.cy-tbl tr.new td { background: var(--orange-soft); }
+.cy-msg { margin-top: 12px; background: var(--panel); border-radius: 14px; padding: 12px 22px; font-size: 28px; line-height: 1.38; min-height: 62px; }
+.cy-msg.ok { background: var(--ok-soft); }
+.cy-msg.warn { background: var(--warn-soft); }
+.cy-msg.bad { background: var(--bad-soft); }
+.cy-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 10px; align-items: center; }
+.cy .btn.cy-tab { font: 800 27px var(--mono); padding: 8px 20px; }
+.cy .btn.cy-tab.on { background: var(--orange); color: #fff; border-color: var(--orange); }
+.cy-tabs .cy-lbl { font-size: 26px; font-weight: 700; color: var(--muted); margin-right: 6px; }
+
+/* ----- test du doublement ----- */
+.cy-dbl { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: start; }
+.cy-dbl .cy-big { font: 800 52px var(--mono); color: var(--orange); }
+
+/* ----- coupes (log n) ----- */
+.cy-bars { display: grid; gap: 6px; }
+.cy-bar { display: grid; grid-template-columns: 250px 1fr 120px; gap: 18px; align-items: center; font-size: 26px; }
+.cy-bar .lb { color: var(--muted); }
+.cy-bar .tk { height: 100%; }
+.cy-bar .fill { height: 34px; border-radius: 8px; background: var(--cy-log); width: 0; transition: width .7s cubic-bezier(.2,.7,.2,1); }
+.cy-bar .vl { font: 800 26px var(--mono); text-align: right; color: var(--head); }
+.cy-callout { margin-top: 10px; background: var(--accent-soft); border-left: 10px solid var(--accent); border-radius: 12px; padding: 12px 24px; font-size: 29px; line-height: 1.38; }
+.cy-callout.warn { background: var(--warn-soft); border-left-color: var(--warn); }
+.cy-callout.ok { background: var(--ok-soft); border-left-color: var(--ok); }
+.cy-callout b { color: var(--head); }
+
+/* ----- poignées de main ----- */
+.cy-hand { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
+.cy-hand svg { width: 100%; max-height: 470px; }
+.cy-hand .cy-n2 { font: 800 80px var(--mono); color: var(--cy-n2); line-height: 1; }
+.cy-hand .cy-n2 small { display: block; font: 700 26px var(--font); color: var(--muted); margin-top: 6px; }
+.cy-hand p { margin: 14px 0; font-size: 29px; line-height: 1.4; }
+
+/* ----- menus ----- */
+.cy-menus { display: flex; flex-wrap: wrap; gap: 10px; align-content: flex-start; min-height: 150px; }
+.cy-menu { border: 3px solid var(--accent); background: var(--accent-soft); color: var(--head); border-radius: 12px; padding: 5px 16px; font: 700 26px var(--mono); opacity: 0; transform: scale(.7); transition: opacity .4s, transform .4s; }
+.cy-menu.on { opacity: 1; transform: none; }
+.cy-menu.vide { border-style: dashed; color: var(--muted); background: transparent; }
+.cy-legend { font-size: 26px; color: var(--muted); margin: 8px 0; }
+.cy-legend b { color: var(--head); font-family: var(--mono); }
+
+/* ----- courbes ----- */
+.cy-grow { display: grid; grid-template-columns: 1.9fr 1fr; gap: 26px; align-items: start; }
+.cy-svg { width: 100%; background: var(--surface); border: 3px solid var(--line); border-radius: 14px; display: block; }
+.cy-svg text { font-family: var(--mono); fill: var(--muted); }
+.cy-svg .gl { stroke: var(--line); stroke-width: 2; }
+.cy-svg .ax { stroke: var(--muted); stroke-width: 3; }
+.cy-leg { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 8px 0; }
+.cy .chip.cy-chip { font: 800 24px var(--mono); padding: 4px 14px; border-radius: 99px; margin: 0; background: var(--surface); border: 3px solid var(--line); color: var(--fg); cursor: pointer; display: inline-flex; align-items: center; gap: 10px; }
+.cy .chip.cy-chip i { display: inline-block; width: 22px; height: 8px; border-radius: 4px; }
+.cy .chip.cy-chip.off { opacity: .4; text-decoration: line-through; }
+.cy .btn.cy-tog.on { background: var(--orange); color: #fff; border-color: var(--orange); }
+
+/* ----- durées réelles ----- */
+.cy-times { font-size: 29px; }
+.cy-times td.t-ok { color: var(--ok); font-weight: 700; } .cy-times td.t-warn { color: var(--warn); font-weight: 700; } .cy-times td.t-bad { color: var(--bad); font-weight: 800; }
+
+/* ----- part de chaque terme ----- */
+.cy-share { display: flex; height: 80px; border-radius: 16px; overflow: hidden; background: var(--panel); margin: 10px 0 16px; }
+.cy-share div { height: 100%; width: 0; display: grid; place-items: center; color: #fff; font: 800 28px var(--mono); overflow: hidden; transition: width .9s cubic-bezier(.2,.7,.2,1); }
+.cy-sleg { display: grid; gap: 10px; }
+.cy-sleg div { display: flex; align-items: center; gap: 16px; font-size: 28px; }
+.cy-sleg i { width: 26px; height: 26px; border-radius: 6px; flex: none; }
+.cy-sleg .mono { min-width: 130px; font-weight: 700; }
+.cy-sleg b { font-family: var(--mono); }
+
+/* ----- simplification animée ----- */
+.cy-expr { font: 700 84px var(--serif); color: var(--head); display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap; justify-content: center; margin: 26px 0 14px; }
+.cy-expr span { transition: opacity .7s, transform .7s, color .7s; display: inline-block; }
+.cy-expr .co { transition: opacity .7s; }
+.cy-expr .plus { color: var(--muted); }
+.cy-rank { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; min-height: 56px; }
+.cy-pill { background: var(--cover-bg); color: var(--cover-fg); border-radius: 99px; padding: 6px 22px; font: 700 28px var(--mono); }
+
+/* ----- plafond / plancher ----- */
+.cy-bound .cy-chk { width: 100%; font-size: 23px; margin-top: 6px; }
+.cy-bound .cy-chk td { padding: 4px 8px; text-align: center; font-family: var(--mono); }
+.cy-bound .cy-chk td:first-child { text-align: left; font-weight: 700; font-family: var(--font); }
+.cy-bound .cy-chk th { text-align: center; padding: 4px 8px; font: 800 20px var(--mono); border-bottom: 3px solid var(--line); }
+.cy-bound .cy-chk .t-ok { color: var(--ok); font-weight: 800; } .cy-bound .cy-chk .t-bad { color: var(--bad); font-weight: 800; }
+.cy-bound .cy-st { font-size: 27px; line-height: 1.4; margin-top: 6px; }
+.cy-bound .cy-st .ok { color: var(--ok); font-weight: 700; } .cy-bound .cy-st .bad { color: var(--bad); font-weight: 700; }
+
+/* ----- programme, variables, grille (cases, boucles) ----- */
+.cy-grid2 { display: grid; grid-template-columns: 1.05fr 1fr; gap: 26px; align-items: start; }
+.cy-lft, .cy-rgt { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.cy-code { background: var(--code-bg); color: var(--code-fg); border-radius: 16px; padding: 10px 0; font: 600 26px/1.45 var(--mono); }
+.cy-ln { display: flex; padding: 3px 18px 3px 0; white-space: pre; border-left: 8px solid transparent; transition: background .3s; }
+.cy-ln.on { background: var(--code-hl); border-left-color: var(--orange); }
+.cy-no { width: 48px; flex: none; text-align: right; padding-right: 16px; color: var(--code-dim); font-size: 20px; line-height: 2.1; }
+.cy-tx .k { color: var(--code-kw); font-weight: 700; } .cy-tx .y { color: #FFD479; } .cy-tx .cm { color: var(--code-dim); }
+.cy-vars { background: var(--surface); border: 3px solid var(--line); border-radius: 14px; padding: 6px 14px; min-height: 64px; }
+.cy-var { display: flex; align-items: center; gap: 16px; padding: 4px 8px; border-radius: 10px; font: 600 25px var(--mono); }
+.cy-var .vn { color: var(--accent); font-weight: 800; min-width: 80px; }
+.cy-var .vv { color: var(--head); }
+.cy-count { font-size: 30px; font-weight: 700; color: var(--head); background: var(--orange-soft); border-left: 10px solid var(--orange); border-radius: 12px; padding: 8px 22px; }
+.cy-count b { font: 800 50px var(--mono); color: var(--orange); margin-right: 12px; vertical-align: middle; }
+.cy-note { background: var(--panel); border-radius: 14px; padding: 10px 20px; font-size: 26px; line-height: 1.35; min-height: 92px; }
+.cy-cells { display: grid; gap: 6px; }
+.cy-cell { font: 700 21px var(--mono); text-align: center; padding: 10px 2px; border-radius: 8px; background: var(--panel); color: var(--muted); border: 3px solid transparent; transition: background .25s, border-color .25s; min-width: 0; }
+.cy-cell.on { background: var(--orange-soft); color: var(--head); border-color: var(--orange); }
+.cy-cell.cur { background: var(--orange); color: #fff; border-color: var(--orange); }
+.cy-cell.b.on { background: var(--accent-soft); border-color: var(--accent); }
+.cy-cell.b.cur { background: var(--accent); border-color: var(--accent); }
+.cy-sub { margin-top: 6px; font-size: 24px; color: var(--muted); }
+
+/* ----- liste de recherche (meilleur / pire cas) ----- */
+.cy-arr { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.cy-ac { width: 96px; text-align: center; }
+.cy-ac .bx { border: 4px solid var(--line); border-radius: 12px; background: var(--surface); font: 800 30px var(--mono); padding: 14px 0; color: var(--head); transition: background .3s, border-color .3s; }
+.cy-ac .ix { font: 700 22px var(--mono); color: var(--muted); margin-top: 4px; }
+.cy-ac .cyp { font: 800 20px var(--mono); color: var(--orange); height: 26px; }
+.cy-ac.done .bx { background: var(--panel); color: var(--muted); border-color: var(--line); }
+.cy-ac.cur .bx { border-color: var(--orange); background: var(--orange-soft); }
+.cy-ac.found .bx { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+
+/* ----- exercices à solution cachée ----- */
+.cy-ex { background: var(--surface); border: 3px solid var(--line); border-top: 12px solid var(--accent); border-radius: 18px; padding: 20px 26px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.cy-ex h4 { margin: 0; font: 800 36px var(--serif); color: var(--head); }
+.cy-ex pre { margin: 0; background: var(--code-bg); color: var(--code-fg); border-radius: 12px; padding: 14px 20px; font: 600 28px/1.5 var(--mono); white-space: pre; font-variant-ligatures: none; }
+.cy-ex pre .k { color: var(--code-kw); font-weight: 700; } .cy-ex pre .y { color: #FFD479; } .cy-ex pre .cm { color: var(--code-dim); }
+.cy-ex .cy-q { font-size: 30px; line-height: 1.35; color: var(--fg); }
+.cy-ex .mono { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; font-family: var(--mono); }
+.cy-ex .cy-sol { display: none; background: var(--ok-soft); border-left: 8px solid var(--ok); border-radius: 10px; padding: 10px 18px; font-size: 29px; line-height: 1.35; }
+.cy-ex .cy-sol b { color: var(--ok); }
+.cy-ex.open .cy-sol { display: block; }
+.cy-ex .btn { align-self: flex-start; font-size: 26px; padding: 8px 20px; }
+.cy-exs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: start; }
+
+.cy .cy-ctl-s input[type=range] { width: 190px; }
+.cy .cy-ctl-s { gap: 10px 22px; }
+.cy .cy-ctl-s select { font-size: 23px; padding: 6px 10px; max-width: 520px; }
+.cy .cy-ctl-s label { font-size: 25px; gap: 10px; }
+.cy-note { min-height: 76px; }

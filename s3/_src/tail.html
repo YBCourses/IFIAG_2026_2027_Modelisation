@@ -1,0 +1,62 @@
+<div id="foot"><span><b>Yassine Ben-Aboud</b> · IFIAG · Séance 3 · Mesurer un algorithme</span></div>
+<div id="nav">
+  <button id="b-prev" aria-label="Précédent" title="Précédent">◀</button>
+  <button id="b-next" aria-label="Suivant" title="Suivant">▶</button>
+  <button id="b-ov" aria-label="Aperçu" title="Aperçu (O)">▦</button>
+  <button id="b-theme" aria-label="Thème" title="Thème (T)">◐</button>
+  <button id="b-full" aria-label="Plein écran" title="Plein écran (F)">⛶</button>
+  <button id="b-help" aria-label="Aide" title="Aide (?)">?</button>
+  <span id="count"></span>
+</div>
+<div id="notes"></div>
+<div id="overview" class="ov"><h4>Plan de la séance</h4><div class="grid"></div></div>
+<div id="help" class="ov"><h4>Raccourcis</h4>
+  <table>
+    <tr><td><kbd>→</kbd> <kbd>Espace</kbd></td><td>Suivant (révèle d’abord les éléments cachés)</td></tr>
+    <tr><td><kbd>←</kbd></td><td>Précédent</td></tr>
+    <tr><td><kbd>O</kbd></td><td>Aperçu de toutes les diapositives</td></tr>
+    <tr><td><kbd>N</kbd></td><td>Notes de l’enseignant</td></tr>
+    <tr><td><kbd>T</kbd></td><td>Thème clair ou sombre</td></tr>
+    <tr><td><kbd>F</kbd></td><td>Plein écran</td></tr>
+    <tr><td><kbd>Échap</kbd></td><td>Fermer un panneau</td></tr>
+  </table>
+  <p class="small" style="margin-top:20px">Astuce : ajoutez <span class="mono">?all</span> à l’adresse pour tout afficher d’un coup.</p>
+</div>
+</div>
+</div>
+
+<script src="../assets/sim.js?v=__V__"></script>
+<script src="../assets/sim-net.js?v=__V__"></script>
+<script src="../assets/sim-code.js?v=__V__"></script>
+<script src="../assets/sim-graph.js?v=__V__"></script>
+<script src="../assets/sim-loop.js?v=__V__"></script>
+<script src="../assets/sim-cplx.js?v=__V__"></script>
+<script src="../assets/sim-cplx2.js?v=__V__"></script>
+<script>
+(function () {
+  /* Dans une liste numérotée (flex), le texte mêlé à du gras doit rester dans un seul bloc. */
+  /* Dans une carte (colonne flex), le texte mêlé à du gras doit rester dans un seul bloc. */
+  var INL = { B: 1, I: 1, EM: 1, STRONG: 1, BR: 1, SUB: 1, SUP: 1, A: 1, CODE: 1 };
+  [].forEach.call(document.querySelectorAll('.big3 .c, .rolecol, .tier3, .zwhy'), function (p) {
+    var kids = [].slice.call(p.childNodes), run = [];
+    function flush() { if (!run.length) return; var d = document.createElement('div'); p.insertBefore(d, run[0]); run.forEach(function (n) { d.appendChild(n); }); run = []; }
+    kids.forEach(function (n) {
+      var inline = (n.nodeType === 3 && n.textContent.trim() !== '') || (n.nodeType === 1 && (INL[n.tagName] || (n.tagName === 'SPAN' && /kw|mono|acc/.test(n.className))));
+      if (inline) run.push(n); else flush();
+    });
+    flush();
+  });
+  [].forEach.call(document.querySelectorAll('ol.num li'), function (li) {
+    if (li.children.length === 1 && li.firstElementChild.tagName === 'SPAN' && !li.firstElementChild.className && li.childNodes.length === 1) return;
+    var w = document.createElement('span');
+    while (li.firstChild) w.appendChild(li.firstChild);
+    li.appendChild(w);
+  });
+})();
+</script>
+<script src="slides-a.js?v=__V__"></script>
+<script src="slides-a2.js?v=__V__"></script>
+<script src="slides-c.js?v=__V__"></script>
+<script src="../assets/deck.js"></script>
+</body>
+</html>

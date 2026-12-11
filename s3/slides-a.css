@@ -1,0 +1,69 @@
+/* Styles de la partie A de la séance 3 (complexité). Les classes cxs-* sont propres à cette partie ;
+   .check, .hint et .big3 reprennent la définition de la séance 2 pour que cette partie fonctionne seule. */
+.check { background: var(--ok-soft); border-left: 10px solid var(--ok); border-radius: 14px; padding: 18px 28px; font-size: 32px; line-height: 1.35; }
+.check b { color: var(--ok); }
+.hint { background: var(--orange-soft); border-left: 10px solid var(--orange); border-radius: 14px; padding: 18px 28px; font-size: 31px; line-height: 1.35; }
+.t-ok { color: var(--ok); } .t-warn { color: var(--warn); } .t-bad { color: var(--bad); }
+.big3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; flex: 1; max-height: 560px; }
+.big3 .c { background: var(--surface); border: 3px solid var(--line); border-radius: 22px; padding: 30px 30px; display: flex; flex-direction: column; gap: 14px; font-size: 34px; line-height: 1.35; }
+.big3 .c .n { font: 800 90px/1.05 var(--serif); color: var(--orange); }
+.big3 .c h3 { margin: 0; font: 800 42px/1.1 var(--serif); color: var(--head); }
+
+.cxs-prob { background: var(--panel); border-radius: 18px; padding: 22px 32px; font-size: 36px; line-height: 1.4; }
+.cxs-small { font-size: 30px; color: var(--muted); }
+.cxs-two { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; min-height: 0; }
+.cxs-card { background: var(--surface); border: 3px solid var(--line); border-top: 14px solid var(--accent); border-radius: 22px; padding: 22px 30px; display: flex; flex-direction: column; gap: 12px; font-size: 32px; line-height: 1.35; min-width: 0; }
+.cxs-card.good { border-top-color: var(--ok); } .cxs-card.bad { border-top-color: var(--bad); }
+.cxs-card .k { font: 800 22px var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.cxs-card h3 { margin: 0; font: 800 40px/1.12 var(--serif); color: var(--head); }
+.cxs-card .seq { font: 700 36px var(--mono); color: var(--orange); }
+.cxs-card .cxs-dbl { margin-top: 8px; background: var(--accent-soft); border-radius: 12px; padding: 10px 18px; font-size: 30px; color: var(--head); }
+.cxs-code { background: var(--code-bg); color: var(--code-fg); border-radius: 14px; padding: 14px 22px; font: 600 29px/1.5 var(--mono); white-space: pre; font-variant-ligatures: none; }
+.cxs-code .k { color: var(--code-kw); font-weight: 700; } .cxs-code .y { color: #FFD479; } .cxs-code .cm { color: var(--code-dim); }
+.cxs-halve { font: 700 33px/1.4 var(--mono); color: var(--accent); background: var(--surface); border: 3px solid var(--line); border-radius: 14px; padding: 14px 22px; }
+.cxs-sqs { display: flex; gap: 50px; align-items: flex-end; justify-content: center; }
+.cxs-sq { display: grid; gap: 4px; }
+.cxs-sq i { display: block; height: 30px; background: var(--orange); border-radius: 4px; }
+.cxs-cap { margin-top: 10px; font-size: 29px; text-align: center; }
+.cxs-pairs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cxs-pairs span { font: 600 25px var(--mono); background: var(--code-bg); color: var(--code-fg); border-radius: 8px; padding: 6px 10px; text-align: center; white-space: nowrap; }
+.gx-prompts.cxp .q { font-size: 30px; padding: 22px 28px; gap: 8px; }
+.gx-prompts.cxp .q .n { font-size: 54px; }
+.gx-prompts.cxp .q .t { font-size: 36px; }
+
+/* Rangée de cases étroite (moitié de slide) */
+.llrow.cxs-narrow { gap: 12px; justify-content: flex-start; }
+.llrow.cxs-narrow .ll-cell { width: 120px; }
+.llrow.cxs-narrow .ll-box { font-size: 30px; padding: 14px 4px; }
+
+/* ===== Ouverture et chapitres 1 et 2 (partA1) ===== */
+.cxs-pl { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; flex: 1; align-content: start; }
+.cxs-pl .grp { display: flex; flex-direction: column; gap: 12px; }
+.cxs-pl .gt { font: 800 24px var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+.cxs-pl .r { display: flex; align-items: center; gap: 22px; background: var(--surface); border: 3px solid var(--line); border-radius: 18px; padding: 10px 24px; min-width: 0; }
+.cxs-pl .r .n { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--orange); color: #fff; font: 800 28px var(--font); }
+.cxs-pl .r .t { min-width: 0; }
+.cxs-pl .r .t b { display: block; font: 800 33px/1.12 var(--serif); color: var(--head); }
+.cxs-pl .r .t span { display: block; font-size: 26px; color: var(--muted); line-height: 1.25; }
+.cxs-pl .r.fin { background: var(--cover-bg); border-color: var(--cover-bg); }
+.cxs-pl .r.fin .t b { color: #fff; } .cxs-pl .r.fin .t span { color: #C9D9EC; }
+.cxs-flow { display: flex; align-items: stretch; gap: 14px; }
+.cxs-flow .fb { flex: 1; min-width: 0; background: var(--surface); border: 3px solid var(--line); border-radius: 18px; padding: 16px 20px; text-align: center; font-size: 29px; line-height: 1.3; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.cxs-flow .fb .l { font: 800 20px var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.cxs-flow .fb.algo { background: var(--cover-bg); border-color: var(--cover-bg); color: #fff; }
+.cxs-flow .fb.algo .l { color: var(--cover-accent); } .cxs-flow .fb.algo small { color: #C9D9EC; font-size: 26px; }
+.cxs-flow .ar { align-self: center; font-size: 54px; color: var(--orange); font-weight: 800; line-height: 1; }
+.cxs-mach { text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.cxs-mach .sec { font: 800 64px/1 var(--mono); color: var(--orange); }
+.cxs-mach .ops { font-size: 28px; color: var(--muted); }
+.cxs-mach h3 { margin: 0; font: 800 38px var(--serif); color: var(--head); }
+.cxs-mach .pic { width: 96px; height: 70px; }
+.cxs-big { font: 700 38px/1.5 var(--mono); color: var(--head); }
+.cxs-calc { display: flex; flex-direction: column; gap: 4px; }
+.cxs-who { font-size: 27px; }
+.cxs-lgr .cxs-card { font-size: 36px; padding: 28px 36px; }
+.cxs-lgr .cxs-card h3 { font-size: 46px; }
+.cxs-lgr .cxs-card .seq { font-size: 42px; }
+/* Le mot-clé Python .k dans un code à l'intérieur d'une carte ne doit pas prendre le style de l'étiquette .k de la carte */
+.cxs-card .cxs-code .k, .cxs-card .cxs-code .y, .cxs-card .cxs-code .cm { font: inherit; text-transform: none; letter-spacing: 0; }
+.cxs-card .cxs-code .k { color: var(--code-kw); font-weight: 700; } .cxs-card .cxs-code .y { color: #FFD479; } .cxs-card .cxs-code .cm { color: var(--code-dim); }

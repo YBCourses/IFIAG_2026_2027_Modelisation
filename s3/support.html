@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support de cours · Séance 3 · Mesurer un algorithme</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/doc.css">
+<style>.tbl th { text-transform: none; letter-spacing: .02em; font-size: 13px; } .tbl td.num { white-space: nowrap; } .tbl td.nw { white-space: nowrap; } .on { font-family: var(--font); font-weight: 700; }</style>
+</head>
+<body>
+<header class="top"><div class="gut">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG, École de Formation Professionnelle"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM, partenaire de l’IFIAG" style="height:34px"></div>
+  <div class="eyebrow">Modélisation · Node.js · React · Séance 3</div>
+  <h1>Mesurer un algorithme</h1>
+  <div class="meta"><span>Support de cours</span><span>Yassine Ben-Aboud</span><span>IFIAG · CNAM · 2026–2027</span></div>
+  <nav class="links"><a href="../index.html">Accueil du cours</a><a href="slides.html">Diaporama</a><a class="cur" href="support.html">Support de cours</a><a href="tp.html">Sujet du TP 3</a><button class="tbtn" id="theme" type="button">Thème clair / sombre</button></nav>
+</div></header>
+
+<div class="gut layout">
+<aside class="toc"><h4>Sommaire</h4>
+  <a href="#algo">1 · Algorithme et complexité</a>
+  <a href="#compter">2 · Compter les opérations</a>
+  <a href="#familles">3 · Les familles de croissance</a>
+  <a href="#notation">4 · Écrire O, Ω, Θ</a>
+  <a href="#cas">5 · Meilleur et pire cas</a>
+  <a href="#boucles">6 · Analyser du code</a>
+  <a href="#graphe">7 · La complexité du réseau</a>
+  <a href="#exercices">8 · Exercices corrigés</a>
+  <a href="#memo">9 · Aide-mémoire</a>
+  <a href="#depannage">10 · Dépannage</a>
+  <a href="#revision">11 · Questions de révision</a>
+  <a href="#glossaire">12 · Glossaire</a>
+</aside>
+<article>
+
+<div class="callout">Ce document reprend la séance 3, <b>dans le même ordre</b>, avec plus de détails. Toute la séance porte sur la <b>complexité</b> : comment <b>compter</b> le travail d’un programme, le ranger dans une <b>famille de croissance</b> (1, log n, n, n², 2ⁿ), l’écrire avec la notation <b>O</b>, et savoir s’il passera à grande échelle ; elle se termine par des exercices corrigés. Lisez-le avec l’ordinateur ouvert à côté, et tapez le code Python que vous voyez. Le <a href="tp.html">sujet du TP</a> contient le pas-à-pas : vous y comptez à la main, puis vous chronométrez des programmes avec <span class="mono">mesure.py</span>.</div>
+
+<h2 id="algo"><span class="n">1</span>Algorithme et complexité</h2>
+<div class="def" data-t="Définition">Un <span class="kw">algorithme</span> est une suite finie d’instructions précises qui transforme des <b>données d’entrée</b> en un <b>résultat</b>. Un même problème peut être résolu par plusieurs algorithmes, tous corrects mais pas tous aussi coûteux. Une recette de cuisine est un algorithme : des ingrédients (l’entrée), des étapes, un plat (la sortie).</div>
+<h3>Un algorithme, exécuté : le plus grand nombre d’une liste</h3>
+<pre class="code" data-lang="python">def plus_grand(nombres):
+    meilleur = nombres[0]       # on part du premier nombre
+    for x in nombres:
+        if x &gt; meilleur:        # plus grand que le meilleur vu ?
+            meilleur = x        # alors il devient le meilleur
+    return meilleur</pre>
+<p>Avec <span class="mono">nombres = [4, 9, 2, 7]</span>, voici ce que devient la variable <span class="mono">meilleur</span> au fil des tours :</p>
+<table class="tbl">
+  <tr><th>Tour</th><th class="num">x</th><th>x &gt; meilleur ?</th><th class="num">meilleur après le tour</th></tr>
+  <tr><td>début</td><td></td><td></td><td class="num">4</td></tr>
+  <tr><td>1</td><td class="num">4</td><td>non (4 n’est pas plus grand que 4)</td><td class="num">4</td></tr>
+  <tr><td>2</td><td class="num">9</td><td>oui</td><td class="num">9</td></tr>
+  <tr><td>3</td><td class="num">2</td><td>non</td><td class="num">9</td></tr>
+  <tr><td>4</td><td class="num">7</td><td>non</td><td class="num">9</td></tr>
+</table>
+<p>Résultat : <b>9</b>. On a regardé chaque nombre <b>une seule fois</b>. Avec le modèle de coût de la section 2, la fonction coûte entre <b>2n + 4</b> (aucune mise à jour : le premier nombre est déjà le plus grand) et <b>3n + 3</b> (liste croissante : une mise à jour à chaque tour sauf le premier), soit toujours de l’ordre de n.</p>
+<h3>Un même problème, plusieurs algorithmes</h3>
+<div class="exemple"><b>Exemple</b>Calculer 1 + 2 + 3 + … + 100. Additionner un par un demande <b>99 additions</b>. La formule <span class="mono">n × (n + 1) ÷ 2 = 100 × 101 ÷ 2 = 5 050</span> demande <b>3 opérations</b>. Même résultat, travail très différent.</div>
+<h3>Le jeu du nombre secret</h3>
+<p>Quelqu’un pense à un nombre entre 1 et 100. Vous posez des questions « est-ce X ? » et on répond « plus grand » ou « plus petit ». Deux stratégies :</p>
+<table class="tbl">
+  <tr><th>Stratégie</th><th>Comment ça marche</th><th>Au pire, pour 1 à 100</th></tr>
+  <tr><td><b>A</b> · une par une</td><td>On essaie 1, puis 2, puis 3…</td><td class="num">100 essais</td></tr>
+  <tr><td><b>B</b> · couper en deux</td><td>On essaie le milieu, puis on garde la moitié qui reste, et on recommence.</td><td class="num">7 essais</td></tr>
+</table>
+<p>Par exemple, pour le nombre secret <b>73</b>, la stratégie A demande 73 essais et la stratégie B <b>6 essais</b>. Le <b>pire cas</b> de la stratégie B pour 100 nombres est <b>7 essais</b>. Pourquoi 7 ? On peut couper 100 en deux <b>7 fois</b> avant d’arriver à un seul nombre, car 2⁷ = 128 ≥ 100. La stratégie B s’appelle la <span class="kw">recherche dichotomique</span> (du grec <i>dicha</i>, en deux, et <i>tomê</i>, coupe). Elle exige une liste <b>triée</b> : en regardant le milieu, on sait de quel côté se trouve la réponse. La stratégie A est la <span class="kw">recherche séquentielle</span>.</p>
+<p>Dans un tableau trié de <b>16 cases</b>, la dichotomie jette la moitié des cases à chaque comparaison : 16 → 8 → 4 → 2 → 1, soit <b>4 coupes</b>. Avec <b>un milliard</b> de cases, elle fait environ <b>30 comparaisons</b> (2³⁰ ≈ 1,07 milliard), la recherche séquentielle peut en faire un milliard. Doubler la taille du tableau ajoute <b>une seule</b> comparaison à la dichotomie.</p>
+<h3>Vocabulaire</h3>
+<div class="tw"><table class="tbl">
+  <tr><th>Terme</th><th>Sens</th><th>Dans le jeu</th></tr>
+  <tr><td><b>Taille n</b></td><td>La quantité de données à traiter</td><td>n = 100 nombres possibles</td></tr>
+  <tr><td><b>Opération élémentaire</b></td><td>Une action simple, comptée pour 1</td><td>Une question, c’est-à-dire une comparaison</td></tr>
+  <tr><td><b>Complexité</b></td><td>Le nombre d’opérations, en fonction de n</td><td>Jusqu’à 100 (A) contre au plus 7 (B)</td></tr>
+  <tr><td><b>T(n)</b></td><td>Le nombre total d’opérations exécutées pour une entrée de taille n (« T de n »)</td><td>T(n) = n pour A</td></tr>
+</table></div>
+<h3>Pourquoi compter des opérations, et non des secondes ?</h3>
+<p>Le même programme, la même recherche d’un million de comparaisons, sur trois machines : <b>2,1 s</b> sur un ordinateur portable, <b>4,8 s</b> sur un téléphone, <b>0,3 s</b> sur un serveur puissant. Les secondes dépendent de l’<b>ordinateur</b>, du <b>langage</b> et des <b>autres programmes</b> qui tournent en même temps. Le nombre d’opérations, lui, ne change pas : c’est une propriété de <b>l’algorithme</b>. On compte donc les opérations, et on regarde <b>comment ce nombre grandit quand la taille du problème grandit</b>.</p>
+<div class="keep">Le mot à retenir : <b>complexité</b> = comment le travail <b>grandit</b> avec la taille <span class="mono">n</span> du problème (le nombre de villes, de routes, d’éléments…).</div>
+
+<h2 id="compter"><span class="n">2</span>Compter les opérations</h2>
+<h3>Le modèle de coût</h3>
+<div class="def" data-t="Modèle de coût">Pour compter, on se met d’accord sur ce qui coûte <b>1</b>. C’est le même modèle partout dans ce cours, y compris dans le TP.</div>
+<table class="tbl">
+  <tr><th>Ce qui coûte 1</th><th>Exemple</th></tr>
+  <tr><td>une affectation (ranger une valeur)</td><td class="mono">total = 0</td></tr>
+  <tr><td>une comparaison</td><td class="mono">note &lt; 10</td></tr>
+  <tr><td>une opération arithmétique</td><td class="mono">total + note</td></tr>
+  <tr><td>la lecture d’une case ou d’un champ</td><td class="mono">notes[2], graphe[ville]</td></tr>
+  <tr><td>un appel de <span class="mono">len</span></td><td class="mono">len(notes)</td></tr>
+  <tr><td>un <span class="mono">return</span></td><td class="mono">return total</td></tr>
+</table>
+<p>Pour la boucle <span class="mono">for x in liste:</span>, la ligne coûte <b>1 à chaque tour</b> (« prendre l’élément suivant ») <b>plus 1</b> à la fin (« la liste est épuisée, on sort ») : avec n éléments, cela fait <b>n + 1</b>. La ligne <span class="mono">def …</span> n’est pas comptée, et les données de départ non plus (elles sont déjà là).</p>
+<h3>Un exemple pas à pas : la somme d’une liste</h3>
+<pre class="code" data-lang="python">notes = [12, 15, 9]
+total = 0
+for note in notes:
+    total = total + note
+print(total)</pre>
+<p>Voici le compteur d’opérations pour <b>n = 3</b>. La ligne décalée compte <b>2</b> : l’addition, puis le rangement dans <span class="mono">total</span>.</p>
+<table class="tbl">
+  <tr><th>Étape</th><th>Ce que fait Python</th><th class="num">Coût</th><th class="num">Compteur</th></tr>
+  <tr><td>1</td><td><span class="mono">total = 0</span></td><td class="num">1</td><td class="num">1</td></tr>
+  <tr><td>2</td><td><span class="mono">for</span> : prendre 12</td><td class="num">1</td><td class="num">2</td></tr>
+  <tr><td>3</td><td><span class="mono">total = total + 12</span></td><td class="num">2</td><td class="num">4</td></tr>
+  <tr><td>4</td><td><span class="mono">for</span> : prendre 15</td><td class="num">1</td><td class="num">5</td></tr>
+  <tr><td>5</td><td><span class="mono">total = total + 15</span></td><td class="num">2</td><td class="num">7</td></tr>
+  <tr><td>6</td><td><span class="mono">for</span> : prendre 9</td><td class="num">1</td><td class="num">8</td></tr>
+  <tr><td>7</td><td><span class="mono">total = total + 9</span></td><td class="num">2</td><td class="num">10</td></tr>
+  <tr><td>8</td><td><span class="mono">for</span> : la liste est épuisée</td><td class="num">1</td><td class="num">11</td></tr>
+  <tr><td>9</td><td><span class="mono">return total</span> (dans une fonction)</td><td class="num">1</td><td class="num">12</td></tr>
+</table>
+<p>Pour <b>n = 3</b>, on trouve <b>12</b> opérations. Pour n = 5 on trouverait 18, pour n = 8 : 27. Cherchons la formule.</p>
+<h3>Construire T(n) : coût × nombre d’exécutions</h3>
+<p>Pour chaque ligne, on se demande : <b>combien coûte-t-elle, et combien de fois est-elle exécutée</b> ? Puis on additionne. On écrit la même somme comme une fonction :</p>
+<pre class="code" data-lang="python">def somme(notes):
+    total = 0
+    for note in notes:
+        total = total + note
+    return total</pre>
+<div class="tw"><table class="tbl">
+  <tr><th>Ligne</th><th class="num">Coût</th><th class="num">Exécutions</th><th class="num">Total</th></tr>
+  <tr><td class="mono">total = 0</td><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr>
+  <tr><td class="mono">for note in notes:</td><td class="num">1</td><td class="num">n + 1</td><td class="num">n + 1</td></tr>
+  <tr><td class="mono">total = total + note</td><td class="num">2</td><td class="num">n</td><td class="num">2n</td></tr>
+  <tr><td class="mono">return total</td><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr>
+  <tr class="me"><td colspan="3">T(n) = 1 + (n + 1) + 2n + 1</td><td class="num"><b>3n + 3</b></td></tr>
+</table></div>
+<p>Il y a <b>n + 1</b> passages sur la ligne <span class="mono">for</span> : n tours qui prennent un élément, plus le dernier constat « il n’y en a plus » qui arrête la boucle. <b>Vérification</b> avec le compteur de l’exemple :</p>
+<table class="tbl">
+  <tr><th class="num">n</th><th>Formule 3n + 3</th><th class="num">Compteur</th></tr>
+  <tr><td class="num">3</td><td>3 × 3 + 3 = 12</td><td class="num">12</td></tr>
+  <tr><td class="num">5</td><td>3 × 5 + 3 = 18</td><td class="num">18</td></tr>
+  <tr><td class="num">8</td><td>3 × 8 + 3 = 27</td><td class="num">27</td></tr>
+</table>
+<p>La formule donne exactement ce que compte le compteur. On peut maintenant <b>prédire le coût sans exécuter</b> le programme : pour n = 1 000 000, <span class="mono">T(n) = 3 000 003</span> opérations.</p>
+<h3>Deux écritures de la même somme</h3>
+<p>On ajoute un compteur : <span class="mono">compteur = 0</span> avant la boucle (1 opération, une seule fois) et <span class="mono">compteur = compteur + 1</span> dans la boucle (addition et rangement : 2 de plus à chaque tour). Le coût devient <b>5n + 4</b>.</p>
+<table class="tbl">
+  <tr><th class="num">n</th><th class="num">3n + 3</th><th class="num">5n + 4</th></tr>
+  <tr><td class="num">1 000</td><td class="num">3 003</td><td class="num">5 004</td></tr>
+  <tr><td class="num">2 000</td><td class="num">6 003</td><td class="num">10 004</td></tr>
+  <tr><td class="num">4 000</td><td class="num">12 003</td><td class="num">20 004</td></tr>
+</table>
+<div class="callout">Dans les deux cas, quand <b>n double</b>, le travail <b>double</b> (à quelques opérations près) : on dit que le coût est <span class="kw">linéaire</span>. Ce qui compte n’est pas la constante exacte (3 ou 5), mais <b>la façon dont le coût grandit avec n</b>.</div>
+
+<h2 id="familles"><span class="n">3</span>Les familles de croissance</h2>
+<h3>Le test du doublement</h3>
+<p>Pour comparer des programmes, on pose toujours la <b>même question</b> : <b>si on double n, que devient le travail ?</b> Les réponses possibles rangent les programmes en <span class="kw">familles</span>. On les découvre une à une, chacune avec un exemple exécuté et l’explication de <b>d’où vient</b> son comportement.</p>
+<h3>Famille 1 : constante (lire une case)</h3>
+<pre class="code" data-lang="python">notes = [14, 16, 12, 18]
+print(notes[2])        # affiche 12</pre>
+<p>Pour lire la case n° 2, Python fait <b>1 seule opération</b>, que la liste ait 4 cases ou 4 000. <b>D’où ça vient :</b> les cases d’une liste sont rangées <b>côte à côte</b> dans la mémoire. Python sait où commence la liste, il <b>saute</b> de 2 cases et lit : il ne passe pas par les autres. Si n double, le travail <b>ne change pas</b> : famille <b>1</b>.</p>
+<h3>Famille n : linéaire (lire toute la liste)</h3>
+<pre class="code" data-lang="python">notes = [14, 16, 12, 18]
+for note in notes:
+    print(note)</pre>
+<table class="tbl">
+  <tr><th>Tour</th><th class="num">note</th><th class="num">Affiche</th></tr>
+  <tr><td>1</td><td class="num">14</td><td class="num">14</td></tr>
+  <tr><td>2</td><td class="num">16</td><td class="num">16</td></tr>
+  <tr><td>3</td><td class="num">12</td><td class="num">12</td></tr>
+  <tr><td>4</td><td class="num">18</td><td class="num">18</td></tr>
+</table>
+<p>4 éléments : <b>4 tours</b>. Avec 8 éléments : 8 tours. <b>D’où ça vient :</b> la boucle fait <b>un tour par élément</b>. Si n double, le travail <b>double</b> : famille <b>n</b>.</p>
+<h3>Famille log n : couper en deux</h3>
+<p>Chercher un mot dans un <b>dictionnaire papier</b> de 16 pages : on ouvre au milieu et on <b>garde la bonne moitié</b>.</p>
+<table class="tbl">
+  <tr><th>Étape</th><th class="num">Pages restantes</th><th>On fait</th></tr>
+  <tr><td>0</td><td class="num">16</td><td>on ouvre au milieu</td></tr>
+  <tr><td>1</td><td class="num">8</td><td>on garde une moitié</td></tr>
+  <tr><td>2</td><td class="num">4</td><td>on garde une moitié</td></tr>
+  <tr><td>3</td><td class="num">2</td><td>on garde une moitié</td></tr>
+  <tr><td>4</td><td class="num">1</td><td>trouvé</td></tr>
+</table>
+<div class="def" data-t="Logarithme">Le <b>logarithme en base 2</b>, noté <b>log<sub>2</sub> n</b> (ou simplement <b>log n</b>), est le nombre de fois qu’on peut <b>couper n en deux</b> avant d’arriver à 1. Ici <b>log<sub>2</sub> 16 = 4</b>, car 2 × 2 × 2 × 2 = 16. De même <b>log<sub>2</sub> 1 024 = 10</b>.</div>
+<table class="tbl">
+  <tr><th class="num">Taille n</th><th class="num">Coupes</th></tr>
+  <tr><td class="num">16</td><td class="num">4</td></tr>
+  <tr><td class="num">1 000</td><td class="num">environ 10</td></tr>
+  <tr><td class="num">1 000 000</td><td class="num">environ 20</td></tr>
+  <tr><td class="num">1 000 000 000</td><td class="num">environ 30</td></tr>
+</table>
+<p>Si n <b>double</b>, il y a <b>une seule coupe de plus</b> : presque aucun coût. C’est la famille <b>log n</b>, celle de la stratégie B du jeu.</p>
+<h3>Famille n² : le carré</h3>
+<pre class="code" data-lang="python">eleves = ["Amina", "Karim", "Sara"]
+for a in eleves:
+    for b in eleves:
+        print(a, b)</pre>
+<table class="tbl">
+  <tr><th>Tour de a</th><th>Affichages de la boucle intérieure</th></tr>
+  <tr><td class="mono">Amina</td><td class="mono">Amina Amina · Amina Karim · Amina Sara</td></tr>
+  <tr><td class="mono">Karim</td><td class="mono">Karim Amina · Karim Karim · Karim Sara</td></tr>
+  <tr><td class="mono">Sara</td><td class="mono">Sara Amina · Sara Karim · Sara Sara</td></tr>
+</table>
+<p>La boucle extérieure fait <b>3 tours</b> ; à chaque tour, la boucle intérieure refait <b>3 tours</b> : <b>3 × 3 = 9</b> affichages. Avec 4 élèves : 16 ; avec 8 élèves : 64. <b>D’où ça vient :</b> chaque élément est mis en relation avec <b>tous</b> les autres. « n² » se lit « n au carré » et vaut <b>n × n</b>. Si n double, le travail est <b>multiplié par 4</b> : famille <b>n²</b>.</p>
+<div class="exemple"><b>Les poignées de main</b>Dans un groupe de n personnes, chacune serre la main des n − 1 autres. Une poignée de main compte pour deux personnes, donc il y en a n(n − 1) ÷ 2, soit environ <b>n² ÷ 2</b> : 4 personnes → 6 poignées, 8 personnes → 28. Doubler le groupe multiplie les poignées de main par un peu moins de 4 : c’est bien la famille n².</div>
+<h3>Famille 2ⁿ : l’exponentielle</h3>
+<p>Composer un <b>menu</b> : pour chaque plat, on le prend ou on ne le prend pas. Avec 3 plats (soupe, poulet, gâteau) :</p>
+<table class="tbl">
+  <tr><th>Menu</th><th>Soupe</th><th>Poulet</th><th>Gâteau</th></tr>
+  <tr><td>1</td><td>non</td><td>non</td><td>non</td></tr>
+  <tr><td>2</td><td>non</td><td>non</td><td>oui</td></tr>
+  <tr><td>3</td><td>non</td><td>oui</td><td>non</td></tr>
+  <tr><td>4</td><td>non</td><td>oui</td><td>oui</td></tr>
+  <tr><td>5</td><td>oui</td><td>non</td><td>non</td></tr>
+  <tr><td>6</td><td>oui</td><td>non</td><td>oui</td></tr>
+  <tr><td>7</td><td>oui</td><td>oui</td><td>non</td></tr>
+  <tr><td>8</td><td>oui</td><td>oui</td><td>oui</td></tr>
+</table>
+<p><b>D’où ça vient :</b> chaque plat a <b>2 choix</b>, donc 2 × 2 × 2 = <b>8 menus</b>. On écrit <span class="mono">2ⁿ</span> : 2 × 2 × … × 2, avec n facteurs. <b>Chaque plat ajouté double</b> le nombre de menus : 10 plats donnent 1 024 menus, 30 plats plus d’un milliard, 40 plats plus de mille milliards. Si n double, le travail est <b>élevé au carré</b> : il explose. C’est la famille <b>2ⁿ</b>.</p>
+<h3>Les familles réunies</h3>
+<div class="tw"><table class="tbl">
+  <tr><th>Famille</th><th>Se note</th><th>Si n double…</th><th>Exemple d’algorithme</th></tr>
+  <tr><td><b>constante</b></td><td class="mono">1</td><td>le travail ne change pas</td><td>lire une case d’une liste ou d’un dictionnaire</td></tr>
+  <tr><td><b>logarithmique</b></td><td class="mono">log&nbsp;n</td><td>une seule opération de plus</td><td>la recherche dichotomique</td></tr>
+  <tr><td><b>linéaire</b></td><td class="mono">n</td><td>le travail double</td><td>parcourir une liste, chercher dans une liste non triée</td></tr>
+  <tr><td><b>quadratique</b></td><td class="mono">n²</td><td>le travail est multiplié par 4</td><td>deux boucles imbriquées, toutes les paires</td></tr>
+  <tr><td><b>exponentielle</b></td><td class="mono">2ⁿ</td><td>le travail explose</td><td>tous les sous-ensembles (tous les menus)</td></tr>
+</table></div>
+<p>Il existe d’autres familles (par exemple <span class="mono">n log n</span>, entre n et n², pour les bons tris, ou <span class="mono">n³</span> pour trois boucles imbriquées), qu’on rencontrera plus tard.</p>
+<h3>Et en vrai, cela fait combien de temps ?</h3>
+<p>Supposons un ordinateur ordinaire, qui fait environ <b>100 millions d’opérations par seconde</b>.</p>
+<div class="tw"><table class="tbl">
+  <tr><th class="num">Taille n</th><th>Famille n</th><th>Famille n²</th><th>Famille 2ⁿ</th></tr>
+  <tr><td class="num">10</td><td class="t-ok">instantané</td><td class="t-ok">instantané</td><td class="t-ok">10 µs</td></tr>
+  <tr><td class="num">50</td><td class="t-ok">instantané</td><td class="t-ok">25 µs</td><td class="t-warn">130 jours</td></tr>
+  <tr><td class="num">100</td><td class="t-ok">1 µs</td><td class="t-ok">100 µs</td><td class="t-bad">4 × 10¹⁴ ans</td></tr>
+  <tr><td class="num">1 000</td><td class="t-ok">10 µs</td><td class="t-ok">10 ms</td><td class="t-bad">inimaginable</td></tr>
+  <tr><td class="num">1 000 000</td><td class="t-ok">10 ms</td><td class="t-warn">environ 3 heures</td><td class="t-bad">impossible</td></tr>
+</table></div>
+<p>Pour la famille <b>log n</b>, c’est encore mieux : un million de cases se fouillent en <b>20 étapes</b>.</p>
+<div class="keep">Un algorithme <b>exponentiel</b> devient inutilisable dès n = 100, même sur le meilleur ordinateur. Le choix de l’<b>algorithme</b> compte plus que la machine.</div>
+
+<h2 id="notation"><span class="n">4</span>Écrire la complexité : O, Ω, Θ</h2>
+<h3>Pourquoi simplifier ?</h3>
+<p>Prenons <span class="mono">T(n) = 2n² + 50n + 1 000</span>. Quelle est la part de chaque terme dans le total ?</p>
+<table class="tbl">
+  <tr><th class="num">n</th><th class="num">2n²</th><th class="num">50n</th><th class="num">1 000</th></tr>
+  <tr><td class="num">10</td><td class="num">200<br>12 %</td><td class="num">500<br>29 %</td><td class="num">1 000<br><b>59 %</b></td></tr>
+  <tr><td class="num">100</td><td class="num">20 000<br><b>77 %</b></td><td class="num">5 000<br>19 %</td><td class="num">1 000<br>4 %</td></tr>
+  <tr><td class="num">1 000</td><td class="num">2 000 000<br><b>97,5 %</b></td><td class="num">50 000<br>2,4 %</td><td class="num">1 000<br>0,05 %</td></tr>
+  <tr><td class="num">10 000</td><td class="num">200 000 000<br><b>99,75 %</b></td><td class="num">500 000<br>0,25 %</td><td class="num">1 000<br>0,0005 %</td></tr>
+</table>
+<p>À n = 10, c’est la <b>constante</b> 1 000 qui domine (59 %). À n = 100, c’est <b>2n²</b> qui prend le dessus (77 %). À n = 1 000 et au-delà, 2n² écrase tout le reste. À petite taille, les constantes comptent. À grande taille, <b>un seul terme gagne</b> : les autres deviennent invisibles.</p>
+<h3>Deux gestes pour simplifier</h3>
+<ol>
+  <li><b>Garder le terme dominant</b> (celui de la famille la plus grande) et jeter les autres.</li>
+  <li><b>Effacer le nombre qui le multiplie</b> (la constante).</li>
+</ol>
+<table class="tbl">
+  <tr><th>T(n)</th><th>Terme dominant</th><th>On écrit</th></tr>
+  <tr><td class="mono">3n + 3</td><td>3n</td><td class="on">O(n)</td></tr>
+  <tr><td class="mono">3n² + 2n + 3</td><td>3n²</td><td class="on">O(n²)</td></tr>
+  <tr><td class="mono">7</td><td>7</td><td class="on">O(1)</td></tr>
+  <tr><td class="mono">2ⁿ + n²</td><td>2ⁿ</td><td class="on">O(2ⁿ)</td></tr>
+</table>
+<h3>Trois façons d’encadrer une croissance</h3>
+<p>Image : le temps d’un trajet. « Au plus 1 heure » (un plafond), « au moins 20 minutes » (un plancher), « environ 40 minutes » (un couloir).</p>
+<div class="tw"><table class="tbl">
+  <tr><th>Notation</th><th>Idée</th><th>Définition</th></tr>
+  <tr><td class="nw"><b>f&nbsp;=&nbsp;O(g)</b></td><td>Le <b>plafond</b> : « pas plus que… » ; une garantie, ce ne sera jamais pire.</td><td>il existe c &gt; 0 et n₀ tels que, pour tout n ≥ n₀, f(n) ≤ c · g(n)</td></tr>
+  <tr><td class="nw"><b>f&nbsp;=&nbsp;Ω(g)</b></td><td>Le <b>plancher</b> : « au moins… » ; ce ne sera jamais mieux.</td><td>il existe c &gt; 0 et n₀ tels que, pour tout n ≥ n₀, f(n) ≥ c · g(n)</td></tr>
+  <tr><td class="nw"><b>f&nbsp;=&nbsp;Θ(g)</b></td><td>Le <b>couloir</b> : « exactement de l’ordre de… » ; la description la plus précise.</td><td>f = O(g) et f = Ω(g)</td></tr>
+</table></div>
+<h3>La définition de O, phrase par phrase</h3>
+<p><span class="on">f(n) = O(g(n))</span> veut dire : <b>il existe c &gt; 0 et n₀ tels que, pour tout n ≥ n₀, f(n) ≤ c · g(n)</b>.</p>
+<ul>
+<li><b>c</b> : une constante <b>à votre choix</b>, le facteur qu’on accepte d’ignorer.</li>
+<li><b>n₀</b> : un <b>seuil</b>. Avant lui, tout est permis. Après lui, la règle est toujours vraie.</li>
+<li><b>f(n) ≤ c · g(n)</b> : la courbe de f reste <b>sous</b> celle de g multipliée par c : g est un plafond.</li>
+</ul>
+<h3>Un exemple à la main : f(n) = 3n² + 5n + 2</h3>
+<p>Peut-on dire que ce coût est « de l’ordre de n² » ? On cherche un plafond de la forme <span class="mono">c · n²</span>. Essayons <span class="mono">c = 4</span>.</p>
+<table class="tbl">
+  <tr><th class="num">n</th><th class="num">f(n)</th><th class="num">4n²</th><th>f(n) ≤ 4n² ?</th></tr>
+  <tr><td class="num">1</td><td class="num">10</td><td class="num">4</td><td class="t-bad">non</td></tr>
+  <tr><td class="num">2</td><td class="num">24</td><td class="num">16</td><td class="t-bad">non</td></tr>
+  <tr><td class="num">3</td><td class="num">44</td><td class="num">36</td><td class="t-bad">non</td></tr>
+  <tr><td class="num">4</td><td class="num">70</td><td class="num">64</td><td class="t-bad">non</td></tr>
+  <tr><td class="num">5</td><td class="num">102</td><td class="num">100</td><td class="t-bad">non</td></tr>
+  <tr><td class="num">6</td><td class="num">140</td><td class="num">144</td><td class="t-ok">oui</td></tr>
+  <tr><td class="num">7</td><td class="num">184</td><td class="num">196</td><td class="t-ok">oui</td></tr>
+  <tr><td class="num">8</td><td class="num">234</td><td class="num">256</td><td class="t-ok">oui</td></tr>
+</table>
+<p>Pour n de 1 à 5, f dépasse 4n² : le plafond n’est pas encore valable (à n = 5, on échoue de très peu : 102 contre 100). <b>À partir de n = 6</b>, f reste sous 4n², et cela ne change plus : l’écart <span class="mono">4n² − f(n) = n² − 5n − 2</span> ne fait que grandir. On a trouvé <b>c = 4</b> et <b>n₀ = 6</b> : <span class="on">f(n) = O(n²)</span>. Côté plancher, avec <b>c = 3</b>, <span class="mono">f(n) ≥ 3n²</span> pour tout n (car f(n) − 3n² = 5n + 2 est positif) : <span class="on">f(n) = Ω(n²)</span>. Conclusion : <span class="on">f(n) = Θ(n²)</span>.</p>
+<div class="callout">Plus la constante c est généreuse, plus le seuil n₀ arrive tôt. Pour c = 3 le plafond ne marche jamais (il manque 5n + 2) ; pour c = 4, n₀ = 6 ; pour c = 10, n₀ est encore plus petit.</div>
+<h3>Trois pièges</h3>
+<ul>
+<li><b>Le signe « = » n’est pas une égalité.</b> On écrit <span class="on">n = O(n²)</span> : c’est vrai, mais n n’est pas égal à n² : c’est une <b>borne</b>.</li>
+<li><b>O n’est pas un temps exact.</b> Un algorithme linéaire est aussi O(n²) : c’est vrai mais peu informatif. Préférez Θ quand vous le pouvez. Et <span class="on">O(n)</span> ne veut pas dire « n secondes » : deux programmes en O(n) peuvent différer d’un facteur 10 en temps réel.</li>
+<li><b>Les petites tailles.</b> Pour n = 10, un algorithme en n² peut battre un algorithme en n log n. La notation décrit le comportement <b>à grande échelle</b>.</li>
+</ul>
+
+<h2 id="cas"><span class="n">5</span>Meilleur, moyen et pire cas</h2>
+<p>Pour une même taille <span class="mono">n</span>, le coût peut varier selon les données. L’image : une rangée de tiroirs, on ouvre les tiroirs un par un jusqu’à trouver la clé.</p>
+<pre class="code" data-lang="python">def chercher(villes, nom):
+    for ville in villes:
+        if ville == nom:
+            return True        # trouvée : on s'arrête
+    return False               # tout lu, pas trouvée</pre>
+<p>Pour une liste de <b>n = 8</b> villes :</p>
+<div class="tw"><table class="tbl">
+  <tr><th>Cas</th><th>Situation</th><th class="num">Comparaisons (n = 8)</th><th class="num">En fonction de n</th></tr>
+  <tr><td><b>Meilleur</b></td><td>la ville est la première de la liste</td><td class="num">1</td><td class="num">1</td></tr>
+  <tr><td><b>Moyen</b></td><td>la ville est équiprobablement n’importe où</td><td class="num">4,5</td><td class="num">(n + 1) ÷ 2</td></tr>
+  <tr><td><b>Pire</b></td><td>la ville est la dernière, ou absente</td><td class="num">8</td><td class="num">n</td></tr>
+</table></div>
+<div class="keep">Par défaut, on annonce le <b>pire cas</b> : c’est une <b>garantie</b>, valable pour toutes les entrées (« jamais pire que ça »). Le cas moyen exige une hypothèse sur la façon dont les données sont réparties. Ici : <b>O(n)</b>.</div>
+
+<h2 id="boucles"><span class="n">6</span>Analyser du code : quatre règles</h2>
+<table class="tbl">
+  <tr><th>Règle</th><th>Ce qu’on voit</th><th>Coût</th></tr>
+  <tr><td><b>1</b> · séquence</td><td>des instructions l’une après l’autre (ou deux boucles à la suite)</td><td>on <b>additionne</b> ; le plus grand domine : n² + n reste <b>O(n²)</b></td></tr>
+  <tr><td><b>2</b> · une boucle</td><td><span class="mono">for</span> qui répète un corps de coût c sur n éléments</td><td>nombre de tours × coût du corps : n × c, soit <b>O(n)</b> si c est constant</td></tr>
+  <tr><td><b>3</b> · imbrication</td><td>un <span class="mono">for</span> dans un <span class="mono">for</span></td><td>on <b>multiplie</b> les nombres de tours : n × n, soit <b>O(n²)</b></td></tr>
+  <tr><td><b>4</b> · condition</td><td><span class="mono">if … else …</span> : deux branches possibles</td><td>au pire, le <b>maximum</b> des deux : max(n, n²) = <b>O(n²)</b></td></tr>
+</table>
+<h3>Du programme au nombre d’exécutions</h3>
+<pre class="code" data-lang="python">def toutes_les_paires(villes):
+    compteur = 0                    # 1 fois
+    for a in villes:                # n + 1 fois
+        for b in villes:            # n × (n + 1) fois
+            compteur = compteur + 1 # n × n fois
+    return compteur                 # 1 fois</pre>
+<p>Le corps de la boucle intérieure est exécuté <b>n × n = n²</b> fois. Avec les coûts : <span class="mono">T(n) = 1 + (n + 1) + n(n + 1) + 2n² + 1 = 3n² + 2n + 3</span>. Le terme dominant est <span class="mono">3n²</span> : <b>O(n²)</b>. Avec 1 000 villes : de l’ordre d’un million de tours. Avec 100 000 villes : <b>dix milliards</b>. (Vérification : T(1000) = 3 002 003 et T(2000) = 12 004 003, rapport ≈ 4.)</p>
+<h3>Quatre exemples à lire</h3>
+<pre class="code" data-lang="python"># (a) deux boucles à la suite : 2n, O(n)
+for ville in villes:
+    print(ville)
+for ville in villes:
+    print(ville)
+
+# (b) boucle intérieure fixe : 3n tours, O(n)
+for ville in villes:
+    for essai in [1, 2, 3]:
+        print(ville, essai)
+
+# (c) autre liste de taille k : n × k tours
+for ville in villes:
+    for interdite in interdites:
+        if ville == interdite:
+            print("interdite")
+
+# (d) une condition : on garde le pire des deux branches
+if len(villes) &gt; 100:
+    for ville in villes:             # branche en n...
+        for autre in villes:         # n × n : O(n²)
+            print(ville, autre)
+else:
+    print("petit réseau")             # branche en 1</pre>
+<div class="exemple"><b>Où est la boucle cachée ?</b>Certaines opérations en cachent une : <span class="mono">liste.insert(0, valeur)</span> doit <b>décaler tous les éléments</b> pour faire de la place (coût n), alors que <span class="mono">liste.append(valeur)</span> ajoute au bout sans rien décaler (coût 1). <span class="mono">x in liste</span> relit <b>toute la liste</b> au pire (coût n), alors que <span class="mono">len(liste)</span> et <span class="mono">liste[i]</span> coûtent 1. Ce sont des « boucles invisibles » : on les repère en se demandant ce que Python doit faire <b>vraiment</b>.</div>
+
+<h2 id="graphe"><span class="n">7</span>La complexité appliquée au réseau</h2>
+<p>On note <b><span class="mono">n</span> le nombre de villes</b> (sommets) et <b><span class="mono">m</span> le nombre de routes</b> (arêtes).</p>
+<h3>Compter nos fonctions de la séance 2</h3>
+<pre class="code" data-lang="python">def degre(graphe, ville):
+    return len(graphe[ville])
+
+def nombre_routes(graphe):
+    total = 0
+    for ville in graphe:
+        total = total + degre(graphe, ville)
+    return total // 2</pre>
+<p>Le contenu de <span class="mono">degre</span> coûte <b>3</b> (lire <span class="mono">graphe[ville]</span> : 1, <span class="mono">len</span> : 1, <span class="mono">return</span> : 1), toujours, quel que soit le nombre de voisins : <b>O(1)</b>. Pour <span class="mono">nombre_routes</span> :</p>
+<div class="tw"><table class="tbl">
+  <tr><th>Ligne</th><th class="num">Coût</th><th class="num">Exécutions</th><th class="num">Total</th></tr>
+  <tr><td class="mono">total = 0</td><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr>
+  <tr><td class="mono">for ville in graphe:</td><td class="num">1</td><td class="num">n + 1</td><td class="num">n + 1</td></tr>
+  <tr><td class="mono">total = total + degre(…)</td><td class="num">5</td><td class="num">n</td><td class="num">5n</td></tr>
+  <tr><td class="mono">return total // 2</td><td class="num">2</td><td class="num">1</td><td class="num">2</td></tr>
+  <tr class="me"><td colspan="3">T(n) = 1 + (n + 1) + 5n + 2</td><td class="num"><b>6n + 4</b></td></tr>
+</table></div>
+<p>Le coût <b>5</b> de la ligne centrale se décompose en : contenu de <span class="mono">degre</span> 3 + addition 1 + rangement 1. Le coût <b>2</b> de la dernière ligne : division 1 + <span class="mono">return</span> 1. Pour notre réseau de 6 villes : <b>40</b> opérations. Pour 1 000 villes : 6 004 ; pour 2 000 : 12 004 (rapport ≈ 2). Le terme dominant est <span class="mono">6n</span> : <span class="on">O(n)</span>, famille linéaire. <b>Un seul parcours</b> des villes, et <span class="mono">degre</span> est en temps constant.</p>
+<h3>Deux listes, ou la liste d’adjacence ?</h3>
+<table class="tbl">
+  <tr><th>Question</th><th>Deux listes (villes, routes)</th><th>Liste d’adjacence</th></tr>
+  <tr><td>Qui sont les voisins de Rabat ?</td><td>on relit <b>toutes les routes</b> : <b>O(m)</b></td><td>on lit <span class="mono">graphe["Rabat"]</span> : <b>O(degré de Rabat)</b>, à peine plus qu’un coup d’œil</td></tr>
+  <tr><td>Combien Rabat a-t-elle de routes ?</td><td>idem : O(m)</td><td><span class="mono">len(graphe["Rabat"])</span> : <b>O(1)</b></td></tr>
+</table>
+<p>C’est <b>la raison d’être</b> de la liste d’adjacence : la réponse à « qui sont les voisins ? » est déjà rangée à côté de la ville. Avec 10 000 routes, les deux listes demandent 10 000 lectures pour une seule question. Dans le TP, vous le <b>mesurez</b> : les expériences 3a et 3b.</p>
+<h3>Parcourir tout le graphe</h3>
+<pre class="code" data-lang="python">for ville in graphe:                      # n villes
+    for voisin in graphe[ville]:          # ses voisins
+        print(ville, voisin["ville"])</pre>
+<p>Naïvement, on pourrait croire <b>O(n²)</b> (deux boucles). Mais la boucle intérieure ne fait pas n tours : elle en fait <b>autant que la ville a de voisins</b>. Au total : la <b>somme des degrés</b>, soit <b>2m</b> (chaque route est comptée deux fois, une fois par extrémité). Le total est donc de l’ordre de <b>n + m</b> : on visite chaque ville une fois et chaque route deux fois. Les boucles imbriquées ne coûtent pas toujours n × n : <b>il faut regarder ce que fait vraiment la boucle intérieure</b>.</p>
+<div class="callout">Notre réseau de six villes n’a que 7 routes : tout est instantané. Mais avec <b>un million de villes</b> et des millions de routes, la différence entre <b>O(n + m)</b> et <b>O(n²)</b> est celle entre <b>quelques dizaines de millisecondes</b> et <b>près de trois heures</b>.</div>
+<h3>Chercher dans une liste triée : un par un, ou par dichotomie</h3>
+<pre class="code" data-lang="python">def chercher_un_par_un(liste, x):
+    for valeur in liste:
+        if valeur == x:
+            return True
+    return False
+
+from bisect import bisect_left
+
+def chercher_par_dichotomie(liste, x):
+    position = bisect_left(liste, x)      # la dichotomie, toute faite
+    return position &lt; len(liste) and liste[position] == x</pre>
+<p>Pour la <b>dernière</b> valeur d’une liste de n valeurs, la première fonction fait les <b>n</b> comparaisons (le pire cas) : <span class="on">O(n)</span>. La seconde coupe la liste en deux à chaque étape, environ <b>log n</b> comparaisons : <span class="on">O(log n)</span>. <b>Condition</b> : la liste doit être <b>triée</b>, sinon le milieu ne dit pas de quel côté chercher. <span class="mono">bisect_left</span> est la dichotomie fournie avec Python (elle trouve où la valeur se range dans la liste triée).</p>
+<h3>Les mesures du TP</h3>
+<p>Dans les graphes du script, il y a deux fois plus de routes que de villes (m = 2n) : doubler le nombre de villes double aussi le nombre de routes. Pour 3a et 3b, « on double » veut dire : on double le nombre de routes.</p>
+<table class="tbl">
+  <tr><th>Mesure</th><th>Ce qu’on mesure</th><th>On double…</th><th>Rapport attendu</th></tr>
+  <tr><td><b>1</b></td><td><span class="mono">nombre_routes</span> (une boucle)</td><td>les villes</td><td>≈ 2 : famille n</td></tr>
+  <tr><td><b>2</b></td><td>toutes les paires de villes (deux boucles)</td><td>les villes</td><td>≈ 4 : famille n²</td></tr>
+  <tr><td><b>3a</b></td><td>voisins en relisant toutes les routes</td><td>les routes</td><td>≈ 2 : famille m</td></tr>
+  <tr><td><b>3b</b></td><td>voisins avec la liste d’adjacence</td><td>les routes</td><td>≈ 1 : constante</td></tr>
+  <tr><td><b>4a</b></td><td>dernière valeur d’une liste triée, un par un</td><td>la liste</td><td>≈ 2 : famille n</td></tr>
+  <tr><td><b>4b</b></td><td>dernière valeur d’une liste triée, dichotomie</td><td>la liste</td><td>≈ 1 : log n</td></tr>
+</table>
+<p>Les rapports sont <b>approximatifs</b> (2,2 ou 1,8 veulent dire « environ 2 ») : un chronomètre est sensible aux autres programmes. Regardez la tendance.</p>
+
+<h2 id="exercices"><span class="n">8</span>Exercices corrigés</h2>
+<p>Cherchez seul(e) pendant quelques minutes, puis ouvrez la solution. Pour chaque exercice : <b>combien de fois</b> le corps de la boucle est-il exécuté, et <b>quelle famille</b> ?</p>
+<details><summary><b>Exercice 1</b> · deux boucles sur la même liste</summary><div>
+<pre class="code" data-lang="python">compteur = 0
+for a in villes:
+    for b in villes:
+        compteur = compteur + 1</pre>
+Le corps est exécuté <b>n × n</b> fois : <b>Θ(n²)</b>.</div></details>
+<details><summary><b>Exercice 2</b> · une boucle intérieure de taille fixe</summary><div>
+<pre class="code" data-lang="python">for ville in villes:
+    for essai in [1, 2, 3, 4, 5]:
+        print(ville, essai)</pre>
+La boucle intérieure fait toujours <b>5 tours</b>, quelle que soit n : <b>5 × n</b> tours, donc <b>Θ(n)</b>. 5 est une constante, on l’efface.</div></details>
+<details><summary><b>Exercice 3</b> · deux boucles à la suite</summary><div>
+<pre class="code" data-lang="python">for ville in villes:
+    print(ville)
+for ville in villes:
+    print(len(ville))</pre>
+On <b>additionne</b> : n + n = 2n, donc <b>Θ(n)</b>.</div></details>
+<details><summary><b>Exercice 4</b> · une liste d’interdites de taille k</summary><div>
+<pre class="code" data-lang="python">for ville in villes:
+    if ville in interdites:
+        print(ville)</pre>
+Le test <span class="mono">in</span> relit la liste <span class="mono">interdites</span> (k éléments) au pire : <b>n × k</b> comparaisons au pire. Si <span class="mono">interdites</span> est une petite liste fixe, <b>O(n)</b>. Si elle grandit avec n, c’est <b>O(n²)</b>.</div></details>
+<details><summary><b>Exercice 5</b> · parcourir tout le réseau</summary><div>
+<pre class="code" data-lang="python">for ville in graphe:
+    for voisin in graphe[ville]:
+        print(ville, voisin["ville"])</pre>
+La boucle intérieure fait autant de tours que la ville a de voisins. Total = somme des degrés = <b>2m</b>. On ajoute les n tours de la boucle extérieure : <b>Θ(n + m)</b>, et non n².</div></details>
+<details><summary><b>Exercice 6</b> · calculer T(n) exactement</summary><div>
+<pre class="code" data-lang="python">def moyenne(notes):
+    total = 0
+    for note in notes:
+        total = total + note
+    return total / len(notes)</pre>
+Lignes : <span class="mono">total = 0</span> : 1. <span class="mono">for</span> : n + 1. <span class="mono">total = total + note</span> : 2n. Dernière ligne : <span class="mono">len</span> 1 + division 1 + <span class="mono">return</span> 1 = 3. <b>T(n) = 1 + (n + 1) + 2n + 3 = 3n + 5</b>. Terme dominant 3n : <b>Θ(n)</b>.</div></details>
+<details><summary><b>Exercice 7</b> · meilleur et pire cas</summary><div>
+<pre class="code" data-lang="python">def tout_valide(notes):
+    for note in notes:
+        if note &lt; 10:
+            return False
+    return True</pre>
+<b>Meilleur cas</b> : la première note est inférieure à 10, on s’arrête au 1<sup>er</sup> tour : coût constant, <b>O(1)</b>. <b>Pire cas</b> : toutes les notes sont valides (ou seule la dernière ne l’est pas) : on fait les n tours, <b>O(n)</b>. On annonce le pire cas : <b>O(n)</b>.</div></details>
+<details><summary><b>Exercice 8</b> · le test du doublement</summary><div>
+Un programme met <b>2 secondes</b> pour n = 1 000. Combien de temps pour n = 2 000 s’il est de la famille <b>n</b> ? <b>n²</b> ? <b>2ⁿ</b> ? <br>
+Famille n : <b>4 s</b> (le travail double). Famille n² : <b>8 s</b> (× 4). Famille 2ⁿ : le travail est <b>élevé au carré</b> : bien plus que l’âge de l’Univers.</div></details>
+<details><summary><b>Exercice 9</b> · trouver un plafond</summary><div>
+Montrez que <span class="mono">f(n) = 5n + 20</span> est <span class="on">O(n)</span>. Prenons <b>c = 6</b> : <span class="mono">5n + 20 ≤ 6n</span> équivaut à <span class="mono">20 ≤ n</span>. Donc c = 6 et <b>n₀ = 20</b> conviennent : pour tout n ≥ 20, f(n) ≤ 6n. Avec c = 25, le seuil serait n₀ = 1 (5n + 20 ≤ 25n dès que n ≥ 1) : plus la constante est généreuse, plus le seuil arrive tôt.</div></details>
+
+<h2 id="memo"><span class="n">9</span>Aide-mémoire de la complexité</h2>
+<div class="keep">On mesure un algorithme par son <b>nombre d’opérations T(n)</b>, pas par des secondes. Seule la <b>croissance</b> compte : on garde le <b>terme dominant</b> et on oublie les constantes. O est un <b>plafond</b>, Ω un <b>plancher</b>, Θ serre les deux. Par défaut, on annonce le <b>pire cas</b>.</div>
+<h3>Le modèle de coût</h3>
+<p>Coûtent 1 : une affectation, une comparaison, une opération arithmétique, la lecture d’une case ou d’un champ, un appel de <span class="mono">len</span>, un <span class="mono">return</span>. La ligne <span class="mono">for x in liste:</span> est exécutée n + 1 fois. Les <span class="mono">def</span> et les données de départ ne sont pas comptés.</p>
+<h3>Les familles</h3>
+<div class="tw"><table class="tbl">
+  <tr><th>Si n double…</th><th>Famille</th><th>Exemple</th><th class="num">n = 1 000 000 (100 millions d’opérations par seconde)</th></tr>
+  <tr><td>rien ne change</td><td><b>1</b></td><td>lire <span class="mono">notes[2]</span></td><td class="num t-ok">instantané</td></tr>
+  <tr><td>une opération de plus</td><td><b>log&nbsp;n</b></td><td>recherche dichotomique</td><td class="num t-ok">20 opérations</td></tr>
+  <tr><td>le travail double</td><td><b>n</b></td><td>parcourir une liste</td><td class="num t-ok">10 ms</td></tr>
+  <tr><td>le travail est × 4</td><td><b>n²</b></td><td>deux boucles imbriquées</td><td class="num t-warn">environ 3 heures</td></tr>
+  <tr><td>le travail explose</td><td><b>2ⁿ</b></td><td>tous les sous-ensembles</td><td class="num t-bad">impossible</td></tr>
+</table></div>
+<h3>Les quatre règles</h3>
+<table class="tbl">
+  <tr><th>Structure</th><th>Règle</th></tr>
+  <tr><td>instructions à la suite</td><td>on additionne, le plus grand domine</td></tr>
+  <tr><td>une boucle</td><td>tours × coût du corps</td></tr>
+  <tr><td>boucles imbriquées</td><td>on multiplie les nombres de tours (regarder ce que fait vraiment la boucle intérieure)</td></tr>
+  <tr><td>condition</td><td>au pire, le maximum des branches</td></tr>
+</table>
+<h3>Sur notre réseau</h3>
+<ul>
+<li>Voisins d’une ville : <b>O(m)</b> avec deux listes, <b>O(degré)</b> avec la liste d’adjacence.</li>
+<li>Parcourir tout le réseau : <b>O(n + m)</b> (chaque route est vue deux fois).</li>
+<li>Chercher une valeur dans une liste triée : <b>O(n)</b> un par un, <b>O(log n)</b> par dichotomie.</li>
+<li><span class="mono">x in liste</span> : O(n) ; <span class="mono">liste[i]</span> et <span class="mono">len(liste)</span> : O(1) ; <span class="mono">liste.insert(0, v)</span> : O(n) ; <span class="mono">liste.append(v)</span> : O(1).</li>
+</ul>
+
+<h2 id="depannage"><span class="n">10</span>Dépannage</h2>
+<details><summary>Mon T(n) ne tombe pas juste</summary><div>Les erreurs classiques : oublier le <b>+ 1</b> de la ligne <span class="mono">for</span> (n + 1 passages, pas n), compter <b>1</b> au lieu de <b>2</b> pour <span class="mono">total = total + note</span> (addition + rangement), oublier le coût de <span class="mono">return</span>. Refaites le tableau « coût × exécutions » ligne par ligne, puis vérifiez avec n = 3.</div></details>
+<details><summary>Je ne sais pas si c’est O(n) ou O(n²)</summary><div>Pour chaque boucle, demandez-vous <b>combien de tours elle fait</b> (n ? une constante ? le nombre de voisins ?). Deux boucles <b>imbriquées</b> : on multiplie ; <b>à la suite</b> : on additionne. Puis faites le <b>test du doublement</b> : doublez n dans votre tête, le travail double (n) ou est multiplié par 4 (n²) ?</div></details>
+<details><summary><span class="mono">python</span> n’est pas reconnu, ou « can't open file »</summary><div>Essayez <span class="mono">py mesure.py</span> (Windows) ou <span class="mono">python3 mesure.py</span> (Mac, Linux), et vérifiez que le terminal est dans le dossier où se trouve <span class="mono">mesure.py</span> (commande <span class="mono">cd</span>).</div></details>
+<details><summary>Mes rapports de <span class="mono">mesure.py</span> ne valent pas exactement 2 ou 4</summary><div>C’est normal : le chronomètre est sensible aux autres programmes. Lisez la tendance sur les dernières lignes : autour de 2, famille n ; autour de 4, famille n² ; autour de 1, constante (ou presque : log n). Pour 3b et 4b, les temps sont minuscules et les rapports sautent un peu.</div></details>
+<details><summary>Le script est très long</summary><div>Fermez les autres programmes gourmands et relancez. L’expérience 2 est la plus longue : elle grandit avec n², c’est justement ce qu’elle démontre. <b>Ctrl + C</b> arrête le script.</div></details>
+
+<h2 id="revision"><span class="n">11</span>Questions de révision</h2>
+<p>Essayez de répondre <b>à voix haute</b> avant d’ouvrir la réponse. Ce sont ce genre de questions qui seront posées à l’oral au début de la séance suivante.</p>
+<details><summary>Pourquoi compte-t-on des opérations et non des secondes ?</summary><div>Les secondes dépendent de l’ordinateur, du langage et des autres programmes ; le nombre d’opérations est le même partout. Ce qui nous intéresse est <b>comment le travail grandit</b> quand la taille grandit.</div></details>
+<details><summary>Quel est le coût de <span class="mono">somme(notes)</span> pour n notes ? Comment l’avez-vous construit ?</summary><div><b>T(n) = 3n + 3</b> : <span class="mono">total = 0</span> coûte 1 ; la ligne <span class="mono">for</span> est exécutée n + 1 fois ; <span class="mono">total = total + note</span> coûte 2 (addition + rangement) et s’exécute n fois ; <span class="mono">return</span> coûte 1. On somme : 1 + (n + 1) + 2n + 1.</div></details>
+<details><summary>Pourquoi n + 1 passages sur la ligne <span class="mono">for</span> ?</summary><div>n tours qui prennent un élément, plus un dernier constat « il n’y a plus d’élément » qui arrête la boucle.</div></details>
+<details><summary>Qu’est-ce que le test du doublement ?</summary><div>On double la taille n et on regarde ce que devient le travail : × 2 → famille n ; × 4 → famille n² ; inchangé → constante ; une opération de plus → log n.</div></details>
+<details><summary>Citez un exemple (exécuté) pour chaque famille : 1, log n, n, n², 2ⁿ.</summary><div>1 : lire <span class="mono">notes[2]</span> (la case est trouvée directement). log n : chercher dans un dictionnaire papier en coupant en deux. n : parcourir une liste. n² : deux boucles imbriquées (toutes les paires). 2ⁿ : lister tous les menus possibles (chaque plat pris ou non).</div></details>
+<details><summary>Que veut dire f(n) = O(n²) ? Comment le démontrer pour f(n) = 3n² + 5n + 2 ?</summary><div>Il existe c et n₀ tels que, pour tout n ≥ n₀, f(n) ≤ c · n². Avec c = 4 : 4n² − f(n) = n² − 5n − 2 est positif dès n = 6. Donc c = 4, n₀ = 6.</div></details>
+<details><summary>Simplifiez <span class="mono">T(n) = 5n² + 20n + 100</span> en notation O.</summary><div><b>O(n²)</b> : on garde le terme qui grandit le plus vite (5n²), puis on efface le nombre qui le multiplie (5).</div></details>
+<details><summary>Meilleur, moyen, pire cas de la recherche d’une ville dans une liste de n villes ?</summary><div>Meilleur : 1 comparaison (la ville est la première). Moyen : environ (n + 1) ÷ 2. Pire : n (dernière ou absente). On annonce le pire cas : O(n).</div></details>
+<details><summary>Combien de tours fait la boucle intérieure de deux <span class="mono">for</span> imbriqués ? Est-ce toujours n × n ?</summary><div>Si les deux boucles font n tours : n × n = n² au total. Mais la boucle intérieure ne fait pas toujours n tours : dans <span class="mono">for voisin in graphe[ville]</span>, elle en fait autant que la ville a de voisins ; au total 2m (la somme des degrés), donc O(n + m).</div></details>
+<details><summary>Pourquoi la liste d’adjacence est-elle plus efficace que deux listes (villes, routes) pour trouver les voisins ?</summary><div>Avec deux listes, il faut relire toutes les routes : O(m). Avec la liste d’adjacence, les voisins de la ville sont déjà rangés dans <span class="mono">graphe[ville]</span> : on les lit directement.</div></details>
+<details><summary>Pourquoi la dichotomie est-elle plus rapide que la recherche un par un ? Que faut-il pour l’utiliser ?</summary><div>Elle coupe la liste en deux à chaque comparaison : environ log n comparaisons au lieu de n. Il faut que la liste soit <b>triée</b>.</div></details>
+
+<h2 id="glossaire"><span class="n">12</span>Glossaire</h2>
+<table class="tbl">
+  <tr><th>Mot</th><th>Sens</th></tr>
+  <tr><td><b>Algorithme</b></td><td>Une suite finie d’instructions précises qui transforme des données d’entrée en un résultat.</td></tr>
+  <tr><td><b>Complexité</b></td><td>La façon dont le travail d’un algorithme grandit quand la taille du problème grandit.</td></tr>
+  <tr><td><b>T(n)</b></td><td>Le nombre d’opérations d’un programme pour un problème de taille n.</td></tr>
+  <tr><td><b>Modèle de coût</b></td><td>La règle de comptage : tout ce qui est simple coûte 1.</td></tr>
+  <tr><td><b>Test du doublement</b></td><td>Doubler n et regarder de combien le travail est multiplié.</td></tr>
+  <tr><td><b>Famille de croissance</b></td><td>La façon dont T(n) grandit : constante (1), logarithmique (log n), linéaire (n), quadratique (n²), exponentielle (2ⁿ).</td></tr>
+  <tr><td><b>Logarithme</b></td><td>Le nombre de fois qu’on peut couper n en deux avant d’arriver à 1 (log<sub>2</sub> n).</td></tr>
+  <tr><td><b>Terme dominant</b></td><td>Le terme de T(n) qui grandit le plus vite : à grande taille, il fait presque tout le total.</td></tr>
+  <tr><td><b>O, Ω, Θ</b></td><td>Plafond (« pas plus que »), plancher (« au moins ») et couloir (« exactement de l’ordre de ») d’une croissance.</td></tr>
+  <tr><td><b>O(…)</b></td><td>« De l’ordre de » : la famille de croissance, sans les détails.</td></tr>
+  <tr><td><b>Dichotomie</b></td><td>Couper en deux à chaque étape : coût log n. Elle exige une liste triée.</td></tr>
+  <tr><td><b>Pire cas</b></td><td>Les données qui coûtent le plus cher pour une taille n donnée. C’est le cas qu’on annonce par défaut.</td></tr>
+  <tr><td><b>n, m</b></td><td>Dans un réseau : n est le nombre de villes (sommets), m le nombre de routes (arêtes).</td></tr>
+</table>
+
+</article>
+</div>
+<script src="../assets/doc.js"></script>
+</body>
+</html>

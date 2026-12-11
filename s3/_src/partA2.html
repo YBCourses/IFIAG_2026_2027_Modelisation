@@ -1,0 +1,720 @@
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">3</div>
+  <div class="eyebrow">Chapitre 3</div>
+  <h2>Les familles de croissance</h2>
+  <div class="q">Quand la taille du problème <b>double</b>, que devient le travail ?</div>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Les familles de croissance">
+  <h2 class="title">Comparer des programmes : on double n</h2>
+  <div class="cyx-prob">Pour comparer des programmes, on pose <b>toujours la même question</b>.</div>
+  <div class="nrows t-python" style="margin-top:14px">
+    <div class="nrow step" data-g="1"><div class="nc">n</div><div class="eq">=</div><div class="nf">La <b>taille du problème</b> : nombre de pages, d’élèves, de villes…</div></div>
+    <div class="nrow step" data-g="2"><div class="nc">travail</div><div class="eq">=</div><div class="nf">Le <b>nombre d’opérations</b> du programme, comptées comme au chapitre 2.</div></div>
+    <div class="nrow step" data-g="3"><div class="nc">n → 2n</div><div class="eq">?</div><div class="nf">La question : <b>si on double n, que devient le travail ?</b></div></div>
+  </div>
+  <div class="callout step" data-g="4">La réponse change selon le programme. On regarde <b>cinq exemples</b>, chacun <b>exécuté pas à pas</b> : on verra <b>d’où vient</b> chaque réponse, et c’est seulement ensuite qu’on donnera un nom à chaque famille.</div>
+  <aside class="notes">On ne montre pas encore les familles : on pose seulement la question qui servira à toutes les comparer. Insistez sur le mot « travail » : c’est le nombre d’opérations comptées au chapitre 2, pas des secondes. Les diapositives suivantes déroulent chacune un exemple concret, avec son exécution, avant de donner le nom de la famille.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Les familles de croissance">
+  <h2 class="title">Le test du doublement : mode d’emploi</h2>
+  <div class="cyx-prob">Notre somme du chapitre 2 : <b class="mono">T(n) = 3n + 3</b> opérations. Appliquons le test.</div>
+  <div class="cyx-three">
+    <div class="cyx-st step" data-g="1"><b class="num">1</b><div><b>Mesurer</b> le travail pour une taille n.</div><div class="cyx-eq">n = 1 000 → T = <b>3 003</b></div></div>
+    <div class="cyx-st step" data-g="2"><b class="num">2</b><div><b>Doubler</b> n et mesurer de nouveau.</div><div class="cyx-eq">n = 2 000 → T = <b>6 003</b></div></div>
+    <div class="cyx-st step" data-g="3"><b class="num">3</b><div><b>Diviser</b> le second travail par le premier.</div><div class="cyx-eq">6 003 ÷ 3 003 ≈ <b>2,0</b></div></div>
+  </div>
+  <div class="keep step" data-g="4">Ce <b>rapport</b> est la signature du programme. Dans chacune des cinq familles qui suivent, il a <b>une valeur caractéristique</b>.</div>
+  <aside class="notes">Le test du doublement en trois temps : on mesure, on double, on divise. Reprenez la somme du chapitre 2 (T(n) = 3n + 3 avec le modèle de coût) : pour n = 1 000, 3 003 opérations ; pour n = 2 000, 6 003 ; rapport 2,0 (2,0003 exactement). Le rapport est la signature : 2 veut dire que le travail double, c’est ce qu’on appellera la famille linéaire. Annoncez que les cinq diapositives suivantes donnent cinq signatures différentes. Le même test servira en TP avec un chronomètre.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Les familles de croissance">
+  <h2 class="title">Premier exemple : lire une case</h2>
+  <div class="split even" style="align-items:start">
+    <div class="col" style="gap:18px">
+      <div class="def" data-t="L’exemple" style="font-size:32px">Ouvrir un livre <b>directement à la page 57</b>.</div>
+      <div class="cyx-code" style="font-size:30px">notes = [<span class="y">14</span>, <span class="y">16</span>, <span class="y">12</span>, <span class="y">18</span>]
+print(notes[<span class="y">2</span>])</div>
+      <table class="tbl step" data-g="1" style="font-size:28px">
+        <tr><th>Étape</th><th>Ce que fait Python</th><th>Affiche</th></tr>
+        <tr><td>1</td><td>aller à la case n° 2 et la lire</td><td class="mono">12</td></tr>
+      </table>
+      <div class="callout step" data-g="2"><b>1 seule opération</b> pour lire une case. Avec 4 cases, <b>comme avec 4 000</b>.</div>
+    </div>
+    <div class="col" style="gap:18px">
+      <div class="llrow cyx-narrow">
+        <div class="ll-cell"><div class="ll-box">14</div><div class="ll-idx">[0]</div></div>
+        <div class="ll-cell"><div class="ll-box">16</div><div class="ll-idx">[1]</div></div>
+        <div class="ll-cell hit"><div class="ll-box">12</div><div class="ll-idx">[2]</div></div>
+        <div class="ll-cell"><div class="ll-box">18</div><div class="ll-idx">[3]</div></div>
+      </div>
+      <div class="keep step" data-g="3"><b>D’où ça vient :</b> les cases d’une liste sont rangées <b>côte à côte</b> dans la mémoire. Python sait où commence la liste : il <b>saute</b> de 2 cases et lit. Il ne passe pas par les autres.</div>
+      <div class="keep step" data-g="4">Test du doublement : le rapport vaut <b>1</b>. Famille <b class="mono">1</b> · <b>constante</b> : si n double, le travail <b>ne change pas</b>.</div>
+    </div>
+  </div>
+  <aside class="notes">Même l’exemple le plus simple s’explique : une liste est rangée case après case, donc l’ordinateur calcule l’endroit de la case n° 2 et y va directement. Peu importe que la liste ait 4 ou 4 000 cases, c’est un seul geste. Appliquez le test : le travail vaut 1 pour n = 4, 1 pour n = 8 : rapport 1. C’est la famille « constante », notée 1.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Les familles de croissance">
+  <h2 class="title">Deuxième exemple : lire toute la liste</h2>
+  <div class="split even" style="align-items:start">
+    <div class="col" style="gap:18px">
+      <div class="def" data-t="L’exemple" style="font-size:32px">Lire un livre <b>page par page</b>, de la première à la dernière.</div>
+      <div class="cyx-code" style="font-size:30px">notes = [<span class="y">14</span>, <span class="y">16</span>, <span class="y">12</span>, <span class="y">18</span>]
+<span class="k">for</span> note <span class="k">in</span> notes:
+    print(note)</div>
+      <div class="keep step" data-g="3"><b>D’où ça vient :</b> la boucle fait <b>un tour par élément</b>. Autant d’éléments, autant de tours, autant d’affichages.</div>
+    </div>
+    <div class="col" style="gap:18px">
+      <table class="tbl step" data-g="1" style="font-size:30px">
+        <tr><th>Tour</th><th>note</th><th>Affiche</th></tr>
+        <tr><td>1</td><td class="mono">14</td><td class="mono">14</td></tr>
+        <tr><td>2</td><td class="mono">16</td><td class="mono">16</td></tr>
+        <tr><td>3</td><td class="mono">12</td><td class="mono">12</td></tr>
+        <tr><td>4</td><td class="mono">18</td><td class="mono">18</td></tr>
+      </table>
+      <div class="callout step" data-g="2">4 éléments : <b>4 tours</b>. Avec 8 éléments : <b>8 tours</b>.</div>
+      <div class="keep step" data-g="4">Test du doublement : le rapport vaut <b>2</b>. Famille <b class="mono">n</b> · <b>linéaire</b> : si n double, le travail <b>double</b>.</div>
+    </div>
+  </div>
+  <aside class="notes">On déroule la boucle tour par tour : une ligne du tableau par élément. Le nombre de tours est exactement le nombre d’éléments, donc quand la liste double, le travail double (rapport 2). C’est la famille linéaire, notée n. Rappelez que c’est la forme de notre somme du chapitre 2 (3n + 3).</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Les familles de croissance">
+  <h2 class="title">Troisième exemple : couper en deux</h2>
+  <div class="split even" style="align-items:start">
+    <div class="col" style="gap:18px">
+      <div class="def" data-t="L’exemple" style="font-size:32px">Chercher un mot dans un <b>dictionnaire papier</b> de 16 pages : on ouvre au milieu et on <b>garde la bonne moitié</b>.</div>
+      <table class="tbl step" data-g="1" style="font-size:29px">
+        <tr><th>Étape</th><th>Pages restantes</th><th>On fait</th></tr>
+        <tr><td>0</td><td class="mono">16</td><td>on ouvre au milieu</td></tr>
+        <tr><td>1</td><td class="mono">8</td><td>on garde une moitié</td></tr>
+        <tr><td>2</td><td class="mono">4</td><td>on garde une moitié</td></tr>
+        <tr><td>3</td><td class="mono">2</td><td>on garde une moitié</td></tr>
+        <tr><td>4</td><td class="mono">1</td><td class="t-ok">trouvé !</td></tr>
+      </table>
+    </div>
+    <div class="col" style="gap:18px">
+      <div class="keep step" data-g="2"><b>D’où ça vient :</b> combien de fois peut-on <b>couper 16 en deux</b> avant d’arriver à 1 ? <b>4 fois</b>, car 2 × 2 × 2 × 2 = 16.</div>
+      <table class="tbl step" data-g="3" style="font-size:30px">
+        <tr><th>Taille n</th><th>Coupes</th></tr>
+        <tr><td>16</td><td>4</td></tr>
+        <tr><td>1 000</td><td>10</td></tr>
+        <tr><td>1 000 000</td><td>20</td></tr>
+      </table>
+      <div class="keep step" data-g="4">Test du doublement : le travail <b>ne grandit que d’un pas</b>. Famille <b class="mono">log n</b> · <b>logarithmique</b>. C’est la <b>stratégie B</b> du jeu.</div>
+    </div>
+  </div>
+  <aside class="notes">On déroule les étapes sur 16 pages : à chaque étape, on jette la moitié. Le nombre d’étapes est le nombre de fois qu’on peut couper en deux : c’est ce qu’on appelle le logarithme en base 2. On ne demande pas la définition, juste l’idée : « combien de coupes ». Si n double, il y a une seule coupe de plus : 16 pages, 4 coupes ; 32 pages, 5 coupes. Pour un million de pages, seulement 20 coupes. Retrouvez la stratégie B du jeu du début (la recherche dichotomique). La démonstration suivante permet de faire varier n.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Les familles de croissance">
+  <h2 class="title">Démonstration : combien de coupes ?</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Comprendre le <b>logarithme</b> : combien de fois peut-on couper n en deux avant d’arriver à 1 ?</div>
+    <div class="panel"><span class="tag">Observer</span>Chaque barre est la taille qui reste après une coupe. Comptez les coupes jusqu’à 1.</div>
+    <div class="panel"><span class="tag">À essayer</span>Déplacez le curseur. Quand n double, combien de coupes de plus faut-il ?</div>
+  </div>
+  <div class="gate step"><div id="y-halv"></div></div>
+  <aside class="notes">Démonstration pas à pas, sans question. Partez de p = 4 (n = 16, 4 coupes) puis passez à p = 5 (n = 32) : une coupe de plus seulement. Allez jusqu’à p = 10 (n = 1 024) : 10 coupes. C’est pour cela que la recherche dichotomique est si rapide : 1 024 cases, 10 questions ; un million de cases, 20 questions.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Les familles de croissance">
+  <h2 class="title">Quatrième exemple : toutes les paires</h2>
+  <div class="split even" style="align-items:start">
+    <div class="col" style="gap:18px">
+      <div class="def" data-t="L’exemple" style="font-size:32px">Dans une salle, <b>chacun serre la main à chacun</b>.</div>
+      <div class="cyx-code" style="font-size:28px">eleves = [<span class="y">"Amina"</span>, <span class="y">"Karim"</span>, <span class="y">"Sara"</span>]
+<span class="k">for</span> a <span class="k">in</span> eleves:
+    <span class="k">for</span> b <span class="k">in</span> eleves:
+        print(a, b)</div>
+      <div class="keep step" data-g="2"><b>D’où ça vient :</b> la boucle extérieure fait <b>3 tours</b> ; à chaque tour, la boucle intérieure refait <b>3 tours</b>. Donc <b>3 × 3 = 9</b> affichages.</div>
+    </div>
+    <div class="col" style="gap:18px">
+      <table class="tbl step" data-g="1" style="font-size:24px">
+        <tr><th>Tour de a</th><th>Affichages de la boucle intérieure</th></tr>
+        <tr><td class="mono">Amina</td><td class="mono">Amina Amina · Amina Karim · Amina Sara</td></tr>
+        <tr><td class="mono">Karim</td><td class="mono">Karim Amina · Karim Karim · Karim Sara</td></tr>
+        <tr><td class="mono">Sara</td><td class="mono">Sara Amina · Sara Karim · Sara Sara</td></tr>
+      </table>
+      <div class="callout step" data-g="3">Avec <b>4 élèves</b> : 4 × 4 = <b>16</b>. Avec <b>8 élèves</b> : 8 × 8 = <b>64</b>.</div>
+      <div class="keep step" data-g="4">Test du doublement : le rapport vaut <b>4</b>. Famille <b class="mono">n²</b> · <b>quadratique</b> : si n double, le travail est <b>multiplié par 4</b>.</div>
+    </div>
+  </div>
+  <aside class="notes">On déroule les deux boucles : trois lignes dans le tableau (une par tour extérieur), chacune avec trois affichages. 3 fois 3 : neuf. Avec 4 élèves, 16 ; avec 8, 64 : doubler n multiplie par 4. C’est le motif des boucles imbriquées vu en séance 2. La démonstration suivante montre la même idée avec des poignées de main.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Les familles de croissance">
+  <h2 class="title">Démonstration : les poignées de main</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Voir pourquoi <b>n²</b> apparaît quand chaque personne est reliée à toutes les autres.</div>
+    <div class="panel"><span class="tag">Observer</span>Le nombre de traits (poignées de main) quand le nombre de personnes augmente.</div>
+    <div class="panel"><span class="tag">À essayer</span>Passez de 4 à 8 personnes : par combien le nombre de traits est-il à peu près multiplié ?</div>
+  </div>
+  <div class="gate step"><div id="y-hand"></div></div>
+  <aside class="notes">Optionnelle si le temps presse. Démonstration pas à pas, sans question. 4 personnes : 6 poignées ; 8 personnes : 28 poignées ; 12 personnes : 66. Chaque poignée relie deux personnes, donc on compte n × (n − 1) ÷ 2, soit environ n² ÷ 2 : la moitié de n², mais la famille est la même, car le coefficient 1/2 disparaît quand on écrit O(…). C’est exactement la structure d’un réseau où tout le monde est relié à tout le monde (un graphe complet).</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Les familles de croissance">
+  <h2 class="title">Cinquième exemple : tous les menus</h2>
+  <div class="split even" style="align-items:start">
+    <div class="col" style="gap:18px">
+      <div class="def" data-t="L’exemple" style="font-size:32px">Composer un <b>menu</b> : pour chaque plat, on le prend ou on ne le prend pas.</div>
+      <table class="tbl step" data-g="1" style="font-size:24px">
+        <tr><th>Menu</th><th>Soupe</th><th>Poulet</th><th>Gâteau</th></tr>
+        <tr><td>1</td><td>non</td><td>non</td><td>non</td></tr>
+        <tr><td>2</td><td>non</td><td>non</td><td>oui</td></tr>
+        <tr><td>3</td><td>non</td><td>oui</td><td>non</td></tr>
+        <tr><td>4</td><td>non</td><td>oui</td><td>oui</td></tr>
+        <tr><td>5</td><td>oui</td><td>non</td><td>non</td></tr>
+        <tr><td>6</td><td>oui</td><td>non</td><td>oui</td></tr>
+        <tr><td>7</td><td>oui</td><td>oui</td><td>non</td></tr>
+        <tr><td>8</td><td>oui</td><td>oui</td><td>oui</td></tr>
+      </table>
+    </div>
+    <div class="col" style="gap:18px">
+      <div class="keep step" data-g="2"><b>D’où ça vient :</b> chaque plat a <b>2 choix</b>. Pour 3 plats : 2 × 2 × 2 = <b>8 menus</b>. <b>Chaque plat ajouté double</b> le nombre de menus.</div>
+      <table class="tbl step" data-g="3" style="font-size:30px">
+        <tr><th>Plats n</th><th>Menus 2ⁿ</th></tr>
+        <tr><td>3</td><td>8</td></tr>
+        <tr><td>10</td><td>1 024</td></tr>
+        <tr><td>30</td><td>1 073 741 824</td></tr>
+        <tr><td>40</td><td class="t-bad">1 099 511 627 776</td></tr>
+      </table>
+      <div class="keep step" data-g="4">Test du doublement : le rapport <b>explose</b>. Famille <b class="mono">2ⁿ</b> · <b>exponentielle</b> : un seul plat de plus <b>double</b> le travail.</div>
+    </div>
+  </div>
+  <aside class="notes">Le tableau liste réellement les 8 menus possibles : chaque colonne est un choix oui ou non. On voit que chaque plat ajouté double la liste. À 40 plats, plus de mille milliards de menus : même un ordinateur très rapide n’y arrive pas. C’est la famille exponentielle, celle qu’on évite ; on parle de problèmes « difficiles ». Si n double, le nombre de menus est élevé au carré (8 plats : 256 menus ; 16 plats : 65 536).</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Les familles de croissance">
+  <h2 class="title">Démonstration : tous les menus</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Voir pourquoi le nombre de cas <b>double</b> à chaque plat ajouté : c’est 2ⁿ.</div>
+    <div class="panel"><span class="tag">Observer</span>La liste des menus à l’écran et leur nombre total.</div>
+    <div class="panel"><span class="tag">À essayer</span>Ajoutez un plat à la fois et comparez le nombre de menus avec le précédent.</div>
+  </div>
+  <div class="gate step"><div id="y-menu"></div></div>
+  <aside class="notes">Optionnelle si le temps presse. Démonstration pas à pas, sans question. 1 plat : 2 menus (rien ou le plat) ; 2 plats : 4 ; 3 plats : 8 ; 4 plats : 16 ; 5 plats : 32. Chaque plat ajouté double la liste : on recopie les menus précédents, avec et sans le nouveau plat. Faites prédire le nombre de menus avant d’ajouter chaque plat.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Les familles de croissance">
+  <h2 class="title">Les familles, avec un exemple pour chacune</h2>
+  <table class="tbl" style="font-size:30px">
+    <tr><th>Famille</th><th>Se note</th><th>Exemple vu</th><th>Si n double</th></tr>
+    <tr class="step" data-g="1"><td>constante</td><td class="mono">1</td><td>lire <span class="mono">notes[2]</span></td><td>rien ne change</td></tr>
+    <tr class="step" data-g="2"><td>logarithmique</td><td class="mono">log n</td><td>chercher en coupant en deux</td><td>un seul pas de plus</td></tr>
+    <tr class="step" data-g="3"><td>linéaire</td><td class="mono">n</td><td>parcourir une liste</td><td>le travail double</td></tr>
+    <tr class="step" data-g="4"><td>quadratique</td><td class="mono">n²</td><td>deux boucles imbriquées</td><td>le travail × 4</td></tr>
+    <tr class="step" data-g="5"><td>exponentielle</td><td class="mono">2ⁿ</td><td>essayer tous les menus</td><td class="t-bad">explose</td></tr>
+  </table>
+  <div class="callout step" data-g="6" style="margin-top:20px">On rencontrera aussi <b class="mono">n log n</b> (entre n et n² : les bons algorithmes de tri) et <b class="mono">n³</b> (trois boucles imbriquées).</div>
+  <aside class="notes">Récapitulatif seulement : chaque famille a déjà été vue avec son exemple exécuté et son origine. Faites compléter le tableau à voix haute par la classe avant de révéler chaque ligne (exemple, puis ce que devient le travail). La note finale annonce deux familles qu’on ne détaille pas ici : n log n est entre n et n², c’est la famille des bons tris ; n³ vient de trois boucles imbriquées. Le travail passe donc de gentil (1, log n, n) à pénible (n²) puis à impossible (2ⁿ).</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Les familles de croissance">
+  <h2 class="title">Démonstration : le test du doublement</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Vérifier chaque famille avec le test du doublement.</div>
+    <div class="panel"><span class="tag">Observer</span>Les colonnes <b>Écart</b> et <b>Rapport</b> : que valent-elles pour chaque famille ?</div>
+    <div class="panel"><span class="tag">À essayer</span>Doublez au moins 3 fois pour chaque famille, puis essayez « 3n + 3 » (notre somme) et « 3n² + 5n + 2 ».</div>
+  </div>
+  <div class="gate step"><div id="y-dbl"></div></div>
+  <aside class="notes">Démonstration pas à pas, sans question. Pour n : le rapport vaut 2 à chaque ligne. Pour n² : 4. Pour 1 : le travail ne bouge pas. Pour log n : le rapport diminue mais l’écart reste + 1. Pour 2ⁿ : le rapport lui-même double. Passez à « 3n + 3 » : le rapport s’approche de 2 par le haut ou par le bas selon n (1,9 puis 2,0). Terminez avec « 3n² + 5n + 2 » : le rapport s’approche de 4. Le message : même avec des termes en plus et des coefficients, la famille se lit dans le rapport quand n est grand.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Les familles de croissance">
+  <h2 class="title">Démonstration : faites grandir n</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Comparer visuellement les familles sur un même graphique.</div>
+    <div class="panel"><span class="tag">Observer</span>Quelle courbe grimpe le plus vite ? Laquelle reste presque plate ? Et le tableau à droite.</div>
+    <div class="panel"><span class="tag">À essayer</span>Augmentez n jusqu’à 30, puis activez l’échelle logarithmique pour tout voir.</div>
+  </div>
+  <div class="gate step"><div id="y-grow"></div></div>
+  <aside class="notes">Démonstration pas à pas, sans question. Avec n jusqu’à 10 : toutes les courbes sont lisibles. Montez jusqu’à 30 : la courbe de 2ⁿ sort du cadre dès n = 12 environ (4 096 opérations), alors que n² vaut 900 à n = 30. Activez l’échelle logarithmique pour tout voir : chaque graduation vaut dix fois la précédente. Faites cliquer sur les étiquettes pour masquer 2ⁿ et regarder les autres courbes.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Les familles de croissance">
+  <h2 class="title">Et en vrai, cela fait combien de temps ?</h2>
+  <div class="cyx-prob" style="font-size:30px">Un ordinateur fait environ <b>100 millions d’opérations simples par seconde</b>.</div>
+  <div style="margin-top:12px"><div id="y-times"></div></div>
+  <div class="keep step" data-g="1" style="margin-top:16px">Un ordinateur <b>plus rapide ne sauve pas</b> une famille 2ⁿ. Le choix de l’algorithme compte <b>plus que la machine</b>.</div>
+  <aside class="notes">Optionnelle si le temps presse. Le tableau est calculé à partir de 100 millions d’opérations par seconde. Lecture : avec n = 1 000 000, un programme en n² met environ 2,8 heures, un programme en n met 10 ms. Avec n = 100, un programme en 2ⁿ met des milliards de milliards d’années. Un ordinateur dix fois plus rapide ne change rien pour 2ⁿ : il suffit d’ajouter 4 éléments à n pour retrouver le même temps. Message : choisir le bon algorithme vaut mieux qu’acheter une machine plus rapide.</aside>
+</section>
+
+<section class="slide" data-ch="3" data-chname="Les familles de croissance">
+  <h2 class="title">Vérifions ce que vous avez compris</h2>
+  <div class="grid2" style="align-items:start">
+    <div id="y-q3a"></div>
+    <div id="y-q3b"></div>
+  </div>
+  <aside class="notes">Laissez répondre à voix haute avant de cliquer. Question 1 : on a doublé n, le temps a été multiplié par 4, donc n². Question 2 : on coupe 1 000 en deux à chaque coupe : 500, 250, 125, 62, 31, 15, 7, 3, 1, soit environ 10 coupes. Si la classe hésite sur la première, refaites le test du doublement au tableau : rapport 4 égale famille quadratique.</aside>
+</section>
+
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">4</div>
+  <div class="eyebrow">Chapitre 4</div>
+  <h2>Écrire la complexité</h2>
+  <div class="q">Comment résumer un coût comme <b class="mono">3n² + 5n + 2</b> en une seule expression ?</div>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Écrire la complexité">
+  <h2 class="title">Pourquoi simplifier ?</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Comprendre pourquoi on peut <b>oublier les petits termes</b> d’un coût.</div>
+    <div class="panel"><span class="tag">Observer</span>La part de chaque terme dans le total (barre colorée) pour plusieurs tailles.</div>
+    <div class="panel"><span class="tag">À essayer</span>Cliquez sur 10, 100, 1 000 puis 10 000 : quel terme domine à chaque fois ?</div>
+  </div>
+  <div class="gate step"><div id="y-share"></div></div>
+  <aside class="notes">Démonstration pas à pas, sans question. Cliquez 10 : la constante 1000 domine (58 %), car n est petit. Puis 100 : le terme 2n² prend la tête (77 %). Puis 1 000 : 98 % pour 2n². Puis 10 000 : 99,97 %. Conclusion : quand n devient grand, un seul terme compte, le plus gros. C’est la justification de la simplification qui suit. Au passage, c’est pour cela qu’on ne cherche pas la précision au chapitre 2 : les petits termes n’ont d’importance que pour les petites tailles.</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Écrire la complexité">
+  <h2 class="title">Deux gestes pour simplifier</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Passer d’un coût à quatre termes à <b>une seule famille</b>.</div>
+    <div class="panel"><span class="tag">Observer</span>Quels termes s’éteignent, puis quel nombre disparaît.</div>
+    <div class="panel"><span class="tag">À essayer</span>Avancez pas à pas, puis relancez avec « Début ».</div>
+  </div>
+  <div class="gate step"><div id="y-simp"></div></div>
+  <aside class="notes">Démonstration pas à pas, sans question. Lisez chaque légende à voix haute. Geste 1 : on garde le terme qui grandit le plus vite, ici 7n². Geste 2 : on enlève le coefficient, ici 7. Résultat : O(n²). Faites remarquer que log n grandit plus lentement que n, et que la constante 9 est la plus lente de toutes. L’ordre à retenir est celui du tableau des familles : 1, log n, n, n², 2ⁿ.</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Écrire la complexité">
+  <h2 class="title">Deux gestes, puis la notation O(…)</h2>
+  <table class="tbl" style="font-size:33px">
+    <tr><th>T(n)</th><th>Le plus gros terme</th><th>On enlève le coefficient</th><th>On écrit</th></tr>
+    <tr class="step" data-g="1"><td class="mono">3n + 3</td><td>3n</td><td>n</td><td class="mono">O(n)</td></tr>
+    <tr class="step" data-g="2"><td class="mono">3n² + 5n + 2</td><td>3n²</td><td>n²</td><td class="mono">O(n²)</td></tr>
+    <tr class="step" data-g="3"><td class="mono">7</td><td>7</td><td>1</td><td class="mono">O(1)</td></tr>
+    <tr class="step" data-g="4"><td class="mono">2ⁿ + n²</td><td>2ⁿ</td><td>2ⁿ</td><td class="mono">O(2ⁿ)</td></tr>
+  </table>
+  <div class="keep step" data-g="5" style="margin-top:20px"><span class="mono">O(n²)</span> se lit « <b>de l’ordre de n au carré</b> ». C’est le nom de la famille : on dit aussi « complexité quadratique ».</div>
+  <aside class="notes">Quatre exemples à faire compléter par la classe : colonne par colonne. Un nombre seul (7) est « constant » : on le note O(1). Dans 2ⁿ + n², le terme exponentiel écrase n². La notation O(…) se lit « de l’ordre de ». On l’a déjà utilisée sans le dire : la complexité de notre somme est O(n). Les diapositives suivantes expliquent pourquoi cette notation est correcte, avec une vraie définition.</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Écrire la complexité">
+  <h2 class="title">Trois façons d’encadrer une croissance</h2>
+  <div class="cyx-prob" style="font-size:31px">Image : le <b>temps d’un trajet</b>. « Au plus 1 heure », « au moins 20 minutes », « environ 40 minutes ».</div>
+  <div class="cyx-trip" style="margin-top:14px">
+    <div class="cyx-tr step" data-g="1">
+      <div class="k">O · le plafond</div>
+      <svg viewBox="0 0 260 150" role="img" aria-label="La courbe f reste sous le plafond">
+        <line x1="20" y1="135" x2="250" y2="135" class="ax"/><line x1="20" y1="10" x2="20" y2="135" class="ax"/>
+        <path d="M20 128 C90 118 160 85 240 40" class="f"/>
+        <path d="M20 132 C80 112 150 50 240 14" class="ce"/>
+        <text x="236" y="10" text-anchor="end" class="lb">c·g(n)</text>
+      </svg>
+      <h3>« Pas plus que… »</h3>
+      <div>f = O(g) : f reste <b>sous</b> la courbe c·g. Une <b>garantie</b> : ce ne sera jamais pire.</div>
+    </div>
+    <div class="cyx-tr step" data-g="2">
+      <div class="k">Ω · le plancher</div>
+      <svg viewBox="0 0 260 150" role="img" aria-label="La courbe f reste au-dessus du plancher">
+        <line x1="20" y1="135" x2="250" y2="135" class="ax"/><line x1="20" y1="10" x2="20" y2="135" class="ax"/>
+        <path d="M20 128 C90 118 160 85 240 40" class="f"/>
+        <path d="M20 112 C90 120 160 112 240 94" class="fl"/>
+        <text x="236" y="114" text-anchor="end" class="lb">c·g(n)</text>
+      </svg>
+      <h3>« Au moins… »</h3>
+      <div>f = Ω(g) : f reste <b>au-dessus</b> de la courbe c·g. Une garantie : ce ne sera jamais mieux.</div>
+    </div>
+    <div class="cyx-tr step" data-g="3">
+      <div class="k">Θ · le couloir</div>
+      <svg viewBox="0 0 260 150" role="img" aria-label="La courbe f reste entre le plancher et le plafond">
+        <line x1="20" y1="135" x2="250" y2="135" class="ax"/><line x1="20" y1="10" x2="20" y2="135" class="ax"/>
+        <path d="M20 128 C90 118 160 85 240 40" class="f"/>
+        <path d="M20 132 C80 112 150 50 240 14" class="ce"/>
+        <path d="M20 112 C90 120 160 112 240 94" class="fl"/>
+      </svg>
+      <h3>« Environ… »</h3>
+      <div>f = Θ(g) : f est à la fois <b>O(g)</b> et <b>Ω(g)</b>. La description <b>la plus précise</b>.</div>
+    </div>
+  </div>
+  <aside class="notes">L’image du trajet : « au plus 1 heure » est un plafond (O), « au moins 20 minutes » est un plancher (Ω), « environ 40 minutes » est un couloir entre les deux (Θ). Sur le dessin, la courbe bleue est le vrai coût f(n), la courbe orange pointillée est le plafond c·g(n), la verte pointillée est le plancher. Notez que le plafond peut être plus bas que f au début (petit n) : ce n’est vrai qu’à partir d’un seuil, c’est ce que la diapositive suivante précise. Dans la suite du cours on utilise surtout O (la garantie) ; Θ sert quand on veut dire exactement la famille.</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Écrire la complexité">
+  <h2 class="title">La définition, phrase par phrase</h2>
+  <div class="cyx-def">
+    <span class="cyx-fm">f(n) = O(g(n))</span>
+    <span class="cyx-eqv">signifie</span>
+    <span class="cyx-fm sm">il existe <b>c</b> &gt; 0 et <b>n₀</b> tels que, pour tout <b>n ≥ n₀</b>, f(n) ≤ c · g(n)</span>
+  </div>
+  <div class="big3" style="margin-top:20px">
+    <div class="c step" data-g="1"><div class="n">c</div><h3>Une constante à votre choix</h3>Elle représente le <b>facteur qu’on accepte d’ignorer</b> : 4, 10, 100…</div>
+    <div class="c step" data-g="2"><div class="n">n₀</div><h3>Un seuil</h3>Avant lui, <b>tout est permis</b>. Après lui, la règle est <b>toujours vraie</b>.</div>
+    <div class="c step" data-g="3"><div class="n">≤</div><h3>f ≤ c · g</h3>La courbe de f reste <b>sous</b> celle de g multipliée par c : g est un <b>plafond</b>.</div>
+  </div>
+  <aside class="notes">Optionnelle si le temps presse (on peut passer directement aux pièges). Lisez la définition phrase par phrase en pointant chaque lettre. f est le vrai coût, par exemple 3n + 3. g est la forme simple qu’on veut annoncer, par exemple n. c est une constante qu’on choisit : on a le droit de multiplier g. n₀ est un seuil : on a le droit de ne regarder que les grands n. L’idée est que f ne dépasse jamais c fois g une fois qu’on est assez loin. Il n’y a pas d’exemple chiffré à la main dans la séance : si la classe veut un exemple, prenez 3n + 3 ≤ 4n dès que n ≥ 3, donc 3n + 3 = O(n).</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Écrire la complexité">
+  <h2 class="title">Trois pièges à éviter</h2>
+  <div class="big3">
+    <div class="c step" data-g="1"><div class="n">1</div><h3>O(n) n’est pas des secondes</h3>Deux programmes en O(n) peuvent différer d’un facteur 10 en temps réel. O(…) donne la <b>forme</b> de la croissance, pas le chrono.</div>
+    <div class="c step" data-g="2"><div class="n">2</div><h3>Petit n : tout est rapide</h3>Avec 10 éléments, toute méthode est instantanée. À petite taille, un algorithme en n² peut même battre un algorithme en n. On compare quand <b>n devient grand</b>.</div>
+    <div class="c step" data-g="3"><div class="n">3</div><h3>Le signe « = » n’est pas une égalité</h3>On écrit n = O(n²) : c’est vrai, mais n n’est pas égal à n². C’est une <b>borne</b>. On choisit la borne <b>la plus précise</b>.</div>
+  </div>
+  <aside class="notes">Premier piège : un O(n) lent peut perdre contre un O(n²) rapide pour de petites tailles ; O ne dit rien des constantes. Deuxième piège : à petite taille les constantes comptent, c’est le fil de la diapositive « Pourquoi simplifier ». Troisième piège : le signe égal dans f = O(g) est une habitude d’écriture ; il signifie « est borné par ». Un algorithme linéaire est aussi O(n²) (vrai mais peu informatif) : on donne toujours la borne la plus précise, et Θ quand on peut. Une ligne qui cache une boucle est aussi un piège classique : list.append est O(1) mais « x in liste » parcourt la liste (O(n)).</aside>
+</section>
+
+<section class="slide" data-ch="4" data-chname="Écrire la complexité">
+  <h2 class="title">Vérifions ce que vous avez compris</h2>
+  <div class="grid2" style="align-items:start">
+    <div id="y-q4a"></div>
+    <div id="y-q4b"></div>
+  </div>
+  <aside class="notes">Question 1 : on garde le terme dominant 5n² puis on enlève le coefficient : O(n²). Question 2 : pour montrer f = O(n²), on cherche une constante c et un seuil n₀ tels que f(n) ≤ c · n² dès n₀. Si la classe répond « f = n² exactement », rappelez le piège numéro 3 : O est une borne, pas une égalité.</aside>
+</section>
+
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">5</div>
+  <div class="eyebrow">Chapitre 5</div>
+  <h2>Meilleur et pire cas</h2>
+  <div class="q">Un même programme peut être <b>rapide ou lent</b>, selon les données qu’on lui donne.</div>
+</section>
+
+<section class="slide" data-ch="5" data-chname="Meilleur et pire cas">
+  <h2 class="title">Chercher une clé dans une rangée de tiroirs</h2>
+  <div class="cyx-prob">On ouvre les tiroirs <b>un par un</b>, de gauche à droite, jusqu’à trouver la clé.</div>
+  <div class="cyx-drawers">
+    <div class="cyx-dr"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></div>
+  </div>
+  <div class="big3 cyx-big3s" style="margin-top:14px">
+    <div class="c step" data-g="1"><div class="n t-ok">1</div><h3>Meilleur cas</h3>La clé est dans le <b>1ᵉʳ tiroir</b>. 1 tiroir ouvert : le <b>moins</b> de travail possible.</div>
+    <div class="c step" data-g="2"><div class="n t-warn">~4</div><h3>Cas moyen</h3>La clé est quelque part au <b>milieu</b>. En moyenne, la moitié des tiroirs : un travail <b>typique</b>.</div>
+    <div class="c step" data-g="3"><div class="n t-bad">8</div><h3>Pire cas</h3>La clé est dans le <b>dernier</b>, ou <b>absente</b>. Tous les tiroirs sont ouverts : le <b>plus</b> de travail possible.</div>
+  </div>
+  <aside class="notes">Même taille n (8 tiroirs), trois coûts différents selon l’endroit où se trouve la clé. Meilleur cas : 1 tiroir. Pire cas : les 8 tiroirs (clé dans le dernier tiroir ou absente : on ne le sait qu’en ayant tout ouvert). Cas moyen : si la clé est équiprobable dans chaque tiroir, on ouvre en moyenne (n + 1) ÷ 2 tiroirs, soit 4,5 pour n = 8. On retrouve le jeu du début : le nombre un par un au meilleur cas est 1 (si le nombre secret est 1).</aside>
+</section>
+
+<section class="slide" data-ch="5" data-chname="Meilleur et pire cas">
+  <h2 class="title">Démonstration : meilleur, moyen, pire</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Voir qu’un même programme coûte plus ou moins cher selon <b>la position de la valeur cherchée</b>.</div>
+    <div class="panel"><span class="tag">Observer</span>Les données au départ, la fonction, puis le nombre de comparaisons dans chacun des trois scénarios.</div>
+    <div class="panel"><span class="tag">À essayer</span>Jouez le meilleur cas, le cas moyen puis le pire cas, et notez le nombre de comparaisons. Prédisez avant de cliquer.</div>
+  </div>
+  <div class="gate step"><div id="y-cases"></div></div>
+  <aside class="notes">Démonstration pas à pas, sans question. Laissez les étudiants prédire le nombre de comparaisons avant chaque scénario : 1 (14 est en case 0), 5 (21 est en case 4, la 5ᵉ), 8 (99 est absent). Faites remarquer : le « return True » arrête la fonction tout de suite, sans regarder les autres cases ; sans trouver, la fonction parcourt tout. La liste est la même, la taille est la même (n = 8) : seul le contenu de x change.</aside>
+</section>
+
+<section class="slide" data-ch="5" data-chname="Meilleur et pire cas">
+  <h2 class="title">Quel cas annoncer ?</h2>
+  <div class="cyx-prob" style="font-size:31px">Exemple : la recherche dans une liste de <b>n = 8</b> notes.</div>
+  <div class="split even" style="align-items:start;margin-top:12px">
+    <table class="tbl" style="font-size:30px">
+      <tr><th>Cas</th><th>Comparaisons</th><th>Ordre</th></tr>
+      <tr class="step" data-g="1"><td>Meilleur</td><td class="mono">1</td><td class="mono">1</td></tr>
+      <tr class="step" data-g="2"><td>Moyen (clé équiprobable)</td><td class="mono">(n + 1) ÷ 2</td><td class="mono">n</td></tr>
+      <tr class="step" data-g="3"><td>Pire</td><td class="mono">n</td><td class="mono">n</td></tr>
+    </table>
+    <div class="cyx-bars">
+      <div class="step" data-g="1"><span>Meilleur</span><i style="width:12.5%"></i><b>1</b></div>
+      <div class="step" data-g="2"><span>Moyen</span><i style="width:56%"></i><b>4,5</b></div>
+      <div class="step" data-g="3"><span>Pire</span><i style="width:100%"></i><b>8</b></div>
+    </div>
+  </div>
+  <div class="keep step" data-g="4" style="margin-top:18px">Par défaut, on annonce le <b>pire cas</b> : c’est une <b>garantie</b>, valable pour toutes les données. Ici : <b class="mono">O(n)</b>.</div>
+  <aside class="notes">Le pire cas est une garantie : « quoi qu’il arrive, ce sera au plus n comparaisons ». Le meilleur cas est trop optimiste (il suffit d’être chanceux). Le cas moyen demande une hypothèse sur la façon dont les données sont réparties (ici, la clé est à une place au hasard) ; il est plus difficile à calculer. Les trois cas donnent ici la même famille pour le moyen et le pire (n), mais seul le pire est garanti. Dans le cours on annonce le pire cas, sauf mention contraire.</aside>
+</section>
+
+<section class="slide" data-ch="5" data-chname="Meilleur et pire cas">
+  <h2 class="title">Vérifions ce que vous avez compris</h2>
+  <div class="grid2" style="align-items:start">
+    <div id="y-q5a"></div>
+    <div id="y-q5b"></div>
+  </div>
+  <aside class="notes">Question 1 : dans le pire cas, la note est absente ou dernière : on regarde les n cases, donc O(n). Question 2 : le meilleur cas arrive quand la clé est dans le premier tiroir ; on ne l’annonce pas car c’est de la chance. Rappelez la phrase clé : on annonce le pire cas, parce que c’est une garantie.</aside>
+</section>
+
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">6</div>
+  <div class="eyebrow">Chapitre 6</div>
+  <h2>Analyser du code</h2>
+  <div class="q">Comment <b>lire un programme</b> et en déduire sa famille ?</div>
+</section>
+
+<section class="slide" data-ch="6" data-chname="Analyser du code">
+  <h2 class="title">Quatre règles pour lire un programme</h2>
+  <div class="cyx-rules">
+    <div class="cyx-rule step" data-g="1"><div class="cyx-rn">1</div><div class="cyx-cd">total = <span class="y">0</span></div><div><b>Séquence</b> : instructions l’une après l’autre, on <b>additionne</b>. Une instruction simple : <span class="mono">O(1)</span>.</div></div>
+    <div class="cyx-rule step" data-g="2"><div class="cyx-rn">2</div><div class="cyx-cd"><span class="k">for</span> x <span class="k">in</span> liste:
+    total = total + x</div><div><b>Boucle</b> : nombre de tours × coût du corps. n tours de coût 1 : <span class="mono">O(n)</span>.</div></div>
+    <div class="cyx-rule step" data-g="3"><div class="cyx-rn">3</div><div class="cyx-cd"><span class="k">for</span> a <span class="k">in</span> liste:
+    <span class="k">for</span> b <span class="k">in</span> liste:
+        print(a, b)</div><div><b>Boucle dans une boucle</b> : on <b>multiplie</b> : n × n = <span class="mono">O(n²)</span>.</div></div>
+    <div class="cyx-rule step" data-g="4"><div class="cyx-rn">4</div><div class="cyx-cd"><span class="k">if</span> grand:
+    <span class="cm"># n² opérations</span>
+<span class="k">else</span>:
+    <span class="cm"># n opérations</span></div><div><b>Condition</b> : au pire, on prend le <b>maximum</b> des deux branches : <span class="mono">O(n²)</span>.</div></div>
+  </div>
+  <aside class="notes">Quatre règles qui suffisent pour lire presque tout programme du cours. Règle 1 : des instructions à la suite s’additionnent ; le plus gros domine (n² + n devient n²). Règle 2 : une boucle de n tours dont le corps coûte 1 fait n opérations. Règle 3 : boucle dans une boucle, on multiplie les nombres de tours. Règle 4 : une condition a deux branches possibles ; au pire, on suppose la plus coûteuse. La confusion classique est de multiplier au lieu d’additionner pour deux boucles à la suite : la démonstration qui suit la montre côte à côte.</aside>
+</section>
+
+<section class="slide" data-ch="6" data-chname="Analyser du code">
+  <h2 class="title">Du programme au nombre d’exécutions</h2>
+  <div class="split even" style="align-items:start">
+    <div class="col" style="gap:18px">
+<pre class="gx-code" style="font-size:29px"><span class="cm"># 1. les données</span>
+eleves = [<span class="y">"Amina"</span>, <span class="y">"Karim"</span>, <span class="y">"Sara"</span>]
+
+<span class="k">for</span> a <span class="k">in</span> eleves:
+    <span class="k">for</span> b <span class="k">in</span> eleves:
+        print(a, b)</pre>
+      <ol class="num" style="gap:12px;font-size:30px">
+        <li class="step" data-g="1"><span><b>3</b> tours pour la boucle extérieure (une par élève).</span></li>
+        <li class="step" data-g="2"><span>Chaque tour lance <b>3</b> tours intérieurs.</span></li>
+        <li class="step" data-g="3"><span><span class="mono">print</span> s’exécute <b>3 × 3 = 9</b> fois.</span></li>
+      </ol>
+    </div>
+    <div class="col" style="gap:16px">
+      <div class="cyx-pairs step" data-g="3">
+        <span>Amina Amina</span><span>Amina Karim</span><span>Amina Sara</span>
+        <span>Karim Amina</span><span>Karim Karim</span><span>Karim Sara</span>
+        <span>Sara Amina</span><span>Sara Karim</span><span>Sara Sara</span>
+      </div>
+      <div class="keep step" data-g="4">Avec <b>100 élèves</b> : 100 × 100 = <b>10 000</b> affichages. Avec 1 000 : <b>1 million</b>.</div>
+    </div>
+  </div>
+  <aside class="notes">On part des données (la liste de trois élèves) : c’est ce que les boucles parcourent. Puis on compte : la boucle extérieure fait 3 tours, la boucle intérieure fait 3 tours à chaque tour extérieur, donc print s’exécute 9 fois. À droite, les 9 lignes affichées. C’est la règle 3 appliquée : avec 100 élèves, 10 000 affichages. La démonstration suivante permet de régler la taille des listes et de comparer plusieurs formes de boucles.</aside>
+</section>
+
+<section class="slide" data-ch="6" data-chname="Analyser du code">
+  <h2 class="title">Démonstration : imbriquées, à la suite, ou autre ?</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Relier la <b>forme</b> d’un programme (ses boucles) au <b>nombre de fois</b> que print s’exécute.</div>
+    <div class="panel"><span class="tag">Observer</span>L’initialisation des listes, la ligne éclairée, les variables, et la case de la grille qui s’allume.</div>
+    <div class="panel"><span class="tag">À essayer</span>Deux boucles imbriquées avec n = 3, puis n = 6. Comparez avec « à la suite ».</div>
+  </div>
+  <div class="gate step"><div id="y-loops"></div></div>
+  <aside class="notes">Démonstration pas à pas, sans question. Commencez par « Deux boucles imbriquées (même liste) » avec n = 3 : 9 affichages, grille 3 × 3. Passez à n = 6 : 36. Changez pour « Imbriquées (listes différentes) » avec n = 3 et m = 2 : 6 affichages ; faites remarquer que m reste petit et fixe, donc c’est de l’ordre de n. Terminez avec « à la suite » : n + m affichages ; on additionne. L’étape 2 de chaque exécution montre l’initialisation : c’est elle qui dit ce que les boucles parcourent.</aside>
+</section>
+
+<section class="slide" data-ch="6" data-chname="Analyser du code">
+  <h2 class="title">Analyser lister_villes (séance 2)</h2>
+  <div class="split even" style="align-items:start">
+    <div class="col" style="gap:16px">
+<pre class="gx-code" style="font-size:29px"><span class="k">def</span> lister_villes(graphe):
+    villes = []
+    <span class="k">for</span> ville <span class="k">in</span> graphe:
+        villes.append(ville)
+    <span class="k">return</span> villes</pre>
+      <div class="cyx-small step" data-g="5">n est le <b>nombre de villes</b> : le dictionnaire <span class="mono">graphe</span> a n clés.</div>
+    </div>
+    <div class="col" style="gap:16px">
+      <table class="tbl" style="font-size:29px">
+        <tr><th>Ligne</th><th>Coût</th><th>Fois</th><th>Total</th></tr>
+        <tr class="step" data-g="1"><td class="mono">villes = []</td><td>1</td><td>1</td><td>1</td></tr>
+        <tr class="step" data-g="2"><td class="mono">for ville in graphe:</td><td>1</td><td>n + 1</td><td>n + 1</td></tr>
+        <tr class="step" data-g="3"><td class="mono">villes.append(ville)</td><td>1</td><td>n</td><td>n</td></tr>
+        <tr class="step" data-g="4"><td class="mono">return villes</td><td>1</td><td>1</td><td>1</td></tr>
+        <tr class="step" data-g="5"><td><b>T(n)</b></td><td></td><td></td><td><b>2n + 3</b></td></tr>
+      </table>
+      <div class="keep step" data-g="6">On garde le terme dominant et on enlève le coefficient : <b class="mono">O(n)</b>. Doubler le nombre de villes double le travail.</div>
+    </div>
+  </div>
+  <aside class="notes">Premier vrai programme du cours analysé avec la méthode complète : ligne par ligne, coût × nombre de fois. La ligne du for coûte 1 par tour pour prendre la ville suivante, plus 1 pour le constat final « il n’y a plus de ville » : n + 1. Un append coûte 1 (hypothèse de ce cours : un appel simple de la bibliothèque coûte 1). Total 2n + 3 ; en simplifiant, O(n). Ce coût vérifie le test du doublement : pour n = 1 000 on a 2 003, pour n = 2 000 on a 4 003. Faites le lien avec la mesure du TP (expérience 1, boucle sur les villes : rapport proche de 2).</aside>
+</section>
+
+<section class="slide" data-ch="6" data-chname="Analyser du code">
+  <h2 class="title">Analyser degre et nombre_routes</h2>
+  <div class="split even" style="align-items:start">
+    <div class="col" style="gap:16px">
+<pre class="gx-code" style="font-size:27px"><span class="k">def</span> degre(graphe, ville):
+    <span class="k">return</span> len(graphe[ville])
+
+<span class="k">def</span> nombre_routes(graphe):
+    total = <span class="y">0</span>
+    <span class="k">for</span> ville <span class="k">in</span> graphe:
+        total = total + degre(graphe, ville)
+    <span class="k">return</span> total // <span class="y">2</span></pre>
+      <div class="callout step" data-g="1" style="font-size:29px"><b>degre</b> : lire la case, calculer len, retourner : <b>3 opérations</b>, toujours, quel que soit le nombre de voisins. C’est <b class="mono">O(1)</b>.</div>
+    </div>
+    <div class="col" style="gap:16px">
+      <table class="tbl" style="font-size:27px">
+        <tr><th>Ligne de nombre_routes</th><th>Coût</th><th>Fois</th><th>Total</th></tr>
+        <tr class="step" data-g="2"><td class="mono">total = 0</td><td>1</td><td>1</td><td>1</td></tr>
+        <tr class="step" data-g="2"><td class="mono">for ville in graphe:</td><td>1</td><td>n + 1</td><td>n + 1</td></tr>
+        <tr class="step" data-g="3"><td class="mono">total = total + degre(…)</td><td>5</td><td>n</td><td>5n</td></tr>
+        <tr class="step" data-g="3"><td class="mono">return total // 2</td><td>2</td><td>1</td><td>2</td></tr>
+        <tr class="step" data-g="4"><td><b>T(n)</b></td><td></td><td></td><td><b>6n + 4</b></td></tr>
+      </table>
+      <div class="keep step" data-g="4">Le coût de <span class="mono">degre</span> (3) + l’addition + le rangement : 5 par tour. Total <b>6n + 4</b> : <b class="mono">O(n)</b>, avec n le nombre de <b>villes</b>.</div>
+    </div>
+  </div>
+  <aside class="notes">Deux fonctions du TP 2. degre : lire graphe[ville] (1), len (1), retourner (1) : 3 opérations, indépendamment du nombre de voisins ; c’est O(1). nombre_routes : total = 0 (1), la ligne du for (n + 1), dans le corps l’appel à degre coûte 3, plus une addition et un rangement : 5 par tour, donc 5n ; puis return total // 2 : 2 opérations (division et retour). Total : 1 + (n + 1) + 5n + 2 = 6n + 4. En simplifiant : O(n). Piège : on pourrait croire à du n² car il y a une fonction appelée dans une boucle, mais la fonction appelée est O(1). Règle : on multiplie le nombre de tours par le coût de l’appel.</aside>
+</section>
+
+<section class="slide" data-ch="6" data-chname="Analyser du code">
+  <h2 class="title">Dans le réseau : deux listes ou liste d’adjacence ?</h2>
+  <div class="split" style="align-items:start;grid-template-columns:7fr 5fr">
+    <div class="col" style="gap:18px">
+      <div class="cyx-card step" data-g="1">
+        <div class="k">Deux listes (villes et routes)</div>
+        <div class="cyx-code" style="font-size:26px"><span class="k">for</span> route <span class="k">in</span> routes:
+    <span class="k">if</span> route[<span class="y">"de"</span>] == <span class="y">"Rabat"</span>: …</div>
+        <div>Il faut relire <b>les m routes</b> : <b class="t-bad">O(m)</b>. Avec 10 000 routes : 10 000 lectures.</div>
+      </div>
+      <div class="cyx-card good step" data-g="2">
+        <div class="k">Liste d’adjacence</div>
+        <div class="cyx-code" style="font-size:26px">graphe[<span class="y">"Rabat"</span>]</div>
+        <div>Les voisins sont <b>déjà rangés</b> à côté de la ville : un accès direct, puis <b>ses seuls voisins</b> : O(degré).</div>
+      </div>
+      <div class="keep step" data-g="3">Pour trouver les voisins d’une ville, la liste d’adjacence est <b>bien plus rapide</b>.</div>
+    </div>
+    <div class="panel gx-fig tall" data-gx="g4" data-w="1" data-hi-node="Rabat" data-nb="auto" data-label="Rabat et ses deux voisins mis en évidence"></div>
+  </div>
+  <aside class="notes">On reprend la question de la séance 2 : « qui sont les voisins de Rabat ? ». Avec deux listes, il faut relire toutes les routes et garder celles qui parlent de Rabat : on parcourt m éléments (famille m). Avec la liste d’adjacence, la réponse est rangée à côté de Rabat : on lit graphe["Rabat"] directement (accès direct, O(1)), puis on parcourt seulement ses voisins (au plus le degré de Rabat, peu de choses). C’est la vraie raison du choix de la liste d’adjacence : la complexité le justifie. Le TP le fait mesurer : rapport 2 pour la version en vrac, rapport 1 pour la liste d’adjacence.</aside>
+</section>
+
+<section class="slide" data-ch="6" data-chname="Analyser du code">
+  <h2 class="title">Parcourir tout le graphe : n + m, pas n × m</h2>
+  <div class="split" style="align-items:start;grid-template-columns:7fr 5fr">
+    <div class="col" style="gap:16px">
+<pre class="gx-code" style="font-size:29px"><span class="k">for</span> ville <span class="k">in</span> graphe:
+    <span class="k">for</span> voisin <span class="k">in</span> graphe[ville]:
+        print(ville, voisin[<span class="y">"ville"</span>])</pre>
+      <table class="tbl step cyx-lc cyx-tight" data-g="1" style="font-size:22px">
+        <tr><th>Ville</th><th>Tanger</th><th>Rabat</th><th>Casa.</th><th>Fès</th><th>Marr.</th><th>Agadir</th><th>Total</th></tr>
+        <tr><td><b>Tours</b></td><td>1</td><td>3</td><td>3</td><td>3</td><td>3</td><td>1</td><td class="t-warn"><b>14</b></td></tr>
+      </table>
+      <div class="callout step" data-g="2" style="font-size:30px">La boucle extérieure fait <b>n = 6</b> tours. Les tours intérieurs font <b>14 en tout</b>, soit <b>2m</b> (m = 7 routes), car chaque route est vue des deux côtés.</div>
+      <div class="keep step" data-g="3">Total : n + 2m, c’est-à-dire de l’ordre de <b>O(n + m)</b>. Pas n × m.</div>
+    </div>
+    <div class="panel gx-fig tall" data-gx="g6" data-w="1" data-label="Le réseau de six villes et sept routes"></div>
+  </div>
+  <aside class="notes">Piège subtil. Deux boucles imbriquées font penser à n². Mais la boucle intérieure ne parcourt pas toutes les villes : elle parcourt seulement les voisins de la ville du moment. La somme des voisins de toutes les villes est la somme des degrés, donc 2m (chaque route compte deux fois, vu en séance 2). Sur le dessin : 6 villes, 7 routes, 14 tours intérieurs (1 + 3 + 3 + 3 + 3 + 1). Le coût total est donc n + 2m, c’est-à-dire O(n + m). C’est la complexité d’un parcours complet du graphe, et on la retrouvera pour le parcours en largeur.</aside>
+</section>
+
+<section class="slide" data-ch="6" data-chname="Analyser du code">
+  <h2 class="title">Ce que vous allez mesurer en TP</h2>
+  <table class="tbl" style="font-size:30px">
+    <tr><th>Mesure</th><th>On double…</th><th>Rapport attendu</th><th>Famille</th></tr>
+    <tr class="step" data-g="1"><td>Compter les routes (boucle sur les villes)</td><td>le nombre de villes</td><td>≈ 2</td><td class="mono">n</td></tr>
+    <tr class="step" data-g="2"><td>Toutes les paires de villes</td><td>le nombre de villes</td><td>≈ 4</td><td class="mono">n²</td></tr>
+    <tr class="step" data-g="3"><td>Voisins d’une ville : toutes les routes</td><td>le nombre de routes</td><td>≈ 2</td><td class="mono">m</td></tr>
+    <tr class="step" data-g="4"><td>Voisins d’une ville : liste d’adjacence</td><td>le nombre de routes</td><td class="t-ok">≈ 1</td><td class="mono">1</td></tr>
+    <tr class="step" data-g="5"><td>Chercher une valeur dans une liste triée : un par un, puis par dichotomie</td><td>la taille de la liste</td><td>≈ 2, puis ≈ 1</td><td class="mono">n, puis log n</td></tr>
+  </table>
+  <div class="callout step" data-g="6" style="margin-top:20px">Un petit script <b>chronomètre ces programmes</b>. Les temps changent d’un ordinateur à l’autre, mais <b>les rapports sont les mêmes</b>.</div>
+  <aside class="notes">Annonce du résultat du TP, pas du TP lui-même : tout est dans la page du TP. Montrez le tableau des résultats attendus pour que les étudiants sachent à quoi s’attendre. Les valeurs mesurées fluctuent (2,2 ou 1,8 veulent dire environ 2). Dans la mesure sur les routes, doubler le nombre de villes double aussi le nombre de routes (m = 2n dans le script). La dernière ligne reprend le jeu du début de la séance : chercher un par un (stratégie A) ou en coupant en deux (stratégie B). Avec la dichotomie, le temps ne bouge presque pas quand la liste double. Ne détaillez pas : le TP est à la fin de la séance.</aside>
+</section>
+
+<section class="slide" data-ch="6" data-chname="Analyser du code">
+  <h2 class="title">Vérifions ce que vous avez compris</h2>
+  <div class="grid2" style="align-items:start">
+    <div id="y-q6a"></div>
+    <div id="y-q6b"></div>
+  </div>
+  <aside class="notes">Question 1 : deux boucles l’une après l’autre, chacune sur n élèves : n + n = 2n, donc O(n). Si la classe répond n², c’est qu’elle a multiplié : revenez à la règle « à la suite, on additionne ». Question 2 : la somme des degrés vaut 2m, parce que chaque route est comptée des deux côtés. Si la classe répond n × m, demandez ce que parcourt réellement la boucle intérieure.</aside>
+</section>
+
+<section class="slide" data-ch="TD" data-chname="Exercices">
+  <h2 class="title">Exercices 1 à 3 : analyser des boucles</h2>
+  <div class="cy-exs">
+    <div class="cy-ex">
+      <h4>Exercice 1</h4>
+<pre><span class="k">for</span> note <span class="k">in</span> notes:
+    total = total + note</pre>
+      <div class="cy-q">Une liste de n notes. Quelle complexité ?</div>
+      <div class="cy-sol"><b>O(n)</b> : n tours, un corps de coût constant.</div>
+    </div>
+    <div class="cy-ex">
+      <h4>Exercice 2</h4>
+<pre><span class="k">for</span> a <span class="k">in</span> eleves:
+    <span class="k">for</span> b <span class="k">in</span> eleves:
+        print(a, b)</pre>
+      <div class="cy-q">Une liste de n élèves. Quelle complexité ?</div>
+      <div class="cy-sol"><b>O(n²)</b> : n × n affichages.</div>
+    </div>
+    <div class="cy-ex">
+      <h4>Exercice 3</h4>
+<pre><span class="k">for</span> e <span class="k">in</span> eleves:
+    <span class="k">for</span> j <span class="k">in</span> semaine:
+        print(e, j)</pre>
+      <div class="cy-q">n élèves, et <b>semaine</b> contient toujours 7 jours. Quelle complexité ?</div>
+      <div class="cy-sol"><b>O(n)</b> : 7 est une constante, donc 7 × n affichages. On enlève le coefficient 7.</div>
+    </div>
+  </div>
+  <aside class="notes">Optionnelle en séance : peut devenir un travail à la maison. Cherchez seul pendant quelques minutes, puis révélez la solution avec le bouton. Exercice 1 : règle 2, n tours. Exercice 2 : règle 3, n × n. Exercice 3 : boucle intérieure de taille fixe (7 jours) : 7n, donc O(n) ; c’est l’occasion de rappeler qu’on enlève le coefficient. Les étudiants confondent souvent « deux boucles imbriquées » avec « n² » : ici seule la première boucle dépend de n.</aside>
+</section>
+
+<section class="slide" data-ch="TD" data-chname="Exercices">
+  <h2 class="title">Exercices 4 à 6 : suite, condition, réseau</h2>
+  <div class="cy-exs">
+    <div class="cy-ex">
+      <h4>Exercice 4</h4>
+<pre><span class="k">for</span> a <span class="k">in</span> eleves:
+    print(a)
+<span class="k">for</span> b <span class="k">in</span> eleves:
+    print(b)</pre>
+      <div class="cy-q">Deux boucles <b>à la suite</b>, sur n élèves.</div>
+      <div class="cy-sol"><b>O(n)</b> : n + n = 2n, on additionne, puis on enlève le coefficient.</div>
+    </div>
+    <div class="cy-ex">
+      <h4>Exercice 5</h4>
+<pre><span class="k">if</span> len(eleves) &gt; <span class="y">100</span>:
+    <span class="k">for</span> a <span class="k">in</span> eleves:
+        <span class="k">for</span> b <span class="k">in</span> eleves:
+            print(a, b)
+<span class="k">else</span>:
+    <span class="k">for</span> a <span class="k">in</span> eleves:
+        print(a)</pre>
+      <div class="cy-q">Quelle complexité, <b>au pire</b> ?</div>
+      <div class="cy-sol"><b>O(n²)</b> : au pire, on prend la branche la plus coûteuse (règle 4).</div>
+    </div>
+    <div class="cy-ex">
+      <h4>Exercice 6</h4>
+<pre><span class="k">for</span> ville <span class="k">in</span> graphe:
+    <span class="k">for</span> v <span class="k">in</span> graphe[ville]:
+        total = total + <span class="y">1</span></pre>
+      <div class="cy-q">n villes, m routes. Quelle complexité ?</div>
+      <div class="cy-sol"><b>O(n + m)</b> : n tours extérieurs, et 2m tours intérieurs en tout (chaque route est vue des deux côtés).</div>
+    </div>
+  </div>
+  <aside class="notes">Optionnelle en séance : peut devenir un travail à la maison. Exercice 4 : règle 1, on additionne. Exercice 5 : règle 4, on garde le maximum des deux branches (pire cas). Exercice 6 : le parcours complet du graphe vu précédemment ; la boucle intérieure ne parcourt que les voisins. Demandez de justifier chaque réponse à voix haute en nommant la règle utilisée.</aside>
+</section>
+
+<section class="slide" data-ch="TD" data-chname="Exercices">
+  <h2 class="title">Exercices 7 et 8 : dans le réseau</h2>
+  <div class="cy-exs" style="grid-template-columns:repeat(2,1fr)">
+    <div class="cy-ex">
+      <h4>Exercice 7</h4>
+<pre><span class="k">for</span> route <span class="k">in</span> routes:
+    <span class="k">if</span> route[<span class="y">"de"</span>] == ville:
+        voisins.append(route[<span class="y">"vers"</span>])</pre>
+      <div class="cy-q">Les m routes sont rangées en vrac dans <b>routes</b>. Quelle complexité ?</div>
+      <div class="cy-sol"><b>O(m)</b> : on relit toutes les routes. Avec la liste d’adjacence, ce serait O(degré).</div>
+    </div>
+    <div class="cy-ex">
+      <h4>Exercice 8</h4>
+<pre><span class="k">for</span> a <span class="k">in</span> villes:
+    <span class="k">for</span> b <span class="k">in</span> villes:
+        <span class="k">if</span> a != b:
+            paires.append((a, b))</pre>
+      <div class="cy-q">n villes. La condition change-t-elle la complexité ?</div>
+      <div class="cy-sol"><b>O(n²)</b> : la comparaison <span class="mono">a != b</span> coûte 1 et se fait n × n fois. La condition ne diminue pas la famille.</div>
+    </div>
+  </div>
+  <aside class="notes">Optionnelle en séance : peut devenir un travail à la maison. Exercice 7 : c’est exactement la mesure 3a du TP (les voisins en relisant toutes les routes) : O(m). Exercice 8 : toutes les paires de villes distinctes, c’est la mesure 2 du TP : n × n comparaisons ; la condition « a != b » ne supprime que n paires sur n², donc la famille reste n². Après les exercices, la classe sait dire ce que coûte une fonction du réseau et justifier son choix de structure.</aside>
+</section>
+
+<section class="slide" data-ch="6" data-chname="Analyser du code">
+  <h2 class="title">Ce qu’il faut retenir sur la complexité</h2>
+  <ul class="lst" style="gap:26px;font-size:37px">
+    <li class="step" data-g="1">On compte des <b>opérations</b>, pas des secondes : <b>T(n)</b> = coût × nombre d’exécutions.</li>
+    <li class="step" data-g="2">Le <b>test du doublement</b> révèle la famille : <b>1, log n, n, n², 2ⁿ</b>.</li>
+    <li class="step" data-g="3"><b>O(…)</b> garde le terme dominant, sans le coefficient : « de l’ordre de ». C’est un <b>plafond</b>.</li>
+    <li class="step" data-g="4">Par défaut, on annonce le <b>pire cas</b> : c’est une garantie.</li>
+    <li class="step" data-g="5">Boucle dans boucle : on <b>multiplie</b>. Boucles à la suite : on <b>additionne</b>. Condition : le <b>maximum</b>.</li>
+    <li class="step" data-g="6">Liste d’adjacence : les voisins en <b>O(degré)</b>. Parcourir tout le graphe : <b>O(n + m)</b>.</li>
+  </ul>
+  <aside class="notes">Faites répéter chaque point par un étudiant différent avant de passer au suivant. C’est la synthèse de la séance. Dans les séances suivantes, chaque nouvel algorithme sera présenté avec son coût, en utilisant exactement ces mots.</aside>
+</section>

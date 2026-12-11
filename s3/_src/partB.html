@@ -1,0 +1,646 @@
+<!-- ============ Chapitre 7 : Pile et file ============ -->
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">7</div>
+  <div class="eyebrow">Chapitre 7</div>
+  <h2>Pile et file</h2>
+  <div class="q">Quand des choses attendent leur tour, <b>laquelle passe en premier</b> ?</div>
+  <aside class="notes">Deuxième heure. Les étudiants viennent de voir comment mesurer un algorithme. On va maintenant ajouter deux outils très simples, la pile et la file, puis une nouvelle boucle, while. Tout ce chapitre utilise des exemples du quotidien : le graphe ne revient qu’au chapitre suivant. Ces outils serviront pour visiter tout le réseau.</aside>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Pile et file">
+  <h2 class="title">Deux façons d’attendre</h2>
+  <div class="sx-duo">
+    <div class="sx-card step" data-g="1">
+      <h3>Une pile d’assiettes</h3>
+      <div class="sx-illus"><div class="sx-pl3"><i class="a3"></i><i class="a2"></i><i class="a1"></i></div></div>
+      <p>On pose les assiettes <b>les unes sur les autres</b>. Pour en prendre une, on prend <b>celle du dessus</b> : la dernière posée.</p>
+    </div>
+    <div class="sx-card step" data-g="2">
+      <h3>Une file au guichet</h3>
+      <div class="sx-illus"><div class="sx-qu3"><span class="g">guichet</span><i class="p1"></i><i class="p2"></i><i class="p3"></i></div></div>
+      <p>On se met <b>derrière</b> la dernière personne. Le guichet sert <b>celle qui est arrivée la première</b>.</p>
+    </div>
+  </div>
+  <div class="callout step" data-g="3">Même situation (des éléments qui attendent), <b>deux règles différentes</b> pour choisir qui sort.</div>
+  <aside class="notes">Image avant tout vocabulaire. Pile d’assiettes : la dernière posée est la première reprise. File au guichet : le premier arrivé est le premier servi (on est tous passés par là). Demandez à la classe de donner d’autres exemples : l’historique « retour » d’un navigateur ressemble à une pile, une file d’impression ressemble à une file. Pas besoin de plus à ce stade.</aside>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Pile et file">
+  <h2 class="title">Le vocabulaire : pile et file</h2>
+  <table class="tbl" style="font-size:32px">
+    <tr><th>&nbsp;</th><th>La pile</th><th>La file</th></tr>
+    <tr class="step" data-g="1"><td><b>L’image</b></td><td>une pile d’assiettes</td><td>la file au guichet</td></tr>
+    <tr class="step" data-g="2"><td><b>Qui sort en premier ?</b></td><td>le <b>dernier</b> arrivé</td><td>le <b>premier</b> arrivé</td></tr>
+    <tr class="step" data-g="3"><td><b>Ajouter</b></td><td>empiler</td><td>enfiler</td></tr>
+    <tr class="step" data-g="4"><td><b>Retirer</b></td><td>dépiler</td><td>défiler</td></tr>
+    <tr class="step" data-g="5"><td><b>En anglais</b></td><td class="mono">stack · LIFO</td><td class="mono">queue · FIFO</td></tr>
+  </table>
+  <div class="callout step" data-g="6"><span class="mono">LIFO</span> = <i>Last In, First Out</i> (dernier entré, premier sorti). <span class="mono">FIFO</span> = <i>First In, First Out</i> (premier entré, premier sorti).</div>
+  <aside class="notes">Le tableau fixe quatre mots français et deux sigles que les étudiants rencontreront dans toute la littérature. Insistez sur la seule vraie différence : l’ordre de sortie. Ajouter se fait pareil dans les deux cas (on ajoute à la fin) ; c’est le retrait qui change.</aside>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Pile et file">
+  <h2 class="title">Démonstration : une pile et une file côte à côte</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Voir que <b>les mêmes éléments</b> ne sortent pas dans <b>le même ordre</b>.</div>
+    <div class="panel"><span class="tag">Observer</span>Quel élément sort de la pile ? Lequel sort de la file ? Et la ligne de code qui correspond.</div>
+    <div class="panel"><span class="tag">À essayer</span>Ajoutez trois éléments, retirez-en un, puis retirez jusqu’à ce que tout soit vide.</div>
+  </div>
+  <div class="gate step"><div id="sx-sq"></div></div>
+  <aside class="notes">Démonstration pas à pas, sans question. Les deux structures reçoivent exactement les mêmes éléments, dans le même ordre. Après trois ajouts et un retrait : la pile rend le dernier ajouté, la file rend le premier. Retirer encore et encore montre l’erreur sur une structure vide : la pile dit « pop from empty list », la file « pop from an empty deque ». On reverra cette erreur dans la diapositive des erreurs classiques.</aside>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Pile et file">
+  <h2 class="title">La pile en Python : append et pop</h2>
+  <div class="nrows sm t-python">
+    <div class="nrow step" data-g="1"><div class="nc">pile = []</div><div class="eq">=</div><div class="nf">Une <b>liste vide</b> : notre pile, pour l’instant sans assiette.</div></div>
+    <div class="nrow step" data-g="2"><div class="nc">pile.append(<span class="y">"pain"</span>)</div><div class="eq">=</div><div class="nf"><b>Empiler</b> : on ajoute à la <b>fin</b> de la liste. La fin est le <b>sommet</b> de la pile.</div></div>
+    <div class="nrow step" data-g="3"><div class="nc">pile.pop()</div><div class="eq">→</div><div class="nf"><b>Dépiler</b> : on retire <b>le dernier</b> élément et on le récupère. Ici : <span class="mono">"pain"</span>.</div></div>
+  </div>
+  <div class="callout step" data-g="4">Rien de nouveau à apprendre : <b>une liste</b> avec <span class="mono">append</span> (vu en séance 2) et <span class="mono">pop</span>. La pile est <b>une façon de s’en servir</b>.</div>
+  <aside class="notes">Python n’a pas de type « pile » : une liste suffit. On empile avec append (déjà connu), on dépile avec pop() sans argument, qui retire le dernier élément et le renvoie. Le mot « renvoie » est important : on peut écrire dernier = pile.pop() pour récupérer la valeur. Précisez que pop() sur une liste vide provoque une erreur, qu’on lira plus loin.</aside>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Pile et file">
+  <h2 class="title">La file : le premier arrivé sort en premier</h2>
+  <div class="nrows sm t-python">
+    <div class="nrow step" data-g="1"><div class="nc">file = [<span class="y">"Amina"</span>, <span class="y">"Karim"</span>]</div><div class="eq">=</div><div class="nf">Une file avec deux personnes. <b>Amina</b> est arrivée la première.</div></div>
+    <div class="nrow step" data-g="2"><div class="nc">file.append(<span class="y">"Sara"</span>)</div><div class="eq">=</div><div class="nf"><b>Enfiler</b> : Sara se place <b>à la fin</b>, derrière Karim.</div></div>
+    <div class="nrow step" data-g="3"><div class="nc">file.pop(<span class="n">0</span>)</div><div class="eq">→</div><div class="nf"><b>Défiler</b> : on retire la <b>première</b> personne (la place 0) : <span class="mono">"Amina"</span>.</div></div>
+  </div>
+  <div class="callout step" data-g="4">Ça marche. Mais <b>un détail coûte cher</b> : quand on retire la première personne, <b>toutes les autres avancent d’une place</b>. Regardons ce que ça coûte.</div>
+  <aside class="notes">On reprend le même raisonnement avec une liste : on enfile avec append, on défile avec pop(0), c’est-à-dire le retrait à la position 0. Ce n’est pas faux, mais c’est un piège de coût : Python doit décaler tous les éléments restants d’une case. On le voit dans la démonstration suivante, et on le mesurera en TP (expérience 4 de mesure.py).</aside>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Pile et file">
+  <h2 class="title">Démonstration : pourquoi pop(0) est lent</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Compter le <b>travail caché</b> derrière un retrait au début d’une liste.</div>
+    <div class="panel"><span class="tag">Observer</span>Les cases <b>orange</b> sont celles qui ont dû <b>se décaler</b>. Le compteur augmente à chaque retrait.</div>
+    <div class="panel"><span class="tag">À essayer</span>Passez de 8 à 16 éléments, puis cliquez sur « Tout retirer » et comparez les totaux.</div>
+  </div>
+  <div class="gate step"><div id="sx-qc"></div></div>
+  <aside class="notes">Démonstration sans question. À gauche, une liste Python : retirer le premier élément force à décaler tous les suivants. À droite, un deque : rien ne bouge. Avec 8 éléments, le total est 28 déplacements pour la liste ; avec 16, c’est 120. Le travail est plus que doublé quand la taille double : il est multiplié par environ 4. C’est le comportement en n² que vous avez vu dans les familles de croissance, retrouvé dans une situation concrète.</aside>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Pile et file">
+  <h2 class="title">Retour à la complexité : combien coûte une file ?</h2>
+  <table class="tbl" style="font-size:31px">
+    <tr><th>&nbsp;</th><th>Avec une liste · <span class="mono">pop(0)</span></th><th>Avec un deque · <span class="mono">popleft()</span></th></tr>
+    <tr class="step" data-g="1"><td><b>Retirer le premier</b></td><td>n − 1 décalages : <b class="mono">O(n)</b></td><td>aucun décalage : <b class="mono">O(1)</b></td></tr>
+    <tr class="step" data-g="2"><td><b>Vider une file de n éléments</b></td><td>1 + 2 + … + (n − 1) ≈ n²⁄2 : <b class="mono">O(n²)</b></td><td>n retraits : <b class="mono">O(n)</b></td></tr>
+    <tr class="step" data-g="3"><td><b>On passe de 8 à 16 éléments</b></td><td>28 → 120 décalages : <b>environ × 4</b></td><td>8 → 16 retraits : <b>× 2</b></td></tr>
+  </table>
+  <div class="callout step" data-g="4">Deux outils déjà vus : le <b>modèle de coût</b> (chapitre 2 : chaque décalage compte pour 1 opération) et les <b>familles de croissance</b> (chapitre 3 : le test du doublement, × 4 pour n², × 2 pour n).</div>
+  <div class="hint step" data-g="5">Vous le <b>mesurerez</b> vous-mêmes au TP, dans l’expérience 4 de <span class="mono">mesure.py</span>.</div>
+  <aside class="notes">Pont avec la première heure. Reprenez les chiffres de la démonstration : avec 8 éléments, 7 + 6 + … + 1 = 28 décalages ; avec 16, 15 + 14 + … + 1 = 120, soit un peu plus de quatre fois plus. C’est la signature de la famille n² du chapitre 3 (test du doublement). Le deque, lui, fait un retrait par élément : n retraits pour vider, donc O(n), et le travail double quand n double. Le modèle de coût du chapitre 2 est celui qui compte chaque décalage pour une opération. Le TP mesure ces rapports sur la machine de chacun.</aside>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Pile et file">
+  <h2 class="title">deque : une file faite pour ça</h2>
+  <div class="nrows sm t-python">
+    <div class="nrow step" data-g="1"><div class="nc"><span class="k">from</span> collections <span class="k">import</span> deque</div><div class="eq">=</div><div class="nf">Aller chercher l’outil <span class="mono">deque</span> (« file à deux bouts ») dans le module <span class="mono">collections</span>. <span class="adm">À admettre</span></div></div>
+    <div class="nrow step" data-g="2"><div class="nc">file = deque([<span class="y">"Amina"</span>, <span class="y">"Karim"</span>])</div><div class="eq">=</div><div class="nf">Une file déjà garnie. <span class="mono">deque()</span> seul donne une file <b>vide</b>.</div></div>
+    <div class="nrow step" data-g="3"><div class="nc">file.append(<span class="y">"Sara"</span>)</div><div class="eq">=</div><div class="nf"><b>Enfiler</b> : exactement comme avec une liste.</div></div>
+    <div class="nrow step" data-g="4"><div class="nc">file.popleft()</div><div class="eq">→</div><div class="nf"><b>Défiler</b> : retire et rend <b>le premier</b>, <b>sans rien décaler</b>. Ici : <span class="mono">"Amina"</span>.</div></div>
+  </div>
+  <div class="callout step" data-g="5"><span class="mono">popleft()</span> prend le même temps que la file soit courte ou longue. <span class="mono">pop(0)</span> en prend <b>de plus en plus</b>. Vous le mesurerez en TP.</div>
+  <aside class="notes">Le deque est l’outil prévu pour les files. Il suffit d’admettre la ligne d’import : c’est une formule à recopier. Trois gestes à retenir : deque(...) pour créer, append pour enfiler, popleft pour défiler. Faites le lien avec la complexité : le retrait au début d’une liste coûte de l’ordre de n, celui d’un deque coûte une opération. Le fichier app.py du TP utilise deque pour exactement cette raison.</aside>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Pile et file">
+  <h2 class="title">La boucle while : répéter tant que…</h2>
+  <div class="nrows sm t-python">
+    <div class="nrow step" data-g="1"><div class="nc">file = deque([<span class="y">"Amina"</span>, <span class="y">"Karim"</span>, <span class="y">"Sara"</span>])
+<span class="k">while</span> file:
+    client = file.popleft()
+    print(client)</div><div class="eq">=</div><div class="nf">La file est <b>préparée</b> avec trois clients. Puis : « <b>tant que</b> la file n’est pas vide : retire le premier client et affiche-le. »</div></div>
+  </div>
+  <ul class="lst sm step" data-g="2" style="font-size:31px">
+    <li>Comme <span class="mono">for</span> : la ligne se termine par <b>deux-points</b>, le bloc est décalé de <b>4 espaces</b>.</li>
+    <li>Une file ou une liste <b>vide</b> compte pour « <b>faux</b> » ; <b>non vide</b>, pour « <b>vrai</b> ».</li>
+  </ul>
+  <div class="callout warn step" data-g="3">Dans la boucle, <b>quelque chose doit changer</b> (ici, <span class="mono">popleft</span> retire un client). Sinon la condition reste vraie et la boucle <b>ne s’arrête jamais</b>.</div>
+  <div class="keep step" data-g="4"><span class="mono">for</span> : on <b>connaît</b> ce qu’on parcourt. <span class="mono">while</span> : on répète <b>tant qu’une condition</b> reste vraie, souvent parce que la liste <b>change</b> pendant la boucle.</div>
+  <aside class="notes">Mini-cours sur la seule nouveauté de syntaxe de la séance. while veut dire « tant que ». La condition est testée avant chaque tour. while file est la forme courte de « tant que la file n’est pas vide ». Insistez sur le piège de la boucle infinie : si rien ne change dans la boucle, elle ne s’arrête jamais ; on arrête alors un programme avec Ctrl + C. La différence avec for : for parcourt une collection connue d’avance ; while convient quand la collection se vide ou se remplit pendant qu’on la parcourt, comme une file d’attente.</aside>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Pile et file">
+  <h2 class="title">Démonstration : le guichet avec while</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Comprendre <b>quand</b> Python décide de continuer ou de s’arrêter.</div>
+    <div class="panel"><span class="tag">Observer</span>L’<b>initialisation</b> au départ, la file qui <b>raccourcit</b> à chaque tour, la ligne 3 testée à chaque fois.</div>
+    <div class="panel"><span class="tag">À essayer</span>Avancez jusqu’à la fin, puis revenez en arrière avec « Précédent ».</div>
+  </div>
+  <div class="gate step"><div id="sx-ws"></div></div>
+  <aside class="notes">Démonstration pas à pas, sans question. La première étape montre l’initialisation : une file de trois clients. Faites remarquer que la ligne du while revient à chaque tour (c’est le test), et que le dernier test est faux parce que la file est vide : la boucle s’arrête sans qu’on ait écrit le nombre de tours. La dernière ligne, non décalée, s’exécute une seule fois.</aside>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Pile et file">
+  <h2 class="title">in et not in : est-ce déjà dans la liste ?</h2>
+  <div class="nrows sm t-python">
+    <div class="nrow step" data-g="1"><div class="nc">courses = [<span class="y">"pain"</span>, <span class="y">"riz"</span>]</div><div class="eq">=</div><div class="nf">Une <b>liste de courses</b> : pain et riz. C’est la liste qu’on interroge ensuite.</div></div>
+    <div class="nrow step" data-g="2"><div class="nc"><span class="y">"pain"</span> <span class="k">in</span> courses</div><div class="eq">→</div><div class="nf"><span class="mono">True</span> si le pain est <b>dans</b> la liste, <span class="mono">False</span> sinon. Ici : <span class="mono">True</span>.</div></div>
+    <div class="nrow step" data-g="3"><div class="nc"><span class="y">"lait"</span> <span class="k">not in</span> courses</div><div class="eq">→</div><div class="nf"><span class="mono">True</span> si le lait n’y est <b>pas</b> : le contraire de <span class="mono">in</span>. Ici : <span class="mono">True</span>.</div></div>
+    <div class="nrow step" data-g="4"><div class="nc"><span class="k">if</span> <span class="y">"lait"</span> <span class="k">not in</span> courses:
+    courses.append(<span class="y">"lait"</span>)</div><div class="eq">=</div><div class="nf">« <b>Si</b> le lait n’est pas déjà noté, <b>ajoute-le</b>. » Ainsi, <b>aucun doublon</b>.</div></div>
+  </div>
+  <aside class="notes">Deux petits mots, in et not in, qui répondent par vrai ou faux. On les combine avec if pour ajouter sans créer de doublon : une liste de courses où chaque article n’apparaît qu’une fois. Ce réflexe « ajouter seulement si c’est nouveau » sera très utile dans la suite de la séance.</aside>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Pile et file">
+  <h2 class="title">Si je change ce mot… (in)</h2>
+  <div id="sx-lab-in"></div>
+  <aside class="notes">Laissez manipuler : « pain » donne vrai, « lait » donne faux, « riz » donne vrai. Si on saisit le mot sans guillemets, Python croit que c’est un nom de variable et affiche une erreur NameError : l’occasion de rappeler que le texte s’écrit entre guillemets.</aside>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Pile et file">
+  <h2 class="title">Lire un message d’erreur Python (pile, file, while)</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Reconnaître les trois erreurs de débutant liées aux piles, aux files et à while.</div>
+    <div class="panel"><span class="tag">Observer</span>Le message donne le <b>fichier</b>, la <b>ligne</b> et la <b>nature</b> du problème.</div>
+    <div class="panel"><span class="tag">À essayer</span>Choisissez un cas, lancez le programme, puis réparez.</div>
+  </div>
+  <div class="gate step"><div id="sx-err"></div></div>
+  <aside class="notes">Même méthode qu’en séance 1 et 2 : on lit la ligne, puis le nom de l’erreur, puis le message. Cas 1 : dépiler une pile vide (IndexError). Cas 2 : le deux-points oublié après while (SyntaxError). Cas 3 : popleft n’existe que sur un deque, pas sur une liste (AttributeError). Ces trois erreurs réapparaîtront dans le TP.</aside>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Pile et file">
+  <h2 class="title">Vérifions ce que vous avez compris</h2>
+  <div class="grid3" style="align-items:start;gap:24px">
+    <div id="sx-q1"></div>
+    <div id="sx-q2"></div>
+    <div id="sx-q3"></div>
+  </div>
+  <aside class="notes">Laissez répondre à voix haute avant de cliquer. Question 1 : la pile rend le dernier arrivé, C. Question 2 : la file rend le premier arrivé, A. Question 3 : sans popleft, la file ne se vide jamais, donc while file ne s’arrête jamais. Si la classe hésite, revenez à la démonstration pile et file côte à côte.</aside>
+</section>
+
+<!-- ============ Chapitre 8 : Le parcours en largeur ============ -->
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">8</div>
+  <div class="eyebrow">Chapitre 8</div>
+  <h2>Le parcours en largeur</h2>
+  <div class="q">Comment <b>visiter toutes les villes</b> sans en oublier et sans tourner en rond ?</div>
+  <aside class="notes">On met la file au travail sur le réseau de six villes de la séance 2. L’objectif est un algorithme de seulement quelques lignes, qui servira de base à plusieurs séances. On le construit lentement : l’idée, la mémoire dont il a besoin, les règles, une démonstration pas à pas, puis le code.</aside>
+</section>
+
+<section class="slide" data-ch="8" data-chname="Le parcours en largeur">
+  <h2 class="title">Un parcours : visiter chaque ville une fois</h2>
+  <div class="split">
+    <div class="col" style="gap:28px">
+      <div class="def" data-t="Définition">Un <span class="kw">parcours</span> visite <b>chaque ville une seule fois</b>, en partant d’une ville de <b>départ</b> et en suivant les routes.</div>
+      <p class="txt step" data-g="1">Question : en partant de <b>Rabat</b>, <b>dans quel ordre</b> visiter les six villes ?</p>
+      <div class="callout step" data-g="2">Sans méthode, on <b>oublie</b> des villes ou on <b>revient</b> sans cesse sur les mêmes. Il nous faut un <b>ordre organisé</b>.</div>
+    </div>
+    <div class="panel gx-fig tall sx-wavefig" data-from="Rabat" data-plain="1" data-label="Le réseau de six villes"></div>
+  </div>
+  <aside class="notes">On reprend le réseau de la séance 2, sans les distances : pour un parcours, seules comptent les routes. Il y a plusieurs ordres de visite possibles. On va en choisir un, très naturel, qui visite les villes par cercles de plus en plus éloignés du départ. Insistez sur les deux dangers : oublier une ville, ou la revisiter indéfiniment.</aside>
+</section>
+
+<section class="slide" data-ch="8" data-chname="Le parcours en largeur">
+  <h2 class="title">L’idée : visiter par vagues</h2>
+  <div class="split">
+    <div class="col" style="gap:24px">
+      <p class="txt">Comme un <b>caillou dans l’eau</b> : les ronds s’agrandissent autour du point de chute. Ou comme une <b>nouvelle qui se répète</b> de proche en proche.</p>
+      <ol class="num" style="gap:14px;font-size:33px">
+        <li class="step" data-g="1"><span><b>Vague 0</b> : la ville de départ, Rabat.</span></li>
+        <li class="step" data-g="2"><span><b>Vague 1</b> : ses voisins, à une route de Rabat.</span></li>
+        <li class="step" data-g="3"><span><b>Vague 2</b> : les voisins des voisins, qui ne sont pas encore visités.</span></li>
+        <li class="step" data-g="4"><span>Et ainsi de suite, jusqu’au bout du réseau.</span></li>
+      </ol>
+    </div>
+    <div class="panel gx-fig tall sx-wavefig" data-from="Rabat" data-label="Le réseau colorié par vagues à partir de Rabat"></div>
+  </div>
+  <aside class="notes">Le parcours en largeur visite d’abord toutes les villes à une route du départ, puis celles à deux routes, puis trois. Les couleurs de la figure montrent les vagues depuis Rabat : orange pour le départ, bleu pour la première vague (Tanger, Casablanca, Fès), vert pour la deuxième (Marrakech), violet pour la troisième (Agadir). La largeur, c’est que l’on élargit le cercle avant de s’éloigner. L’idée est simple ; l’astuce est de savoir quoi garder en mémoire, ce que l’on voit juste après.</aside>
+</section>
+
+<section class="slide" data-ch="8" data-chname="Le parcours en largeur">
+  <h2 class="title">Trois choses à garder en mémoire</h2>
+  <div class="big3">
+    <div class="c step" data-g="1"><div class="n">1</div><h3>La file</h3>Les villes <b>à visiter</b>, dans l’ordre où on les a rencontrées. On prend toujours <b>la première</b>.</div>
+    <div class="c step" data-g="2"><div class="n">2</div><h3>Les villes vues</h3>Toutes les villes <b>déjà rencontrées</b>, pour ne jamais les mettre <b>deux fois</b> dans la file.</div>
+    <div class="c step" data-g="3"><div class="n">3</div><h3>L’ordre</h3>Les villes <b>déjà visitées</b>, dans l’ordre de visite : c’est le <b>résultat</b> du parcours.</div>
+  </div>
+  <div class="keep step" data-g="4">En Python : <span class="mono">file</span> (un deque), <span class="mono">vus</span> (une liste) et <span class="mono">ordre</span> (une liste).</div>
+  <aside class="notes">Trois mémoires, trois rôles. La file règle l’ordre des vagues, grâce à son principe premier arrivé, premier servi. La liste des villes vues évite les doublons dans la file : c’est le not in de tout à l’heure. La liste ordre est ce qu’on rendra à la fin. Ne montrez pas encore le code : on fixe d’abord les règles en français.</aside>
+</section>
+
+<section class="slide" data-ch="8" data-chname="Le parcours en largeur">
+  <h2 class="title">Les règles du parcours</h2>
+  <ol class="num" style="gap:34px;font-size:41px">
+    <li class="step" data-g="1"><span><b>Départ :</b> mettre la ville de départ dans <b>la file</b> et dans <b>les villes vues</b>.</span></li>
+    <li class="step" data-g="2"><span><b>Tant que la file n’est pas vide :</b> prendre <b>la première</b> ville de la file.</span></li>
+    <li class="step" data-g="3"><span>La <b>visiter</b> : l’ajouter à l’<b>ordre</b>.</span></li>
+    <li class="step" data-g="4"><span>Pour chacun de ses <b>voisins</b> pas encore vu : l’ajouter aux <b>villes vues</b> et <b>à la fin de la file</b>.</span></li>
+  </ol>
+  <div class="callout step" data-g="5">Ces quatre règles sont <b>tout l’algorithme</b>. Dans un instant, on les voit tourner une par une sur le réseau.</div>
+  <aside class="notes">Faites lire les quatre règles à voix haute. La règle 2 est le while. La règle 4 contient le for sur les voisins et le if not in. Dans la démonstration qui suit, chaque règle correspond à des lignes de code éclairées. Rappelez que les voisins d’une ville viennent de la liste d’adjacence de la séance 2.</aside>
+</section>
+
+<section class="slide" data-ch="8" data-chname="Le parcours en largeur">
+  <h2 class="title">Démonstration : le parcours pas à pas</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Suivre la file, les villes vues et l’ordre de visite <b>à chaque étape</b>.</div>
+    <div class="panel"><span class="tag">Observer</span>Les couleurs du réseau, la case <b>orange</b> en tête de file, et les lignes de code éclairées.</div>
+    <div class="panel"><span class="tag">À essayer</span>Avancez étape par étape, puis changez la ville de départ et recommencez.</div>
+  </div>
+  <div class="gate step"><div id="sx-bfs"></div></div>
+  <aside class="notes">Démonstration sans question. On part de Rabat : file et vus contiennent Rabat. On retire Rabat, on la visite, on ajoute ses voisins Tanger, Casablanca, Fès à la file. Puis Tanger : son seul voisin, Rabat, est déjà vu, donc on l’ignore. Etc. À la fin : Rabat, Tanger, Casablanca, Fès, Marrakech, Agadir. Le bouton « Ville suivante » saute au prochain tour de la boucle si le groupe s’impatiente. Changer le départ (par exemple Agadir) montre que l’ordre dépend du point de départ.</aside>
+</section>
+
+<section class="slide" data-ch="8" data-chname="Le parcours en largeur">
+  <h2 class="title">L’algorithme : dix lignes, cinq zones</h2>
+  <div class="zsplit">
+    <div class="zcode" style="font-size:22px;line-height:1.38">
+      <div class="cap">app.py (extrait)</div>
+      <div class="zn z1"><span class="zb">1</span>vus = [depart]
+file = deque([depart])
+ordre = []</div>
+      <div class="zn z2"><span class="zb">2</span><span class="k">while</span> file:</div>
+      <div class="zn z3"><span class="zb">3</span>    ville = file.popleft()
+    ordre.append(ville)</div>
+      <div class="zn z4"><span class="zb">4</span>    <span class="k">for</span> nom <span class="k">in</span> voisins(graphe, ville):</div>
+      <div class="zn z5"><span class="zb">5</span>        <span class="k">if</span> nom <span class="k">not in</span> vus:
+            vus.append(nom)
+            file.append(nom)</div>
+    </div>
+    <div class="zleg">
+      <div class="it z1 step" data-g="1"><i>1</i><span><b>La mémoire de départ :</b> trois listes, avec le départ dans <span class="mono">vus</span> et dans <span class="mono">file</span>.</span></div>
+      <div class="it z2 step" data-g="2"><i>2</i><span><b>Tant que</b> la file n’est pas vide.</span></div>
+      <div class="it z3 step" data-g="3"><i>3</i><span><b>Visiter :</b> prendre la première ville, la noter dans l’ordre.</span></div>
+      <div class="it z4 step" data-g="4"><i>4</i><span><b>Les voisins</b> de la ville : <span class="mono">voisins(…)</span> rend leurs <b>noms</b>.</span></div>
+      <div class="it z5 step" data-g="5"><i>5</i><span><b>Nouveau ?</b> Alors on le note dans <span class="mono">vus</span> et on l’enfile.</span></div>
+    </div>
+  </div>
+  <div class="zwhy step" data-g="6"><b>Pourquoi ce code :</b> chaque zone correspond à une règle. Il fait <b>tout le parcours</b> en quelques lignes.</div>
+  <aside class="notes">Version du fichier app.py que les étudiants vont compléter : la diapositive montre le résultat, pas le TP. La fonction voisins renvoie la liste des noms des voisins d’une ville (les étudiants l’écrivent en TP, avec une boucle for et append). Les zones 1 à 3 leur sont fournies, ils écrivent le contenu de la zone 5. Faites relier chaque zone à une règle de la diapositive précédente.</aside>
+</section>
+
+<section class="slide" data-ch="8" data-chname="Le parcours en largeur">
+  <h2 class="title">Un autre départ, un autre ordre</h2>
+  <div class="split">
+    <div class="col" style="gap:24px">
+      <table class="tbl" style="font-size:29px">
+        <tr><th>Départ</th><th>Ordre de visite</th></tr>
+        <tr class="step" data-g="1"><td><b>Rabat</b></td><td>Rabat, Tanger, Casablanca, Fès, Marrakech, Agadir</td></tr>
+        <tr class="step" data-g="2"><td><b>Agadir</b></td><td>Agadir, Marrakech, Casablanca, Fès, Rabat, Tanger</td></tr>
+      </table>
+      <div class="callout step" data-g="3"><b>Toutes</b> les villes sont visitées, <b>une seule fois</b> chacune. Seul l’<b>ordre</b> change : on commence toujours par le départ, puis ses voisins.</div>
+    </div>
+    <div class="panel gx-fig tall sx-wavefig" data-from="Agadir" data-label="Le réseau colorié par vagues à partir d’Agadir"></div>
+  </div>
+  <aside class="notes">Le même algorithme avec un autre départ. Depuis Agadir, la vague 1 est Marrakech, la vague 2 contient Casablanca et Fès, la vague 3 Rabat, la vague 4 Tanger. Le dessin de droite montre les vagues d’Agadir. L’ordre exact au sein d’une vague dépend de l’ordre des voisins dans la liste d’adjacence.</aside>
+</section>
+
+<section class="slide" data-ch="8" data-chname="Le parcours en largeur">
+  <h2 class="title">Pourquoi la liste des villes vues ?</h2>
+  <div class="split even" style="align-items:start">
+    <ol class="num" style="gap:34px;font-size:41px">
+      <li class="step" data-g="1"><span>Rabat est voisine de <b>Tanger</b>. Tanger est voisine de <b>Rabat</b>.</span></li>
+      <li class="step" data-g="2"><span>Sans mémoire, en visitant Tanger on <b>remet Rabat</b> dans la file.</span></li>
+      <li class="step" data-g="3"><span>Puis on visite Rabat, qui remet <b>Tanger</b>… et ça <b>recommence</b>.</span></li>
+    </ol>
+    <div class="col" style="gap:24px">
+      <div class="callout warn step" data-g="4" style="font-size:38px">Les routes vont <b>dans les deux sens</b> : sans test, on <b>tourne en rond</b> et le programme ne s’arrête <b>jamais</b>.</div>
+      <div class="check step" data-g="5" style="font-size:36px"><b>La liste <span class="mono">vus</span></b> est la mémoire du « déjà rencontré ». Avec elle, chaque ville entre dans la file <b>une seule fois</b>.</div>
+    </div>
+  </div>
+  <aside class="notes">C’est le piège central de tout parcours de réseau. Comme chaque route est écrite dans les deux sens, les voisins se renvoient la balle. La liste vus est le garde-fou. La démonstration suivante permet de comparer avec et sans le test. Faites remarquer qu’avec le test, chaque ville entre au plus une fois dans la file : c’est ce qui garantit que le programme s’arrête.</aside>
+</section>
+
+<section class="slide" data-ch="8" data-chname="Le parcours en largeur">
+  <h2 class="title">Démonstration : avec et sans le test not in vus</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Voir ce qui arrive si on <b>oublie</b> de vérifier les villes déjà vues.</div>
+    <div class="panel"><span class="tag">Observer</span>La file <b>grossit</b> sans jamais se vider quand le test disparaît.</div>
+    <div class="panel"><span class="tag">À essayer</span>Avancez avec le test, puis choisissez « Sans le test » et avancez de la même façon.</div>
+  </div>
+  <div class="gate step"><div id="sx-vus"></div></div>
+  <aside class="notes">Démonstration sans question. La version sans test s’arrête volontairement après quelques étapes : le programme réel ne s’arrêterait jamais. Remarquez les doublons dans la file : Rabat y revient, puis Tanger, etc. Revenez ensuite à la version avec le test et observez que la file se vide. Lien avec le TP : en cas de boucle infinie, on arrête le programme avec Ctrl + C.</aside>
+</section>
+
+<section class="slide" data-ch="8" data-chname="Le parcours en largeur">
+  <h2 class="title">Combien coûte le parcours ?</h2>
+  <div class="split even" style="align-items:start">
+    <ol class="num" style="gap:20px;font-size:34px">
+      <li class="step" data-g="1"><span>Chaque ville entre dans la file <b>une fois</b>, en sort <b>une fois</b> : environ <b>n</b> opérations.</span></li>
+      <li class="step" data-g="2"><span>Pour chaque ville, on regarde <b>tous ses voisins</b>. Chaque route est vue <b>deux fois</b> : environ <b>2 m</b> regards.</span></li>
+      <li class="step" data-g="3"><span>Au total : de l’ordre de <b>n + m</b>.</span></li>
+    </ol>
+    <div class="col" style="gap:22px">
+      <table class="tbl step" data-g="4" style="font-size:31px">
+        <tr><th>Notre réseau</th><th>Valeur</th></tr>
+        <tr><td>Villes (n)</td><td class="mono">6</td></tr>
+        <tr><td>Routes (m)</td><td class="mono">7</td></tr>
+        <tr><td>n + 2 m</td><td class="mono">20</td></tr>
+      </table>
+      <div class="callout step" data-g="5">On écrit <b class="mono">O(n + m)</b> : le travail <b>grandit comme la taille du réseau</b>. Doubler le réseau double le travail.</div>
+      <div class="hint step" data-g="6">« Déjà vue ? » coûte <b>1</b> avec un <b>ensemble</b> (<span class="mono">set</span>). Avec la liste <span class="mono">vus</span>, c’est plus lent : le <b>bonus du TP</b> l’améliore.</div>
+    </div>
+  </div>
+  <aside class="notes">Retour à la première heure : on compte les opérations. n est le nombre de villes, m le nombre de routes. Chaque ville est retirée de la file une seule fois, grâce à la liste des villes vues. Chaque route est regardée deux fois, une depuis chaque extrémité (comme dans nombre_routes qui divise par 2). On garde le terme dominant et on écrit O(n + m). Précision à dire à voix haute : la question « déjà vue ? » coûte 1 opération si vus est un ensemble (set). Avec une liste, Python relit la liste jusqu’à trouver la ville : c’est plus lent, et c’est ce que le bonus du TP améliore en remplaçant la liste par un ensemble.</aside>
+</section>
+
+<section class="slide" data-ch="8" data-chname="Le parcours en largeur">
+  <h2 class="title">Les erreurs classiques du parcours</h2>
+  <div class="gx-errc">
+    <div class="c step" data-g="1"><h3>Oublier le test</h3><div class="gx-err">file.append(nom)</div><div>Sans <span class="mono">if nom not in vus</span>, la file ne se vide jamais.</div><div class="why">Symptôme : le programme <b>tourne sans fin</b>. Arrêt : <span class="mono">Ctrl + C</span>.</div></div>
+    <div class="c step" data-g="2"><h3>Oublier d’enfiler</h3><div class="gx-err">vus.append(nom)</div><div>On note la ville dans <span class="mono">vus</span> mais pas dans <span class="mono">file</span>.</div><div class="why">Symptôme : <b>des villes ne sont jamais visitées</b>. L’ordre est trop court.</div></div>
+    <div class="c step" data-g="3"><h3>pop() au lieu de popleft()</h3><div class="gx-err">file.pop()</div><div>Sur un deque, <span class="mono">pop()</span> retire <b>le dernier</b> : la file se comporte comme une <b>pile</b>.</div><div class="why">Symptôme : le programme marche, mais l’<b>ordre est différent</b>.</div></div>
+  </div>
+  <aside class="notes">Trois erreurs qu’on retrouve chez les débutants. La première bloque le programme. La deuxième est silencieuse : il manque des villes, ce qu’on repère en comptant le résultat (il doit contenir toutes les villes accessibles). La troisième est très instructive : on obtient un parcours valide mais pas par vagues, parce qu’on a transformé la file en pile. Les étudiants pourront essayer cette modification dans la partie « Casser pour comprendre » du TP.</aside>
+</section>
+
+<!-- ============ Chapitre 9 : Le parcours voyage ============ -->
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">9</div>
+  <div class="eyebrow">Chapitre 9</div>
+  <h2>Le parcours voyage</h2>
+  <div class="q">Comment <b>choisir la ville de départ</b> depuis la page React ?</div>
+  <aside class="notes">Retour aux trois étages. Le parcours se calcule dans Python (la cuisine). La page React (la salle) doit pouvoir dire « commence à Fès » : il faut donc que le choix voyage avec la demande. C’est le rôle d’un paramètre dans l’adresse. Ce chapitre montre les trois fichiers concernés ; le TP les complète.</aside>
+</section>
+
+<section class="slide" data-ch="9" data-chname="Le parcours voyage">
+  <h2 class="title">Un paramètre dans l’adresse</h2>
+  <div class="gx-param">
+    <div class="up"><span class="u0">http://localhost:8000</span><span class="u1">/parcours</span><span class="u2 step" data-g="2">?</span><span class="u3 step" data-g="3">depart</span><span class="u4 step" data-g="3">=</span><span class="u5 step" data-g="3">Rabat</span></div>
+  </div>
+  <ul class="lst sm" style="font-size:31px;gap:10px">
+    <li class="step" data-g="1">L’adresse de la route reste la même : <span class="mono">/parcours</span>. On y <b>accroche une information</b>.</li>
+    <li class="step" data-g="2">Le point d’interrogation <span class="mono">?</span> annonce : <b>les paramètres commencent ici</b>.</li>
+    <li class="step" data-g="3">Le <b>nom</b> du paramètre : <span class="mono">depart</span>. Le signe <span class="mono">=</span> sépare le nom et la <b>valeur</b> : <span class="mono">Rabat</span>.</li>
+  </ul>
+  <div class="callout step" data-g="4">Si le nom contient des accents (<span class="mono">Fès</span>), l’adresse les <b>code</b> automatiquement : <span class="mono">F%C3%A8s</span>. Ce codage est fait <b>pour vous</b>, il faut juste savoir le reconnaître.</div>
+  <aside class="notes">Un paramètre d’adresse, c’est une information supplémentaire ajoutée après un point d’interrogation, sous la forme nom=valeur. C’est ainsi que le navigateur envoie, par exemple, la recherche d’un moteur de recherche. L’adresse /parcours?depart=Rabat veut dire : calcule le parcours, avec Rabat comme départ. Plusieurs paramètres se séparent avec &, mais on n’en a besoin que d’un. Les accents sont codés par le navigateur ou par la fonction encodeURIComponent de JavaScript, et décodés par Flask.</aside>
+</section>
+
+<section class="slide" data-ch="9" data-chname="Le parcours voyage">
+  <h2 class="title">Démonstration : essayer une adresse</h2>
+  <div class="obj">
+    <div class="panel"><span class="tag">Objectif</span>Voir ce que Python <b>répond</b> pour chaque ville de départ.</div>
+    <div class="panel"><span class="tag">Observer</span>L’adresse envoyée, puis la réponse en <b>JSON</b>. Que devient l’accent de Fès ?</div>
+    <div class="panel"><span class="tag">À essayer</span>Essayez Rabat, Fès, Agadir, puis une ville qui n’existe pas.</div>
+  </div>
+  <div class="gate step"><div id="sx-param"></div></div>
+  <aside class="notes">Démonstration sans question. Pour une ville du réseau, Python répond 200 avec le départ, l’ordre de visite et la liste des villes. Pour une ville inconnue (Zagora, par exemple), il répond 404 avec un message d’erreur clair : c’est la bonne façon de signaler une demande invalide, plutôt que de planter. Remarquez le codage de Fès dans l’adresse.</aside>
+</section>
+
+<section class="slide" data-ch="9" data-chname="Le parcours voyage">
+  <h2 class="title">Python : lire le paramètre et répondre</h2>
+  <div class="zsplit">
+    <div class="zcode" style="font-size:21px;line-height:1.38">
+      <div class="cap">app.py (extrait)</div>
+      <div class="zn z1"><span class="zb">1</span><span class="k">@app.get</span>(<span class="y">"/parcours"</span>)
+<span class="k">def</span> get_parcours():</div>
+      <div class="zn z2"><span class="zb">2</span>    depart = request.args.get(<span class="y">"depart"</span>, <span class="y">"Rabat"</span>)</div>
+      <div class="zn z3"><span class="zb">3</span>    <span class="k">if</span> depart <span class="k">not in</span> graphe:
+        <span class="k">return</span> jsonify({<span class="y">"error"</span>: …}), 404</div>
+      <div class="zn z4"><span class="zb">4</span>    <span class="k">return</span> jsonify({
+        <span class="y">"depart"</span>: depart,
+        <span class="y">"ordre"</span>: parcours_largeur(graphe, depart),
+        <span class="y">"villes"</span>: lister_villes(graphe),
+    })</div>
+    </div>
+    <div class="zleg">
+      <div class="it z1 step" data-g="1"><i>1</i><span><b>La route</b> <span class="mono">/parcours</span> : une nouvelle ligne au menu de Python.</span></div>
+      <div class="it z2 step" data-g="2"><i>2</i><span><b>Lire le paramètre :</b> la valeur de <span class="mono">depart</span>, ou <span class="mono">"Rabat"</span> s’il manque.</span></div>
+      <div class="it z3 step" data-g="3"><i>3</i><span><b>Vérifier :</b> une ville inconnue donne une erreur <b>404</b> claire.</span></div>
+      <div class="it z4 step" data-g="4"><i>4</i><span><b>Répondre :</b> le départ, l’ordre calculé par <span class="mono">parcours_largeur</span> et la liste des villes.</span></div>
+    </div>
+  </div>
+  <div class="zwhy step" data-g="5"><b>Pourquoi ce fichier :</b> le graphe et le parcours restent <b>dans Python</b>. La seule nouveauté est la ligne qui <b>lit</b> le paramètre.</div>
+  <aside class="notes">La diapositive montre le résultat visé. request.args est l’ensemble des paramètres de l’adresse ; .get("depart", "Rabat") lit celui qu’on veut, avec une valeur par défaut. Dans le TP, la route est fournie et les étudiants ne remplacent qu’une ligne (la zone 2). La zone 3 montre un bon réflexe : refuser proprement une demande invalide avec un code 404 plutôt que de laisser le programme planter.</aside>
+</section>
+
+<section class="slide" data-ch="9" data-chname="Le parcours voyage">
+  <h2 class="title">Node : relayer avec le paramètre</h2>
+  <div class="vs">
+    <div class="c" style="font-size:24px;line-height:1.5"><span class="lb">La route de la séance 2</span>app.get(<span class="y">'/api/graph'</span>, <span class="k">async</span> (req, res) =&gt; {
+  <span class="k">const</span> reponse = <span class="k">await</span> fetch(
+    PYTHON_URL + <span class="y">'/graph'</span>);
+  <span class="k">const</span> donnees = <span class="k">await</span> reponse.json();
+  res.json({ ...donnees,
+    relayedBy: <span class="y">'node'</span> });
+});</div>
+    <div class="c step" data-g="1" style="font-size:24px;line-height:1.5"><span class="lb">La nouvelle route</span>app.get(<span class="y">'</span><span class="dfh">/api/parcours</span><span class="y">'</span>, <span class="k">async</span> (req, res) =&gt; {
+  <span class="k">const</span> <span class="dfh">depart = req.query.depart</span> || <span class="y">'Rabat'</span>;
+  <span class="k">const</span> reponse = <span class="k">await</span> fetch(PYTHON_URL
+    + <span class="y">'</span><span class="dfh">/parcours?depart=</span><span class="y">'</span>
+    + <span class="dfh">encodeURIComponent(depart)</span>);
+  <span class="k">const</span> donnees = <span class="k">await</span> reponse.json();
+  res.<span class="dfh">status(reponse.status)</span>.json({ ...donnees,
+    relayedBy: <span class="y">'node'</span> });
+});</div>
+  </div>
+  <ul class="lst sm step" data-g="2" style="font-size:29px;gap:8px">
+    <li><span class="mono">req.query.depart</span> : Node lit le paramètre de la demande qu’il <b>reçoit</b>.</li>
+    <li><span class="mono">encodeURIComponent</span> : il le <b>code</b> proprement avant de le <b>transmettre</b> à Python.</li>
+    <li><span class="mono">status(reponse.status)</span> : il renvoie aussi le <b>même code</b> (200, ou 404 si la ville est inconnue).</li>
+  </ul>
+  <div class="callout step" data-g="3">Node <b>ne calcule toujours rien</b> : il lit un paramètre, le transmet, relaie la réponse. Le <span class="mono">try / catch</span> (le 502) est le même qu’avant.</div>
+  <aside class="notes">La nouvelle route reprend la route /api/graph avec trois ajouts, en orange. Premier ajout : req.query.depart lit le paramètre reçu de React. Deuxième : encodeURIComponent le recode avant de le passer à Python (c’est lui qui produit F%C3%A8s pour Fès). Troisième : status(reponse.status) retransmet le code de Python, pour que React voie une erreur 404 si la ville est inconnue. Dans le TP, les étudiants ne changent qu’un mot : le chemin demandé à Python.</aside>
+</section>
+
+<section class="slide" data-ch="9" data-chname="Le parcours voyage">
+  <h2 class="title">React : un choix de ville et une liste numérotée</h2>
+  <div class="nrows sm t-react">
+    <div class="nrow step" data-g="1"><div class="nc">&lt;select value={depart}
+  onChange={(e) =&gt; setDepart(e.target.value)}&gt;</div><div class="eq">=</div><div class="nf">Une <b>liste déroulante</b>. Quand on choisit une ville, la <b>mémoire</b> <span class="mono">depart</span> change.</div></div>
+    <div class="nrow step" data-g="2"><div class="nc">fetch(<span class="y">'/api/parcours?depart='</span>
+  + encodeURIComponent(depart))</div><div class="eq">=</div><div class="nf">La demande part avec la ville choisie dans l’adresse, vers <b>Node</b> (porte 3000).</div></div>
+    <div class="nrow step" data-g="3"><div class="nc">&lt;ol&gt;{resultat.ordre.map((nom) =&gt; (
+  &lt;li key={nom}&gt;{nom}&lt;/li&gt;
+))}&lt;/ol&gt;</div><div class="eq">=</div><div class="nf"><span class="mono">ol</span> est une <b>liste numérotée</b> : les numéros 1, 2, 3… <b>sont</b> l’ordre de visite. Un <span class="mono">map</span> comme en séance 2.</div></div>
+  </div>
+  <div class="callout step" data-g="4">Changer la ville dans la liste déroulante, puis cliquer, <b>recalcule le parcours</b> dans Python. <b>Personne ne touche à React</b> pour changer l’ordre.</div>
+  <aside class="notes">Trois nouveautés côté React, toutes simples. Une liste déroulante (select) liée à une mémoire : c’est le même mécanisme que useState de la séance 1, étendu au choix de la ville. La demande contient la ville dans l’adresse. L’affichage utilise ol (liste numérotée) et map, comme les cartes de la séance 2. Dans le TP, les étudiants complètent une seule ligne : afficher le nom de la ville dans la li. Le select et le fetch leur sont fournis.</aside>
+</section>
+
+<section class="slide" data-ch="9" data-chname="Le parcours voyage">
+  <h2 class="title">La chaîne complète : un choix, un parcours</h2>
+  <div class="chain3">
+    <div class="t t-react" style="--tc:var(--t-react)"><b>React</b>choisit et affiche<div class="pn">porte 5173</div></div>
+    <div class="lk">→</div>
+    <div class="t t-node" style="--tc:var(--t-node)"><b>Node.js</b>relaie le paramètre<div class="pn">porte 3000</div></div>
+    <div class="lk">→</div>
+    <div class="t t-python" style="--tc:var(--t-python)"><b>Python</b>calcule le parcours<div class="pn">porte 8000</div></div>
+  </div>
+  <ol class="flow6" style="margin-top:6px">
+    <li class="step" data-g="1"><span>Vous choisissez <b>Agadir</b> puis cliquez sur <b>Lancer le parcours</b>.</span></li>
+    <li class="step" data-g="2"><span>React demande <span class="mono">GET /api/parcours?depart=Agadir</span> à Node.</span></li>
+    <li class="step" data-g="3"><span>Node demande <span class="mono">GET /parcours?depart=Agadir</span> à Python.</span></li>
+    <li class="step" data-g="4"><span>Python lance le <b>parcours en largeur</b> et répond en <b>JSON</b>.</span></li>
+    <li class="step" data-g="5"><span>Node relaie la réponse en ajoutant <span class="mono">relayedBy</span>.</span></li>
+    <li class="step" data-g="6"><span>React affiche la <b>liste numérotée</b> : Agadir, Marrakech, Casablanca…</span></li>
+  </ol>
+  <aside class="notes">Même schéma que le voyage d’un clic de la séance 1 et du graphe de la séance 2. Le paramètre traverse deux fois : React vers Node, puis Node vers Python. Faites nommer chaque flèche à voix haute. Si un étage est éteint, on retrouve les erreurs connues : message de React si Node est éteint, 502 de Node si Python est éteint, 404 si la ville est inconnue.</aside>
+</section>
+
+<section class="slide" data-ch="9" data-chname="Le parcours voyage">
+  <h2 class="title">Ce que je touche, ce que je ne touche jamais</h2>
+  <div class="ftreewrap">
+    <div class="ftree">
+      <div class="fl dir"><span class="nm">seance1/</span></div>
+      <div class="fl i1 touch" style="--tc:#D9A400"><span class="nm">app.py</span><small>4 TODO</small></div>
+      <div class="fl i1 read"><span class="nm">mesure.py</span><small>à lancer, pas à modifier</small></div>
+      <div class="fl i1 dir"><span class="nm">api-node/</span></div>
+      <div class="fl i2 touch" style="--tc:#3E9B3E"><span class="nm">server.js</span><small>une route ajoutée</small></div>
+      <div class="fl i2 never"><span class="nm">package.json</span><small>jamais</small></div>
+      <div class="fl i1 dir"><span class="nm">web-react/</span></div>
+      <div class="fl i2 touch" style="--tc:#1D8FC4"><span class="nm">src/App.jsx</span><small>une ligne</small></div>
+      <div class="fl i2 never"><span class="nm">vite.config.js</span><small>jamais</small></div>
+    </div>
+    <div class="fleg">
+      <div class="lg touch"><span>MODIFIER</span><div><b>app.py</b> : pile, voisins, parcours et lecture du paramètre.</div></div>
+      <div class="lg read"><span>LANCER</span><div><b>mesure.py</b> : un script qui chronomètre, <b>sans rien changer</b>.</div></div>
+      <div class="lg never"><span>JAMAIS</span><div>Les fichiers de réglage : <b>package.json</b>, <b>vite.config.js</b>.</div></div>
+    </div>
+  </div>
+  <div class="callout step" data-g="1">Après chaque modification : <b>Python</b> et <b>Node</b> se relancent (<b>Ctrl + C</b>, puis la commande). <b>React</b> ne demande rien.</div>
+  <aside class="notes">Même carte du projet que les séances précédentes. Nouveauté : mesure.py est un fichier à part, à lancer seul dans le terminal (python mesure.py), qui ne fait pas partie de l’application. Les trois fichiers à toucher, par ordre d’importance : app.py, server.js (une route) et App.jsx (une ligne). Rappelez la règle de relance : Python et Node lisent leur fichier au démarrage, React se rafraîchit tout seul.</aside>
+</section>
+
+<!-- ============ Chapitre 10 : Ce que vous allez construire ============ -->
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">10</div>
+  <div class="eyebrow">Chapitre 10</div>
+  <h2>Ce que vous allez construire</h2>
+  <div class="q">Le <b>TP</b> : mesurer des algorithmes, puis <b>parcourir le réseau</b> depuis une page React.</div>
+  <aside class="notes">On passe à l’annonce du TP. Rappelez le fonctionnement habituel : le TP est dans la page du TP (pas dans les diapositives), il se fait à son rythme et se termine à la maison si besoin. Les diapositives qui suivent montrent seulement le résultat attendu.</aside>
+</section>
+
+<section class="slide" data-ch="10" data-chname="Ce que vous allez construire">
+  <h2 class="title">Le résultat à la fin du TP</h2>
+  <div class="split even" style="align-items:start;grid-template-columns:7fr 5fr">
+    <div class="col" style="gap:18px">
+      <div class="mock">
+        <div class="mu"><i></i><i></i><i></i> localhost:5173</div>
+        <div class="mp" style="padding:14px 24px">
+          <h3 style="font-size:42px;margin-bottom:12px">Parcours du réseau</h3>
+          <p style="margin:8px 0 14px;font-size:30px">Départ : <span class="sx-fsel">Rabat ▾</span> <span class="mb" style="font-size:28px;padding:6px 20px">Lancer le parcours</span></p>
+          <p style="margin:8px 0 6px;font-size:28px">Parcours en largeur depuis <b>Rabat</b> · Chemin : React → node → python</p>
+          <ol class="sx-mol"><li>Rabat</li><li>Tanger</li><li>Casablanca</li><li>Fès</li><li>Marrakech</li><li>Agadir</li></ol>
+        </div>
+      </div>
+    </div>
+    <div class="col" style="gap:18px">
+      <div class="check step" data-g="1"><b>Une liste numérotée :</b> les villes dans l’ordre du parcours.</div>
+      <div class="check step" data-g="2"><b>Le choix de la ville de départ</b> change l’ordre.</div>
+      <div class="check step" data-g="3"><b>Les tableaux de rapports</b> de <span class="mono">mesure.py</span> : ×2, ×4, presque constant.</div>
+      <div class="callout step" data-g="4">C’est ce résultat que vous <b>capturerez</b> et apporterez à la séance 4.</div>
+    </div>
+  </div>
+  <aside class="notes">Maquette de la page finale : une liste déroulante pour la ville de départ, un bouton, et la liste numérotée de l’ordre de visite. À droite, rappel de la partie mesure : les étudiants lancent mesure.py, recopient les rapports de temps dans le tableau du TP et en tirent la famille de croissance de chaque expérience. Si les fonctions Python ne sont pas encore complètes, la liste est vide ou courte : c’est le signal de ce qu’il reste à écrire.</aside>
+</section>
+
+<section class="slide" data-ch="10" data-chname="Ce que vous allez construire">
+  <h2 class="title">Le projet à la fin du TP</h2>
+  <div class="ftreewrap">
+    <div class="ftree">
+      <div class="fl dir"><span class="nm">seance1/</span></div>
+      <div class="fl i1 read" style="outline:3px solid #D9A400"><span class="nm">app.py</span><small>remplacé · 4 TODO</small></div>
+      <div class="fl i1 read"><span class="nm">mesure.py</span><small>nouveau · à lancer</small></div>
+      <div class="fl i1 dir"><span class="nm">api-node/</span><small style="background:#3E9B3E;color:#06223F">étage 2 · 3000</small></div>
+      <div class="fl i2"><span class="nm">server.js</span><small>+ une route</small></div>
+      <div class="fl i1 dir"><span class="nm">web-react/</span><small style="background:#1D8FC4;color:#06223F">étage 1 · 5173</small></div>
+      <div class="fl i2"><span class="nm">src/App.jsx</span><small>remplacé · 1 TODO</small></div>
+    </div>
+    <div class="fleg">
+      <div class="lg read"><span>FOURNI</span><div><b>app.py</b> et <b>mesure.py</b> à télécharger, <b>App.jsx</b> dans la page du TP.</div></div>
+      <div class="lg touch"><span>À COMPLÉTER</span><div>Les <b>TODO</b> : une pile, les voisins, le parcours, le paramètre, une ligne React.</div></div>
+      <div class="lg never"><span>DÉJÀ LÀ</span><div>Les projets <b>api-node</b> et <b>web-react</b> des séances 1 et 2 : on les <b>réutilise</b>.</div></div>
+    </div>
+  </div>
+  <aside class="notes">Rien n’est à recréer : on continue dans le dossier seance1. Le nouveau app.py remplace l’ancien (qu’on garde sous un autre nom), mesure.py est un fichier de plus à côté, la route Node s’ajoute dans server.js, App.jsx est remplacé. Les TODO sont des commentaires qui indiquent où écrire du code ; chacun est court et vérifiable.</aside>
+</section>
+
+<section class="slide" data-ch="10" data-chname="Ce que vous allez construire">
+  <h2 class="title">Les parties du TP</h2>
+  <div class="road road6">
+    <div class="st"><div class="n">Partie 0</div><h3>Relancer</h3><div>Redémarrer les trois étages.</div><div class="res">La page fonctionne</div></div>
+    <div class="st"><div class="n">Partie 1</div><h3>Mesurer</h3><div>Lancer <b>mesure.py</b> et lire les rapports.</div><div class="res">Les familles trouvées</div></div>
+    <div class="st t-python" style="--tc:var(--t-python)"><div class="n">Partie 2</div><h3>Python</h3><div>Pile, voisins, parcours : <b>TODO 1 à 4</b>.</div><div class="res">JSON sur /parcours</div></div>
+    <div class="st t-node" style="--tc:var(--t-node)"><div class="n">Partie 3</div><h3>Node.js</h3><div>Une route qui relaie le <b>paramètre</b>.</div><div class="res">JSON sur /api/parcours</div></div>
+    <div class="st t-react" style="--tc:var(--t-react)"><div class="n">Partie 4</div><h3>React</h3><div>Afficher la liste, <b>1 TODO</b>.</div><div class="res">Le parcours à l’écran</div></div>
+    <div class="st"><div class="n">Partie 5</div><h3>Casser</h3><div>Changer <b>popleft</b> en <b>pop</b>, essayer un autre départ.</div><div class="res">L’ordre qui change</div></div>
+  </div>
+  <div class="callout step" data-g="1">Bonus pour les rapides, puis la <b>preuve de lancement</b> et le <b>compte rendu</b> à exporter. Chaque partie a ses <b>consignes</b>, son <b>code</b> et un cadre <b>« Vous devez voir… »</b>.</div>
+  <aside class="notes">Cette feuille de route est un résumé : le détail des commandes et du code est exclusivement dans la page du TP. Partie 1 : la mesure, qui prolonge la première heure. Partie 2 : les quatre TODO de app.py. Parties 3 et 4 : une route Node et une ligne React. Partie 5 : casser pour comprendre, avec le remplacement de popleft par pop qui transforme la file en pile.</aside>
+</section>
+
+<section class="slide" data-ch="10" data-chname="Ce que vous allez construire">
+  <h2 class="title">Comment s’y prendre</h2>
+  <div class="big3">
+    <div class="c step" data-g="1"><div class="n">1</div><h3>Dans l’ordre</h3>Suivez les parties l’une après l’autre. Chacune prépare la suivante.</div>
+    <div class="c step" data-g="2"><div class="n">2</div><h3>Vérifier à chaque cadre</h3>À la fin de chaque partie, un cadre vert « <b>Vous devez voir</b> ». Si vous ne le voyez pas, <b>ne continuez pas</b>.</div>
+    <div class="c step" data-g="3"><div class="n">3</div><h3>Ne pas rester bloqué</h3>Notez où vous en êtes (« partie 2, TODO 3 ») et le message d’erreur. Vous pouvez <b>finir chez vous</b>.</div>
+  </div>
+  <div class="keep step" data-g="4">Un TODO à la fois : <b>enregistrez, relancez Python, regardez le résultat</b> avant de passer au suivant.</div>
+  <aside class="notes">Même méthode que les séances précédentes. Conseillez de faire les TODO un par un, en vérifiant le résultat à chaque fois. Un programme qui ne s’arrête pas (boucle infinie) est un cas nouveau : on l’arrête avec Ctrl + C dans le terminal. Une erreur dans un TODO produit une page vide ou un message précis : c’est le signal à lire avec la méthode vue en séances 1 et 2 (ligne, nom de l’erreur).</aside>
+</section>
+
+<section class="slide" data-ch="10" data-chname="Ce que vous allez construire">
+  <h2 class="title">À apporter à la séance 4</h2>
+  <div class="split even" style="align-items:start">
+    <div class="col" style="gap:26px">
+      <div class="def" data-t="Preuve de lancement">Une <b>capture d’écran</b> de la page React qui <b>fonctionne</b> : la liste numérotée du parcours, avec une ville de départ de votre choix.</div>
+      <div class="callout step" data-g="1">Et vos <b>rapports de temps</b> recopiés dans le tableau du TP : lequel est ×2, lequel est ×4 ?</div>
+      <div class="hint step" data-g="2">Pas arrivé au bout ? Apportez <b>le dernier message d’erreur</b> et dites <b>à quel TODO</b> vous vous êtes arrêté.</div>
+    </div>
+    <div class="col" style="gap:22px">
+      <div class="panel step" data-g="3"><span class="tag">Début de la séance 4</span><br><b>Clinique de lancement</b> : on règle les soucis ensemble et on vérifie que les trois étages démarrent chez chacun.</div>
+      <div class="panel tint step" data-g="4">Ensuite, les <b>questions orales</b> sur la séance 3, puis la suite du cours.</div>
+    </div>
+  </div>
+  <aside class="notes">Même organisation qu’aux séances précédentes : d’abord la clinique de lancement, puis les questions orales, puis le contenu nouveau. Un étudiant qui n’a pas fini n’est pas pénalisé : il apporte un message d’erreur précis et dit où il s’est arrêté. Les rapports de temps recopiés serviront aux questions orales sur la complexité.</aside>
+</section>
+
+<!-- ============ Chapitre 11 : Bilan ============ -->
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">11</div>
+  <div class="eyebrow">Chapitre 11</div>
+  <h2>Bilan</h2>
+  <div class="q">Qu’est-ce que vous <b>savez expliquer</b> à quelqu’un d’autre ?</div>
+  <aside class="notes">Moment de bilan : trois questions rapides, les points à retenir de toute la séance (les deux heures), puis le travail à la maison. Invitez les étudiants à répondre avec leurs propres mots, pas à réciter.</aside>
+</section>
+
+<section class="slide" data-ch="11" data-chname="Bilan">
+  <h2 class="title">Trois questions pour vérifier</h2>
+  <div class="grid3" style="align-items:start;gap:24px">
+    <div id="sx-bq1"></div>
+    <div id="sx-bq2"></div>
+    <div id="sx-bq3"></div>
+  </div>
+  <aside class="notes">Laissez répondre à voix haute avant de cliquer. Question 1 : revient à la file et à l’ordre premier arrivé, premier servi. Question 2 : le rôle de la liste vus. Question 3 : l’idée du coût en n + m, retour à la première heure. Si la classe se trompe sur la première, revenez à la démonstration pile et file ; sur la deuxième, à la démonstration avec et sans le test.</aside>
+</section>
+
+<section class="slide" data-ch="11" data-chname="Bilan">
+  <h2 class="title">Ce qu’il faut retenir</h2>
+  <ul class="lst" style="gap:24px;font-size:39px">
+    <li class="step" data-g="1"><b>Complexité :</b> on compte des opérations, pas des secondes (synthèse au chapitre 6).</li>
+    <li class="step" data-g="2">Une <b>pile</b> rend le dernier arrivé, une <b>file</b> le premier. Pour une file, on prend un <b>deque</b> et <span class="mono">popleft</span>.</li>
+    <li class="step" data-g="3"><span class="mono">while</span> répète <b>tant qu’une condition</b> est vraie ; dedans, quelque chose doit <b>changer</b>. <span class="mono">in</span> et <span class="mono">not in</span> répondent par vrai ou faux.</li>
+    <li class="step" data-g="4">Le <b>parcours en largeur</b> visite le réseau <b>par vagues</b>, avec une file, la liste des villes <b>déjà vues</b> et la liste de l’<b>ordre</b>.</li>
+    <li class="step" data-g="5">Le choix du départ voyage dans l’adresse : <span class="mono">?depart=Rabat</span>, de React à Python en passant par Node.</li>
+    <li class="step" data-g="6">Au TP : mesurer avec <span class="mono">mesure.py</span>, puis écrire la pile, <span class="mono">voisins</span> et le parcours dans <span class="mono">app.py</span>.</li>
+  </ul>
+  <aside class="notes">Faites répéter chaque point par un étudiant différent avant de passer au suivant. La complexité a sa propre synthèse à la fin du chapitre 6 : ici, une seule ligne de rappel. Les points suivants viennent de la deuxième heure : pile et file, while, parcours en largeur, paramètre d’adresse, puis le travail du TP. Si la classe hésite sur le parcours, revenez à la démonstration pas à pas.</aside>
+</section>
+
+<section class="slide" data-ch="11" data-chname="Bilan">
+  <h2 class="title">Travail à la maison : le TP</h2>
+  <ol class="num" style="gap:32px;font-size:40px">
+    <li class="step" data-g="1"><span>Ouvrez la <b>page du TP 3</b> et suivez-la <b>dans l’ordre</b>, partie par partie.</span></li>
+    <li class="step" data-g="2"><span>Lancez <b>mesure.py</b>, recopiez les rapports et <b>trouvez la famille</b> de chaque expérience.</span></li>
+    <li class="step" data-g="3"><span>Faites les <b>TODO un par un</b>, et vérifiez le cadre « Vous devez voir » après chacun.</span></li>
+    <li class="step" data-g="4"><span>Prenez une <b>capture d’écran</b> de la page React avec le parcours.</span></li>
+    <li class="step" data-g="5"><span><b>Expliquez avec vos mots</b> pourquoi le parcours a besoin d’une file et de la liste des villes vues.</span></li>
+  </ol>
+  <div class="callout step" data-g="6">Début de la séance 4 : <b>clinique de lancement</b>, puis <b>questions orales</b>. Environ deux heures de travail au total.</div>
+  <aside class="notes">Précisez que l’oral n’est pas un piège : il vérifie qu’on a compris, pas qu’on a une réponse parfaite. Expliquer avec ses propres mots est la consigne centrale : un étudiant qui recopie sans comprendre sera vite repéré à l’oral. Rappelez l’adresse de la page du TP (page d’accueil du cours).</aside>
+</section>

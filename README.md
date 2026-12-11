@@ -15,12 +15,21 @@ assets/
   course.js             REGISTRE du cours : séances, fichiers à télécharger (seul fichier à modifier pour ajouter une séance)
   theme.css             charte IFIAG (couleurs, polices, thème sombre)
   deck.css, deck.js     moteur de diaporama 1920x1080 (navigation, étapes, aperçu, notes, plein écran)
-  sim.css, sim.js       simulations (voyage d'une requête, adresse, JSON, terminal, tests...)
+  sim.css, sim.js       simulations communes (quiz, tests, JSON...)
+  sim-net.*, sim-code.* simulations de la séance 1 (paquet, ports, API, laboratoires de code)
+  sim-graph.*, sim-loop.* simulations de la séance 2 (graphe, liste d'adjacence, listes et boucles)
+  sim-cplx.*, sim-cplx2.* simulations de la séance 3 (complexité : comptage, familles, notation O, boucles)
   doc.css, doc.js       pages de lecture (support de cours, sujet de TP)
   tp.js                 TP interactif : brouillon enregistré, export JSON du compte rendu
   ifiag-logo*.png, cnam*.png, favicon.png
 s1/                     séance 1 : slides.html (assemblé par s1/_src/build.js à partir de partA/partC), support.html, tp.html
 files/s1/               app.py (service Flask) et doctor.py (vérification de l'installation) ; le TP fait créer les projets Node et React
+s2/                     séance 2 : slides.html (assemblé par s2/_src/build.js), support.html, tp.html
+files/s2/               app.py (graphe, 4 TODO)
+s3/                     séance 3 « Mesurer un algorithme » : slides.html (assemblé par s3/_src/build.js), support.html, tp.html
+files/s3/               mesure.py (script d'expérience : six mesures de temps qui doublent ; Python seul)
+corriges/               corrigés enseignant (non publiés : ignorés par git)
+brouillons/             contenu retiré en attente de réemploi (pile, file, parcours en largeur : séance 4), ignoré par git
 ```
 
 ## Ajouter une séance
@@ -32,7 +41,7 @@ files/s1/               app.py (service Flask) et doctor.py (vérification de l'
 ## Voir le site en local
 
 ```bash
-python -m http.server 8123
+py -m http.server 8123
 ```
 
 Puis ouvrir <http://localhost:8123>. Dans un diaporama : `→` avancer, `←` reculer, `O` aperçu, `N` notes, `F` plein écran, `T` thème, `?` aide ; `?all` dans l'adresse affiche tout d'un coup.

@@ -1,0 +1,100 @@
+<!-- ============ Chapitre 7 : Le TP ============ -->
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">7</div>
+  <div class="eyebrow">Chapitre 7</div>
+  <h2>Le TP</h2>
+  <div class="q">Compter à la main, puis <b>chronométrer</b> : la théorie face aux mesures.</div>
+  <aside class="notes">On passe à l’annonce du TP. Rappelez le fonctionnement habituel : le TP est dans la page du TP (pas dans les diapositives), il se fait à son rythme et se termine à la maison si besoin. Les diapositives qui suivent montrent seulement ce qu’on attend.</aside>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Le TP">
+  <h2 class="title">Ce que vous allez faire</h2>
+  <div class="split even" style="align-items:start">
+    <div class="col" style="gap:22px">
+      <div class="check step" data-g="1"><b>Compter à la main</b> les opérations de petites fonctions du réseau : <span class="mono">somme</span>, <span class="mono">degre</span>, <span class="mono">nombre_routes</span>.</div>
+      <div class="check step" data-g="2"><b>Lancer</b> <span class="mono">mesure.py</span> : un script qui chronomètre quatre expériences (six mesures) avec des tailles qui doublent.</div>
+      <div class="check step" data-g="3"><b>Recopier les rapports</b> de temps et en déduire la <b>famille</b> de chaque programme.</div>
+    </div>
+    <div class="col" style="gap:22px">
+      <div class="check step" data-g="4"><b>Prédire</b> le temps d’une taille plus grande, puis <b>vérifier</b>.</div>
+      <div class="check step" data-g="5"><b>Analyser</b> des boucles et dire quel cas on annonce.</div>
+      <div class="callout step" data-g="6">Aucun serveur à lancer cette fois : <b>un seul fichier Python</b>, et votre cerveau.</div>
+    </div>
+  </div>
+  <aside class="notes">Cette séance est différente des deux précédentes : pas de nouvelle route Node ni de nouvelle page React. Le TP est un TP de mesure : on vérifie par l’expérience ce qu’on a calculé à la main. Insistez sur la démarche : prédire, mesurer, comparer. Les temps changent d’un ordinateur à l’autre, mais les rapports sont les mêmes.</aside>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Le TP">
+  <h2 class="title">Les parties du TP</h2>
+  <div class="road road6">
+    <div class="st"><div class="n">Partie 0</div><h3>Préparer</h3><div>Télécharger <b>mesure.py</b> et le lancer.</div><div class="res">Le script tourne</div></div>
+    <div class="st"><div class="n">Partie 1</div><h3>Compter</h3><div>T(n) <b>à la main</b> pour quatre fonctions.</div><div class="res">Des formules</div></div>
+    <div class="st"><div class="n">Partie 2</div><h3>Mesurer</h3><div>Rapports de temps de <b>mesure.py</b>.</div><div class="res">Une famille par programme</div></div>
+    <div class="st"><div class="n">Partie 3</div><h3>Prédire</h3><div>Estimer un temps, puis <b>vérifier</b>.</div><div class="res">Une prédiction juste</div></div>
+    <div class="st"><div class="n">Partie 4</div><h3>Analyser</h3><div>Boucles, cas, structure du réseau.</div><div class="res">Des réponses justifiées</div></div>
+    <div class="st"><div class="n">Fin</div><h3>Rendre</h3><div>Preuve de lancement, compte rendu à exporter.</div><div class="res">Le compte rendu</div></div>
+  </div>
+  <div class="callout step" data-g="1">Chaque partie a ses <b>consignes</b>, ses <b>tableaux à remplir</b> et un cadre <b>« Vous devez voir… »</b>.</div>
+  <aside class="notes">Cette feuille de route est un résumé : le détail est exclusivement dans la page du TP. Partie 1 : compter à la main, avec le même modèle de coût que dans la séance. Partie 2 : lancer le script et recopier les rapports. Partie 3 : prédire avant de vérifier. Partie 4 : analyser, avec le cas moyen et le pire cas. À la fin : la preuve de lancement et le compte rendu.</aside>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Le TP">
+  <h2 class="title">Comment s’y prendre</h2>
+  <div class="big3">
+    <div class="c step" data-g="1"><div class="n">1</div><h3>Dans l’ordre</h3>Comptez à la main <b>avant</b> de lancer le script : on compare ensuite la théorie aux mesures.</div>
+    <div class="c step" data-g="2"><div class="n">2</div><h3>Rapports, pas secondes</h3>Votre ordinateur n’est pas celui du voisin. Ce qui compte, c’est <b>combien de fois</b> le temps est multiplié.</div>
+    <div class="c step" data-g="3"><div class="n">3</div><h3>Ne pas rester bloqué</h3>Notez où vous en êtes (« partie 2, mesure 3 ») et ce qui vous gêne. Vous pouvez <b>finir chez vous</b>.</div>
+  </div>
+  <div class="keep step" data-g="4">Un résultat qui s’écarte un peu de <b>2</b> ou de <b>4</b> est normal : <b>2,2 ou 1,8, cela veut dire environ 2</b>.</div>
+  <aside class="notes">Même méthode que les séances précédentes. Insistez sur le fait de prédire avant de mesurer : c’est la vraie compétence. Les mesures fluctuent : lancer le script deux fois est une bonne idée. Si le premier rapport d’une expérience est étrange, c’est souvent à cause de tailles trop petites : on regarde surtout les dernières lignes.</aside>
+</section>
+
+<section class="slide" data-ch="7" data-chname="Le TP">
+  <h2 class="title">À apporter à la séance 4</h2>
+  <div class="split even" style="align-items:start">
+    <div class="col" style="gap:26px">
+      <div class="def" data-t="Preuve de lancement">Une <b>capture d’écran</b> du terminal avec le résultat de <b>mesure.py</b> sur votre ordinateur.</div>
+      <div class="callout step" data-g="1">Et vos <b>rapports de temps</b> recopiés dans le tableau du TP : lequel est ×2, lequel est ×4, lequel ne bouge pas ?</div>
+      <div class="hint step" data-g="2">Pas arrivé au bout ? Apportez <b>le dernier message d’erreur</b> et dites <b>à quelle partie</b> vous vous êtes arrêté.</div>
+    </div>
+    <div class="col" style="gap:22px">
+      <div class="panel step" data-g="3"><span class="tag">Début de la séance 4</span><br><b>Clinique de lancement</b> : on règle les soucis ensemble et on vérifie que les trois étages démarrent chez chacun.</div>
+      <div class="panel tint step" data-g="4">Ensuite, les <b>questions orales</b> sur la séance 3, puis la suite du cours.</div>
+    </div>
+  </div>
+  <aside class="notes">Même organisation qu’aux séances précédentes : d’abord la clinique de lancement, puis les questions orales, puis le contenu nouveau. Un étudiant qui n’a pas fini n’est pas pénalisé : il apporte un message d’erreur précis et dit où il s’est arrêté. Les rapports de temps recopiés serviront aux questions orales sur la complexité.</aside>
+</section>
+
+<!-- ============ Chapitre 8 : Bilan ============ -->
+<section class="slide divider">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM"></div>
+  <div class="big">8</div>
+  <div class="eyebrow">Chapitre 8</div>
+  <h2>Bilan</h2>
+  <div class="q">Qu’est-ce que vous <b>savez expliquer</b> à quelqu’un d’autre ?</div>
+  <aside class="notes">Moment de bilan : trois questions rapides, puis le travail à la maison. Invitez les étudiants à répondre avec leurs propres mots, pas à réciter.</aside>
+</section>
+
+<section class="slide" data-ch="8" data-chname="Bilan">
+  <h2 class="title">Trois questions pour vérifier</h2>
+  <div class="grid3" style="align-items:start;gap:24px">
+    <div id="c-bq1"></div>
+    <div id="c-bq2"></div>
+    <div id="c-bq3"></div>
+  </div>
+  <aside class="notes">Laissez répondre à voix haute avant de cliquer. Question 1 : le test du doublement et la famille quadratique. Question 2 : garder le terme dominant. Question 3 : la liste d’adjacence et le coût des voisins. Si la classe se trompe sur la première, revenez à la démonstration du test du doublement ; sur la deuxième, aux barres « pourquoi simplifier » ; sur la troisième, au chapitre 6 sur le réseau.</aside>
+</section>
+
+<section class="slide" data-ch="8" data-chname="Bilan">
+  <h2 class="title">Travail à la maison : le TP</h2>
+  <ol class="num" style="gap:32px;font-size:40px">
+    <li class="step" data-g="1"><span>Ouvrez la <b>page du TP 3</b> et suivez-la <b>dans l’ordre</b>, partie par partie.</span></li>
+    <li class="step" data-g="2"><span><b>Comptez à la main</b> avant de lancer quoi que ce soit.</span></li>
+    <li class="step" data-g="3"><span>Lancez <b>mesure.py</b>, recopiez les rapports et <b>trouvez la famille</b> de chaque programme.</span></li>
+    <li class="step" data-g="4"><span><b>Prédisez</b>, puis vérifiez, puis <b>exportez votre compte rendu</b>.</span></li>
+    <li class="step" data-g="5"><span><b>Expliquez avec vos mots</b> pourquoi la liste d’adjacence répond plus vite que deux listes.</span></li>
+  </ol>
+  <div class="callout step" data-g="6">Début de la séance 4 : <b>clinique de lancement</b>, puis <b>questions orales</b>. Environ une heure et demie de travail au total.</div>
+  <aside class="notes">Précisez que l’oral n’est pas un piège : il vérifie qu’on a compris, pas qu’on a une réponse parfaite. Expliquer avec ses propres mots est la consigne centrale : un étudiant qui recopie sans comprendre sera vite repéré à l’oral. Rappelez l’adresse de la page du TP (page d’accueil du cours).</aside>
+</section>

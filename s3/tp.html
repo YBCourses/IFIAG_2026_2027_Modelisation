@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TP 3 · Mesurer un algorithme</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/doc.css">
+<style>
+  /* Titres de colonnes avec formules (n, T(n), n²) : pas de majuscules forcées */
+  .tbl th { text-transform: none; letter-spacing: .02em; font-size: 13px; }
+  .on { font-family: var(--font); font-weight: 700; }
+  /* Encadrés propres au TP : ce que fait le code, ce qu'on doit voir, à compléter */
+  .fait, .voir, .todo { border-left: 6px solid var(--accent); background: var(--accent-soft); border-radius: 0 12px 12px 0; padding: 12px 18px; margin: 14px 0; }
+  .voir { border-left-color: var(--ok); background: var(--ok-soft); }
+  .todo { border-left-color: var(--orange); background: var(--orange-soft); }
+  .fait > b:first-child { color: var(--accent); }
+  .voir > b:first-child { color: var(--ok); }
+  .todo > b:first-child { color: var(--orange); }
+  .fait p, .voir p, .todo p { margin: 6px 0 0; }
+  .fait ul, .voir ul, .todo ul { margin: 6px 0 0; }
+  .arbo { background: var(--code-bg); color: var(--code-fg); font: 500 15px/1.6 var(--mono); border-radius: 12px; padding: 14px 20px; white-space: pre; overflow-x: auto; margin: 14px 0; }
+  .arbo .c { color: var(--code-dim); } .arbo .d { color: #FFB57A; } .arbo .n { color: #7ED17E; }
+  .nb { font-size: 14px; color: var(--muted); }
+  .tag3 { display: inline-block; border-radius: 99px; padding: 1px 12px; font-weight: 800; font-size: 13px; color: #fff; vertical-align: 2px; }
+  .tag3.py { background: #D9A400; color: #1a1f29; }
+  .tag3.td { background: var(--orange); }
+  .tbl td code, .tbl td .mono { white-space: nowrap; }
+  .tbl td:first-child .mono { white-space: normal; overflow-wrap: anywhere; }
+  details.sol { margin: 8px 0 16px; }
+</style>
+</head>
+<body data-tp="tp3" data-seance="3" data-titre="TP 3 · Mesurer un algorithme" data-fichiers="une capture d’écran du terminal avec le résultat de mesure.py">
+<header class="top"><div class="gut">
+  <div class="plate duo"><img src="../assets/ifiag-logo.png" alt="IFIAG, École de Formation Professionnelle"><span class="vsep"></span><img src="../assets/cnam-crop.png" alt="CNAM, partenaire de l’IFIAG" style="height:34px"></div>
+  <div class="eyebrow">Modélisation · Node.js · React · Séance 3</div>
+  <h1>TP 3 · Mesurer un algorithme</h1>
+  <div class="meta"><span>Un tutoriel avec des tableaux à remplir</span><span>Environ 1 h 30, à terminer à la maison si besoin</span><span>Yassine Ben-Aboud</span></div>
+  <nav class="links"><a href="../index.html">Accueil du cours</a><a href="slides.html">Diaporama</a><a href="support.html">Support de cours</a><a class="cur" href="tp.html">Sujet du TP 3</a><button class="tbtn" id="theme" type="button">Thème clair / sombre</button></nav>
+</div></header>
+
+<div class="gut layout">
+<aside class="toc"><h4>Sommaire</h4>
+  <a href="#identite">Vos informations</a>
+  <a href="#mode">Comment utiliser ce TP</a>
+  <a href="#dossier">Votre dossier de travail</a>
+  <a href="#p0">Partie 0 · Préparer</a>
+  <a href="#p1">Partie 1 · Compter à la main</a>
+  <a href="#p2">Partie 2 · Mesurer</a>
+  <a href="#p3">Partie 3 · Prédire, puis vérifier</a>
+  <a href="#p4">Partie 4 · Analyser</a>
+  <a href="#p5">Bonus</a>
+  <a href="#preuve">Preuve de lancement</a>
+  <a href="#envoi">Rendre le compte rendu</a>
+  <a href="#aide">Aide</a>
+</aside>
+<article>
+
+<h2 id="identite">Vos informations</h2>
+<div class="ident">
+  <label>Nom<input id="f-nom" data-k="nom" autocomplete="family-name" placeholder="Nom de famille"></label>
+  <label>Prénom<input id="f-prenom" data-k="prenom" autocomplete="given-name" placeholder="Prénom"></label>
+  <label>Groupe ou filière<input id="f-groupe" data-k="groupe" placeholder="Par exemple : 1A, groupe 2"></label>
+  <label>Binôme (facultatif)<input id="f-binome" data-k="binome" placeholder="Nom et prénom de votre binôme"></label>
+</div>
+<p class="small" style="font-size:14px;color:var(--muted);margin-top:10px">Tout ce que vous saisissez dans cette page est enregistré automatiquement dans votre navigateur : vous pouvez fermer la page et reprendre plus tard, sur le même ordinateur.</p>
+
+<h2 id="mode">Comment utiliser ce TP</h2>
+<div class="callout">Comme les TP précédents, c’est un <b>tutoriel</b> : chaque étape est expliquée, mais ici <b>les résultats des exercices ne sont pas donnés</b> : c’est à vous de les trouver. Cette fois, <b>un seul fichier Python</b> à lancer : aucun serveur à démarrer. On fait <b>deux choses</b> : compter à la main les opérations de petits programmes (la <b>théorie</b>), puis <b>chronométrer</b> des programmes avec <span class="mono">mesure.py</span> (la <b>pratique</b>), et on compare les deux.</div>
+<div class="stepline"><b class="num">1</b><div><b>Suivez les parties dans l’ordre.</b> Chaque étape est numérotée (par exemple <b>2.3</b>). Si vous êtes bloqué(e), notez le numéro de l’étape : c’est la première chose que je vous demanderai.</div></div>
+<div class="stepline"><b class="num">2</b><div>Chaque lancement de programme est suivi d’un cadre <span class="tag3" style="background:var(--ok)">Vous devez voir</span> : <b>comparez avec votre écran avant de continuer</b>. Si vous ne voyez pas ce qui est annoncé, consultez la section <a href="#aide">Aide</a>. Les <b>réponses aux calculs et aux questions</b> ne sont pas données : elles seront corrigées ensemble.</div></div>
+<div class="stepline"><b class="num">3</b><div><b>Comptez et prédisez avant de lancer.</b> On vous demande plusieurs fois ce que vous <b>pensez</b> qu’il va se passer <b>avant</b> de regarder le résultat. Se tromper est normal : c’est la comparaison avec le résultat qui apprend.</div></div>
+<div class="stepline"><b class="num">4</b><div><b>Cherchez par vous-même.</b> Écrivez vos réponses : la correction se fait ensemble, au début de la séance suivante.</div></div>
+<div class="stepline"><b class="num">5</b><div><b>Cochez</b> les cases et <b>répondez avec vos mots</b> aux questions (quelques mots suffisent). À la fin : exportez votre compte rendu et gardez la capture d’écran de votre terminal.</div></div>
+<div class="callout"><b>Le modèle de coût, rappel (le même qu’en séance).</b> Chacune de ces opérations coûte <b>1</b> : une affectation (<span class="mono">total = 0</span>), une comparaison, une opération arithmétique (addition, multiplication, division), la lecture d’une case ou d’un champ (<span class="mono">graphe[ville]</span>), un appel de <span class="mono">len</span>, un <span class="mono">return</span>. Pour <span class="mono">for x in liste:</span>, la ligne coûte <b>1 à chaque tour</b> (prendre l’élément suivant) <b>plus 1</b> à la fin (« la liste est épuisée ») : avec n éléments, cela fait <b>n + 1</b>. La ligne <span class="mono">def …</span> n’est pas comptée, ni les données de départ.</div>
+
+<h2 id="dossier">Votre dossier de travail</h2>
+<p>Un seul fichier à récupérer : <span class="mono">mesure.py</span>. Mettez-le dans le dossier de votre choix, par exemple <b>le dossier <span class="mono">seance1</span></b> des TP précédents (à côté de <span class="mono">app.py</span>) :</p>
+<div class="arbo"><span class="d">seance1/</span>   <span class="c">(ou n'importe quel dossier)</span>
+├─ app.py               <span class="c">← inchangé : on n'y touche pas aujourd'hui</span>
+├─ doctor.py
+└─ <span class="n">mesure.py</span>             <span class="c">← NOUVEAU : le script qui chronomètre des programmes</span></div>
+<div class="callout">Vous n’avez pas Python installé, ou le TP 1 n’a jamais fonctionné ? Pas de panique : ce TP n’a besoin que de Python (la commande <span class="mono">python --version</span> doit répondre). Voyez l’<a href="../s1/tp.html#aide">aide du TP 1</a>, ou venez avec votre problème au début de la séance 4 : <b>on règle les installations en premier</b>. La <b>partie 1</b> (compter à la main) se fait de toute façon sans ordinateur.</div>
+
+<h2 id="p0">Partie 0 · Préparer <span class="tag3 py">Python</span> <span class="dur">10 min</span></h2>
+<div class="step-tp"><b>0.1</b> Téléchargez le script d’expérience et placez-le dans votre dossier de travail :
+<p><a class="btn" href="../files/s3/mesure.py" download>Télécharger mesure.py (séance 3)</a></p></div>
+<div class="step-tp"><b>0.2</b> Ouvrez un terminal <b>dans ce dossier</b> et vérifiez que Python répond :
+<pre class="code" data-lang="terminal · dossier de travail">python --version</pre></div>
+<div class="voir"><b>Vous devez voir</b><p>Un numéro de version, par exemple <span class="mono">Python 3.12.1</span>. Sur Windows, si <span class="mono">python</span> n’est pas reconnu, essayez <span class="mono">py --version</span> ; sur Mac ou Linux, <span class="mono">python3 --version</span>. Utilisez ensuite la même commande partout dans ce TP.</p></div>
+<div class="step-tp"><b>0.3</b> Lancez le script :
+<pre class="code" data-lang="terminal · dossier de travail">python mesure.py</pre>
+Patientez : il faut <b>entre 20 secondes et une minute</b>. Ne touchez à rien pendant ce temps (un chronomètre est sensible aux autres programmes), et <b>ne cherchez pas encore à comprendre les nombres</b> : on y revient en partie 2.</div>
+<div class="fait"><b>Ce que fait ce script</b><p>Il chronomètre <b>quatre expériences</b> (six mesures), chacune avec des tailles qui <b>doublent</b> à chaque ligne, puis affiche le temps et le <b>rapport</b> avec la ligne précédente (« x 2.1 » veut dire : deux fois plus long). Les quatre expériences :</p>
+<table class="tbl">
+<tr><th>Expérience</th><th>Ce qu’on chronomètre</th></tr>
+<tr><td><b>1</b></td><td><span class="mono">nombre_routes</span> : une boucle sur les villes (celle de la séance 2).</td></tr>
+<tr><td><b>2</b></td><td>Toutes les paires de villes : <b>deux boucles</b> l’une dans l’autre.</td></tr>
+<tr><td><b>3a / 3b</b></td><td>Trouver les voisins d’une ville <b>en relisant toutes les routes</b> (les deux listes de la séance 2), puis <b>avec la liste d’adjacence</b>.</td></tr>
+<tr><td><b>4a / 4b</b></td><td>Chercher la <b>dernière valeur</b> d’une liste triée, <b>un par un</b> (boucle <span class="mono">for</span> avec comparaison), puis <b>par dichotomie</b> (la fonction <span class="mono">bisect_left</span> de la bibliothèque de Python).</td></tr>
+</table></div>
+<div class="voir"><b>Vous devez voir</b><p>Six petits tableaux (<span class="mono">EXPÉRIENCE 1</span>, <span class="mono">2</span>, <span class="mono">3a</span>, <span class="mono">3b</span>, <span class="mono">4a</span>, <span class="mono">4b</span>) : pour chacun, des lignes « <span class="mono">n</span>, temps (ms), rapport », et à la toute fin :</p>
+<pre class="code" data-lang="dernière ligne affichée">Terminé. Recopiez les rapports dans le tableau du TP.</pre></div>
+<label class="chk"><input type="checkbox" data-k="p0_ok"> <span>Le script s’est terminé et affiche « Terminé » (je garde le terminal ouvert pour la capture d’écran)</span></label>
+<div class="callout">Ça ne marche pas ? <b>Ne cherchez pas à avancer sur la partie 2.</b> Regardez la section <a href="#aide">Aide</a>, notez le message exact, et faites la <b>partie 1</b>, qui n’a pas besoin de l’ordinateur : <b>le début de la prochaine séance est fait pour régler les blocages</b>.</div>
+<ul>
+<li data-q="p0_q1"><b>Question :</b> Le script s’est-il lancé du premier coup ? Sinon, quel message avez-vous vu et comment l’avez-vous réglé ?</li>
+</ul>
+
+<h2 id="p1">Partie 1 · Compter à la main <span class="dur">35 min</span></h2>
+<p>En séance, on a appris à <b>compter les opérations</b> d’un programme : <b>coût × nombre d’exécutions</b>, ligne par ligne, puis on additionne. Ici, on le refait sur quatre petites fonctions, <b>sans ordinateur</b> : un crayon, et les règles du modèle de coût (rappelées en haut de la page). Votre réponse doit être une <b>formule</b> ou un <b>nombre</b>.</p>
+
+<div class="step-tp"><b>1.1</b> <b>Échauffement : la somme d’une liste.</b> Voici la fonction vue en séance. La liste <span class="mono">notes</span> a <span class="mono">n</span> éléments.
+<pre class="code" data-lang="à compter (Python)">def somme(notes):
+    total = 0
+    for note in notes:
+        total = total + note
+    return total</pre>
+Pour <b>chaque ligne</b>, écrivez son <b>coût</b> (pour un passage) et le <b>nombre de fois</b> où elle est exécutée (en fonction de <span class="mono">n</span>, par exemple « n + 1 » ou « 1 »). Notez la ligne décalée : <b>addition</b> puis <b>rangement</b> dans la variable, ce sont deux opérations.</div>
+<table class="tbl" data-table="somme" data-title="Coût de somme, ligne par ligne">
+  <tr><th>Ligne</th><th>Coût d’un passage</th><th>Nombre d’exécutions</th></tr>
+  <tr><td class="mono">total = 0</td><td data-in></td><td data-in></td></tr>
+  <tr><td class="mono">for note in notes:</td><td data-in></td><td data-in></td></tr>
+  <tr><td class="mono">total = total + note</td><td data-in></td><td data-in></td></tr>
+  <tr><td class="mono">return total</td><td data-in></td><td data-in></td></tr>
+</table>
+<p>Additionnez : <b>T(n) = coût × exécutions, ligne après ligne</b>. Puis calculez le total pour plusieurs tailles :</p>
+<table class="tbl" data-table="somme_t" data-title="T(n) pour somme">
+  <tr><th>Nombre de notes n</th><th>Opérations T(n)</th></tr>
+  <tr><td>n = 3</td><td data-in></td></tr>
+  <tr><td>n = 5</td><td data-in></td></tr>
+  <tr><td>n = 8</td><td data-in></td></tr>
+  <tr><td>n = 1 000 000</td><td data-in></td></tr>
+</table>
+
+<div class="step-tp"><b>1.2</b> <b>Votre fonction <span class="mono">nombre_routes</span>.</b> Voici celle que vous avez écrite au TP 2, avec la fonction <span class="mono">degre</span> qu’elle appelle. Le réseau a <span class="mono">n</span> villes.
+<pre class="code" data-lang="à compter (Python)">def degre(graphe, ville):
+    return len(graphe[ville])
+
+def nombre_routes(graphe):
+    total = 0
+    for ville in graphe:
+        total = total + degre(graphe, ville)
+    return total // 2</pre>
+<b>D’abord</b>, le coût <b>d’un appel</b> à <span class="mono">degre</span> : lire <span class="mono">graphe[ville]</span>, appeler <span class="mono">len</span>, puis <span class="mono">return</span>. Écrivez ce coût : <input class="cell" style="width:70px" type="text" inputmode="decimal" autocomplete="off" data-k="nr_degre" aria-label="Coût de degre"> opérations (toujours le même, quel que soit le nombre de voisins).<br>
+<b>Ensuite</b>, complétez le tableau pour <span class="mono">nombre_routes</span>. Pour la ligne <span class="mono">total = total + degre(graphe, ville)</span>, additionnez : le coût de <span class="mono">degre</span> que vous venez de trouver, une addition et un rangement.</div>
+<table class="tbl" data-table="nr" data-title="Coût de nombre_routes, ligne par ligne">
+  <tr><th>Ligne</th><th>Coût d’un passage</th><th>Nombre d’exécutions</th></tr>
+  <tr><td class="mono">total = 0</td><td data-in></td><td data-in></td></tr>
+  <tr><td class="mono">for ville in graphe:</td><td data-in></td><td data-in></td></tr>
+  <tr><td class="mono">total = total + degre(graphe, ville)</td><td data-in></td><td data-in></td></tr>
+  <tr><td class="mono">return total // 2</td><td data-in></td><td data-in></td></tr>
+</table>
+<table class="tbl" data-table="compter" data-title="T(n) pour nombre_routes">
+  <tr><th>Nombre de villes n</th><th>Opérations T(n)</th></tr>
+  <tr><td>n = 6 (notre réseau)</td><td data-in></td></tr>
+  <tr><td>n = 1000</td><td data-in></td></tr>
+  <tr><td>n = 2000 (le double de 1000)</td><td data-in></td></tr>
+  <tr><td>le rapport T(2000) divisé par T(1000), arrondi à 1 décimale</td><td data-in></td></tr>
+</table>
+<ul>
+<li data-q="p1_q0"><b>Question :</b> Dans votre formule <span class="mono">T(n)</span> de <span class="mono">nombre_routes</span>, quel terme devient négligeable quand n est très grand ? Comment note-t-on alors la complexité, et pourquoi le « 6 » n’a-t-il pas d’importance pour le test du doublement ?</li>
+</ul>
+
+<div class="step-tp"><b>1.3</b> <b>Deux boucles l’une dans l’autre.</b> Cette fonction compte toutes les paires de villes. La liste <span class="mono">villes</span> a <span class="mono">n</span> éléments.
+<pre class="code" data-lang="à compter (Python)">def toutes_les_paires(villes):
+    compteur = 0
+    for a in villes:
+        for b in villes:
+            compteur = compteur + 1
+    return compteur</pre>
+Pour chaque tour de <span class="mono">a</span>, la boucle intérieure fait <b>n tours, plus le constat final</b> : cela donne <b>n × (n + 1)</b> en tout pour la ligne <span class="mono">for b in villes:</span>. La ligne <span class="mono">compteur = compteur + 1</span> coûte 2 et s’exécute <b>n × n</b> fois. Calculez <span class="mono">T(n)</span> :</div>
+<table class="tbl" data-table="paires" data-title="T(n) pour toutes_les_paires">
+  <tr><th>Nombre de villes n</th><th>Opérations T(n)</th></tr>
+  <tr><td>n = 10</td><td data-in></td></tr>
+  <tr><td>n = 1000</td><td data-in></td></tr>
+  <tr><td>n = 2000 (le double de 1000)</td><td data-in></td></tr>
+  <tr><td>le rapport T(2000) divisé par T(1000), arrondi à 1 décimale</td><td data-in></td></tr>
+</table>
+<ul>
+<li data-q="p1_q0b"><b>Question :</b> Comparez avec le rapport obtenu pour <span class="mono">nombre_routes</span> : pourquoi n’est-il pas le même ici ? Quelle ligne du programme est responsable du « × n » supplémentaire ?</li>
+</ul>
+
+<div class="step-tp"><b>1.4</b> <b>Trouver un plafond.</b> On veut montrer que <span class="mono">f(n)</span>, le <b>T(n) que vous avez trouvé en 1.3</b> (toutes_les_paires), est « <b>de l’ordre de n²</b> ». Idée vue en séance : trouver un <b>plafond</b> <span class="mono">c · n²</span> que <span class="mono">f(n)</span> ne dépasse plus à partir d’un certain <span class="mono">n₀</span>. Essayez <span class="mono">c = 4</span>. Complétez : <span class="mono">f(n)</span> (calculez-le avec votre formule), <span class="mono">4n²</span> (calculez-le), puis « oui » ou « non » pour <span class="mono">f(n) ≤ 4n²</span>.</div>
+<table class="tbl" data-table="plafond" data-title="Plafond 4n²">
+  <tr><th>n</th><th>f(n) = mon T(n) de 1.3</th><th>4n²</th><th>f(n) ≤ 4n² ? (oui / non)</th></tr>
+  <tr><td>1</td><td data-in></td><td data-in></td><td data-in></td></tr>
+  <tr><td>2</td><td data-in></td><td data-in></td><td data-in></td></tr>
+  <tr><td>3</td><td data-in></td><td data-in></td><td data-in></td></tr>
+  <tr><td>4</td><td data-in></td><td data-in></td><td data-in></td></tr>
+  <tr><td>5</td><td data-in></td><td data-in></td><td data-in></td></tr>
+</table>
+<ul>
+<li data-q="p1_q0c"><b>Question :</b> Avec <span class="mono">c = 3</span> au lieu de 4, le plafond <span class="mono">3n²</span> peut-il fonctionner ? Regardez la colonne <span class="mono">f(n)</span> pour n grand : que vaut <span class="mono">f(n) − 3n²</span> ?</li>
+</ul>
+<label class="chk"><input type="checkbox" data-k="p1_ok"> <span>J’ai fait les quatre comptages à la main et rempli tous les tableaux de la partie 1</span></label>
+
+<h2 id="p2">Partie 2 · Mesurer <span class="tag3 py">Python</span> <span class="dur">20 min</span></h2>
+<p>Maintenant, <b>la pratique</b> : on compare vos comptages avec de vrais chronomètres. Rappel du <b>test du doublement</b> : on double <span class="mono">n</span> et on regarde le temps : <b>× 1</b> environ (il ne bouge pas) → famille <b>constante</b> ; <b>× 2</b> environ → famille <b>n</b> ; <b>× 4</b> environ → famille <b>n²</b>. Seuls les <b>rapports</b> comptent, pas les temps eux-mêmes (ils dépendent de votre ordinateur).</p>
+<div class="step-tp"><b>2.1</b> <b>Prédisez</b>, <b>sans regarder le terminal</b> : quand on double la taille, le temps sera-t-il multiplié par <b>1</b>, <b>2</b> ou <b>4</b> ? Remplissez la colonne « Ma prédiction » du tableau de l’étape 2.3. Pour les expériences 1 et 2, appuyez-vous sur vos comptages de la partie 1. Une prédiction fausse n’est pas pénalisée.</div>
+<div class="step-tp"><b>2.2</b> Relancez le script, pour avoir les résultats sous les yeux (même commande qu’en 0.3, même dossier) :
+<pre class="code" data-lang="terminal · dossier de travail">python mesure.py</pre></div>
+<div class="voir"><b>Vous devez voir</b><p>Six petits tableaux. Voici le <b>format</b> de l’un d’eux (les « ? » sont les rapports : à vous de les lire sur votre écran) :</p>
+<pre class="code" data-lang="exemple (vos temps seront différents)">EXPÉRIENCE 2 : toutes les paires de villes (deux boucles imbriquées)
+  n          temps (ms)    rapport avec la ligne précédente
+  500            12.30      
+  1000           52.10      x ?.?
+  2000          205.40      x ?.?
+  4000          830.70      x ?.?</pre>
+<p>Vos nombres seront différents (autre ordinateur), et les rapports <b>varient un peu d’une exécution à l’autre</b> : <b>2,2 ou 1,8 veulent dire « environ 2 »</b>. Pas de panique si une ligne s’écarte : regardez la tendance sur les <b>dernières lignes</b>.</p></div>
+<div class="step-tp"><b>2.3</b> Complétez le tableau : <b>le rapport que vous lisez</b> (une des dernières lignes, par exemple 2.1 ou 4.0) et <b>la famille</b> : <b>1</b>, <b>n</b>, <b>n²</b> ou <b>log n</b>. Pour 3a et 3b, « on double » veut dire : on double le nombre de routes.</div>
+<table class="tbl" data-table="mesures" data-title="Rapports mesurés quand la taille double">
+  <tr><th>Mesure</th><th>Ma prédiction (1, 2 ou 4)</th><th>Rapport lu (≈)</th><th>Famille (1, n, n² ou log n)</th></tr>
+  <tr><td><b>1</b> · compter les routes</td><td data-in></td><td data-in></td><td data-in></td></tr>
+  <tr><td><b>2</b> · toutes les paires de villes</td><td data-in></td><td data-in></td><td data-in></td></tr>
+  <tr><td><b>3a</b> · voisins en relisant toutes les routes</td><td data-in></td><td data-in></td><td data-in></td></tr>
+  <tr><td><b>3b</b> · voisins avec la liste d’adjacence</td><td data-in></td><td data-in></td><td data-in></td></tr>
+  <tr><td><b>4a</b> · dernière valeur, un par un</td><td data-in></td><td data-in></td><td data-in></td></tr>
+  <tr><td><b>4b</b> · dernière valeur, par dichotomie</td><td data-in></td><td data-in></td><td data-in></td></tr>
+</table>
+<label class="chk"><input type="checkbox" data-k="p2_ok"> <span>J’ai rempli le tableau des six mesures (prédiction, rapport lu, famille)</span></label>
+<ul>
+<li data-q="p2_q1"><b>Question :</b> Pour l’expérience 1, comparez le rapport mesuré avec le rapport <span class="mono">T(2000) / T(1000)</span> que vous avez calculé en 1.2. Sont-ils cohérents ? Pourquoi le chronomètre ne donne-t-il pas exactement le même nombre ?</li>
+<li data-q="p2_q2"><b>Question :</b> Comparez 3a et 3b : pourquoi la liste d’adjacence est-elle bien meilleure quand le réseau est grand ? (Rappelez-vous « 10 000 routes, 10 000 lectures ».)</li>
+<li data-q="p2_q3"><b>Question :</b> Comparez 4a et 4b : pourquoi la dichotomie est-elle bien plus rapide ? Quelle condition faut-il sur la liste pour pouvoir l’utiliser ?</li>
+<li data-q="p2_q4"><b>Question :</b> Parmi vos prédictions, laquelle était fausse ? Qu’avez-vous compris en voyant le résultat ?</li>
+</ul>
+
+<h2 id="p3">Partie 3 · Prédire, puis vérifier <span class="tag3 py">Python</span> <span class="dur">15 min</span></h2>
+<p>La famille ne sert pas qu’à classer : elle sert à <b>prévoir</b>. On va prédire le temps d’une taille <b>plus grande</b>, puis le vérifier.</p>
+<div class="step-tp"><b>3.1</b> Dans les résultats de l’<b>expérience 2</b> (toutes les paires de villes), notez le <b>temps pour n = 4000</b> (dernière ligne, colonne « temps (ms) ») dans le tableau ci-dessous. Si on <b>quadruple n</b> (n = 16 000), par combien le travail est-il multiplié pour la famille <b>n²</b> ? Écrivez le facteur, puis votre <b>prédiction du temps</b> (en ms) pour n = 16 000.</div>
+<table class="tbl" data-table="prediction" data-title="Prédire le temps de l’expérience 2 pour n = 16 000">
+  <tr><th>Grandeur</th><th>Ma réponse</th></tr>
+  <tr><td>Temps mesuré pour n = 4000 (ms)</td><td data-in></td></tr>
+  <tr><td>Facteur quand n est multiplié par 4 (famille n²)</td><td data-in></td></tr>
+  <tr><td>Ma prédiction du temps pour n = 16 000 (ms)</td><td data-in></td></tr>
+  <tr><td>Temps mesuré pour n = 16 000 (ms), à remplir en 3.3</td><td data-in></td></tr>
+</table>
+<div class="step-tp"><b>3.2</b> On va mesurer pour de vrai. Ouvrez <span class="mono">mesure.py</span> dans votre éditeur et cherchez, dans la fonction <span class="mono">main</span>, la ligne de l’<b>expérience 2</b> :
+<pre class="code" data-lang="mesure.py · expérience 2 (avant)">    tailles = [500, 1000, 2000, 4000]</pre>
+Changez-la (une seule ligne, attention à la virgule et aux crochets) pour mesurer <b>n = 4000, puis n = 16 000</b> :
+<pre class="code" data-lang="mesure.py · expérience 2 (après)">    tailles = [4000, 16000]</pre>
+Enregistrez (<b>Ctrl + S</b>).</div>
+<div class="fait"><b>Ce que fait cette ligne</b><p><span class="mono">tailles</span> est la liste des tailles que le script essaie, l’une après l’autre. Avec seulement deux tailles, on voit directement le rapport entre n = 4000 et n = 16 000 (quatre fois plus de villes). Ce sont les autres expériences qui prendront les mêmes tailles qu’avant : on ne change que celle-ci.</p></div>
+<div class="step-tp"><b>3.3</b> Relancez le script et regardez l’<b>expérience 2</b> :
+<pre class="code" data-lang="terminal · dossier de travail">python mesure.py</pre>
+Patientez : cette fois, <b>l’expérience 2 prend plus de temps</b> (de quelques dizaines de secondes à deux minutes selon l’ordinateur). C’est justement ce qu’elle démontre : n² grandit vite. Recopiez le temps mesuré pour n = 16 000 dans la dernière ligne du tableau de 3.1.</div>
+<div class="voir"><b>Vous devez voir</b><pre class="code" data-lang="exemple (vos temps seront différents)">EXPÉRIENCE 2 : toutes les paires de villes (deux boucles imbriquées)
+  n          temps (ms)    rapport avec la ligne précédente
+  4000          830.70      
+  16000       13250.00      x ?.?</pre><p>Comparez le rapport que vous lisez avec le facteur que vous aviez prédit en 3.1.</p></div>
+<div class="step-tp"><b>3.4</b> <b>Remettez la ligne d’origine</b> (<span class="mono">tailles = [500, 1000, 2000, 4000]</span>) et enregistrez : la suite du TP en a besoin.</div>
+<ul>
+<li data-q="p3_q1"><b>Question :</b> Votre prédiction était-elle proche du temps mesuré ? De combien (en pourcentage environ) vous êtes-vous trompé(e), et pourquoi n’est-ce pas exactement 16 ?</li>
+<li data-q="p3_q2"><b>Question :</b> Avec la famille n², estimez le temps pour <b>1 000 000 de villes</b> (250 fois plus que 4000, donc 250 × 250 = 62 500 fois plus de temps). Calculez : temps pour n = 4000 × 62 500, puis convertissez en heures (3 600 000 ms par heure). Est-ce raisonnable ?</li>
+</ul>
+<label class="chk"><input type="checkbox" data-k="p3_ok"> <span>J’ai prédit, modifié la ligne <span class="mono">tailles</span>, vérifié, puis remis la ligne d’origine</span></label>
+
+<h2 id="p4">Partie 4 · Analyser <span class="dur">20 min</span></h2>
+<p>On revient au papier, avec <b>quatre règles</b> : instructions à la suite → on <b>additionne</b> ; une boucle → <b>tours × coût du corps</b> ; boucles imbriquées → on <b>multiplie</b> ; condition → au pire, le <b>maximum</b> des branches. Pour chaque programme : <b>combien de fois</b> le corps est-il exécuté, et <b>quelle famille</b> ? Cherchez et écrivez vos réponses : elles seront corrigées avec vous à la séance suivante.</p>
+<div class="step-tp"><b>4.1</b> <b>Boucles à la suite.</b> La liste <span class="mono">eleves</span> a n éléments.
+<pre class="code" data-lang="à analyser (Python)">for a in eleves:
+    print(a)
+for b in eleves:
+    print(b)</pre></div>
+<ul>
+<li data-q="p4_q1"><b>Question :</b> Combien d’affichages au total ? Quelle complexité ?</li>
+</ul>
+<div class="step-tp"><b>4.2</b> <b>Une condition.</b>
+<pre class="code" data-lang="à analyser (Python)">if len(eleves) &gt; 100:
+    for a in eleves:
+        for b in eleves:
+            print(a, b)
+else:
+    for a in eleves:
+        print(a)</pre></div>
+<ul>
+<li data-q="p4_q2"><b>Question :</b> Quelle complexité, au pire ? Pourquoi ne garde-t-on pas la branche « else » ?</li>
+</ul>
+<div class="step-tp"><b>4.3</b> <b>Dans le réseau.</b> Le dictionnaire <span class="mono">graphe</span> a n villes et m routes.
+<pre class="code" data-lang="à analyser (Python)">total = 0
+for ville in graphe:
+    for voisin in graphe[ville]:
+        total = total + 1</pre></div>
+<ul>
+<li data-q="p4_q3"><b>Question :</b> La boucle intérieure fait-elle toujours n tours ? Combien de fois la ligne <span class="mono">total = total + 1</span> est-elle exécutée en tout ? Quelle complexité ?</li>
+</ul>
+<div class="step-tp"><b>4.4</b> <b>Meilleur et pire cas.</b> Une fonction qui cherche si une ville est dans une liste de n villes :
+<pre class="code" data-lang="à analyser (Python)">def chercher(villes, nom):
+    for ville in villes:
+        if ville == nom:
+            return True
+    return False</pre></div>
+<ul>
+<li data-q="p4_q4"><b>Question :</b> Pour une liste de n = 8 villes, combien de comparaisons dans le <b>meilleur cas</b>, dans le <b>pire cas</b>, et en moyenne (si la ville est équiprobablement n’importe où) ? Quel cas annonce-t-on par défaut, et quelle complexité ?</li>
+</ul>
+<div class="step-tp"><b>4.5</b> <b>Les voisins d’une ville.</b> Voici deux façons de trouver les voisins de Rabat :
+<pre class="code" data-lang="à analyser (Python)"># Façon 1 : les routes sont rangées en vrac dans une liste « routes »
+voisins = []
+for route in routes:
+    if route["de"] == "Rabat":
+        voisins.append(route["vers"])
+
+# Façon 2 : la liste d'adjacence
+voisins = graphe["Rabat"]</pre></div>
+<ul>
+<li data-q="p4_q5"><b>Question :</b> Quelle est la complexité de chaque façon ? Reliez votre réponse à vos mesures 3a et 3b (partie 2) : vos rapports sont-ils cohérents avec vos complexités ?</li>
+</ul>
+<div class="step-tp"><b>4.6</b> <b>Réflexion.</b> Répondez avec vos mots :</div>
+<ul>
+<li data-q="p4_q6"><b>Question :</b> Un réseau de 1 000 000 de villes et de 2 000 000 de routes. Pourquoi la liste d’adjacence répond-elle bien plus vite que deux listes quand on veut les voisins d’<b>une</b> ville ? Et quand on veut parcourir <b>tout</b> le réseau, la différence est-elle aussi grande ?</li>
+</ul>
+<label class="chk"><input type="checkbox" data-k="p4_ok"> <span>J’ai répondu à toutes les questions d’analyse</span></label>
+
+<h2 id="p5">Bonus · Pour les rapides <span class="dur">facultatif</span></h2>
+<h3>Bonus 1 · Compter les impasses</h3>
+<div class="step-tp"><b>B.1</b> Une « impasse » est une ville qui n’a qu’<b>une seule route</b>. Voici une fonction qui les compte :
+<pre class="code" data-lang="à compter (Python)">def nombre_impasses(graphe):
+    compteur = 0
+    for ville in graphe:
+        if len(graphe[ville]) == 1:
+            compteur = compteur + 1
+    return compteur</pre>
+Comptez les opérations (même modèle de coût). La ligne <span class="mono">if</span> coûte 3 (lecture, <span class="mono">len</span>, comparaison) et la ligne <span class="mono">compteur = compteur + 1</span> coûte 2, mais <b>elle ne s’exécute que pour les impasses</b>. Notez <span class="mono">u</span> le nombre d’impasses (entre 0 et n). Écrivez <span class="mono">T(n)</span> en fonction de n et de u.</div>
+<ul>
+<li data-q="bonus_q1"><b>Question :</b> Quel est le coût dans le <b>meilleur cas</b> (aucune impasse), dans le <b>pire cas</b> (toutes les villes sont des impasses), et quelle est la complexité ?</li>
+</ul>
+<div class="step-tp"><b>B.2</b> <b>Testez-la.</b> Créez un fichier <span class="mono">essai.py</span> avec le réseau de la séance 2 et votre fonction, et lancez-le :
+<pre class="code" data-lang="essai.py (Python)">graphe = {
+    "Rabat": [{"ville": "Casablanca", "km": 90},
+              {"ville": "Fès", "km": 200}],
+    "Casablanca": [{"ville": "Rabat", "km": 90},
+                   {"ville": "Marrakech", "km": 240}],
+    "Fès": [{"ville": "Rabat", "km": 200}],
+    "Marrakech": [{"ville": "Casablanca", "km": 240}],
+}
+
+def nombre_impasses(graphe):
+    compteur = 0
+    for ville in graphe:
+        if len(graphe[ville]) == 1:
+            compteur = compteur + 1
+    return compteur
+
+print(nombre_impasses(graphe))</pre></div>
+<div class="voir"><b>Vous devez voir</b><p>Le nombre <span class="mono">2</span> : Fès et Marrakech n’ont qu’une route.</p></div>
+<label class="chk"><input type="checkbox" data-k="bonus_ok"> <span>J’ai compté le coût de <span class="mono">nombre_impasses</span> et vérifié qu’elle affiche 2</span></label>
+
+<h2 id="preuve">Preuve de lancement</h2>
+<div class="warn"><b>Capture d’écran à conserver.</b> Prenez une capture de votre <b>terminal</b> après avoir lancé <span class="mono">python mesure.py</span> avec les tailles d’origine : on doit y voir <b>les six tableaux</b> (EXPÉRIENCE 1, 2, 3a, 3b, 4a et 4b) avec leurs rapports, et la ligne finale « Terminé ». Si les tableaux ne tiennent pas dans une seule capture, faites-en deux. Vous les déposerez avec votre compte rendu.</div>
+<label class="chk"><input type="checkbox" data-k="preuve_ok"> <span>J’ai pris ma capture d’écran (les six mesures et « Terminé » visibles)</span></label>
+<div class="callout">Pas pu terminer ? <b>Aucun souci</b> : dites jusqu’à quelle étape vous êtes arrivé(e) (par exemple « 2.3 »), notez le message d’erreur exact, et exportez quand même votre compte rendu. La séance 4 commence par un point sur les blocages.</div>
+
+<h2 id="envoi">Rendre le compte rendu</h2>
+<div class="callout">Votre compte rendu se compose de <b>deux éléments</b> : l’export JSON de cette page (avec vos tableaux de comptages et de mesures) et votre <b>capture d’écran</b> du terminal avec le résultat de <span class="mono">mesure.py</span>.</div>
+<div class="stepline"><b class="num">1</b><div><b>Vérifiez</b> vos cases et vos réponses, puis cochez :
+  <label class="chk"><input type="checkbox" data-k="envoi_ok"> <span>J’ai répondu aux questions avec mes propres mots</span></label>
+  <label class="chk"><input type="checkbox" data-k="envoi_etape"> <span>Je suis allé(e) au bout (sinon : j’indique dans la question ci-dessous mon étape)</span></label></div></div>
+<ul>
+<li data-q="envoi_q1"><b>Où en êtes-vous ?</b> Dernière étape réussie (par exemple « 3.3 »), ou problème rencontré :</li>
+</ul>
+<div class="stepline"><b class="num">2</b><div><b>Exportez</b> votre compte rendu. Le fichier <code>TP3_NOM_Prenom.json</code> contient vos informations, vos tableaux, vos réponses et les cases cochées.
+  <div class="btns"><button class="btn" id="btn-export" type="button">Exporter mon compte rendu (JSON)</button><button class="btn sec" id="btn-copy" type="button">Copier le JSON</button></div>
+  <div id="export-msg" class="msg" role="status"></div></div></div>
+<div class="stepline"><b class="num">3</b><div><b>Déposez</b> le fichier JSON et la capture d’écran comme l’indique l’enseignant, en une seule remise.</div></div>
+<div class="warn" style="margin-top:16px"><b>Reprendre un travail plus tard</b><br>Sur le même ordinateur, la page se souvient de tout. Sur un autre ordinateur, importez votre JSON : <label class="btn sec" style="cursor:pointer;margin-left:6px">Importer un JSON<input id="file-import" type="file" accept=".json,application/json" style="display:none"></label> <button class="btn sec" id="btn-reset" type="button" style="margin-left:6px">Tout effacer</button></div>
+<div class="savebar"><span id="save-status">Brouillon enregistré dans ce navigateur.</span><b id="progress"></b></div>
+
+<h2 id="aide">Aide</h2>
+<p class="nb">Cherchez le message que vous voyez. Pour les installations et les terminaux, voir aussi l’<a href="../s1/tp.html#aide">aide du TP 1</a>.</p>
+<details><summary><span class="mono">python</span> n’est pas reconnu, ou rien ne se passe</summary><div>Essayez <span class="mono">py mesure.py</span> (Windows) ou <span class="mono">python3 mesure.py</span> (Mac, Linux). Vérifiez aussi que votre terminal est dans le <b>dossier où se trouve <span class="mono">mesure.py</span></b> : sinon Python répond « can't open file ». Pour aller dans le bon dossier : <span class="mono">cd</span> suivi du chemin du dossier.</div></details>
+<details><summary><span class="mono">can't open file … No such file or directory</span></summary><div>Le fichier <span class="mono">mesure.py</span> n’est pas dans le dossier du terminal. Vérifiez où le navigateur l’a téléchargé (souvent le dossier « Téléchargements »), déplacez-le dans votre dossier de travail, ou changez de dossier avec <span class="mono">cd</span>.</div></details>
+<details><summary>Le script est très long (plus de deux minutes) ou l’ordinateur ralentit</summary><div>Fermez les autres programmes gourmands (navigateur avec beaucoup d’onglets, vidéos) et relancez. L’expérience 2 est la plus longue : elle <b>grandit avec n²</b>, c’est justement ce qu’elle démontre. Dans la partie 3, avec n = 16 000, elle prend encore plus longtemps : patientez, ou essayez <span class="mono">tailles = [2000, 8000]</span> (rapport attendu : ≈ 16 aussi, car 8000 = 4 × 2000). <b>Ctrl + C</b> arrête le script.</div></details>
+<details><summary>Mes rapports ne sont pas exactement 2 ou 4</summary><div>C’est normal. Un chronomètre est sensible aux autres programmes de l’ordinateur. Regardez la <b>tendance sur les dernières lignes</b> : autour de 2 (entre 1,6 et 2,6), c’est la famille <b>n</b> ; autour de 4 (entre 3 et 5), la famille <b>n²</b> ; autour de 1, la famille <b>constante</b> (ou presque : log n). Pour 3b et 4b, les temps sont si petits que les rapports sautent : retenez que <b>le temps ne grandit pas</b>.</div></details>
+<details><summary><span class="mono">SyntaxError</span> après avoir modifié la ligne <span class="mono">tailles</span></summary><div>Il manque ou il y a en trop une virgule, un crochet ou un espace en début de ligne. La ligne doit être <b>exactement</b> <span class="mono">    tailles = [4000, 16000]</span> (4 espaces au début, deux nombres séparés par une virgule, entre crochets). Comparez avec l’exemple de l’étape 3.2 et enregistrez avant de relancer.</div></details>
+<details><summary>Les accents s’affichent mal dans le terminal</summary><div>Le script essaie d’afficher les accents correctement. Si vous voyez des caractères bizarres, ce n’est pas grave : les nombres restent corrects. Sur un ancien terminal Windows, vous pouvez ouvrir « Terminal » ou « PowerShell » au lieu de l’invite de commandes.</div></details>
+<details><summary>Mon T(n) ne tombe pas juste</summary><div>Les erreurs classiques : oublier le <b>+ 1</b> de la ligne <span class="mono">for</span> (n + 1 passages, pas n), compter <b>1</b> au lieu de <b>2</b> pour <span class="mono">total = total + note</span> (addition + rangement), oublier le coût de <span class="mono">return</span>. Refaites le tableau « coût × exécutions » ligne par ligne, puis vérifiez avec une petite valeur de n (n = 3).</div></details>
+<details><summary>Le bouton d’export ne télécharge rien</summary><div>Utilisez « Copier le JSON », collez le contenu dans un fichier texte nommé <code>TP3_NOM_Prenom.json</code>, puis envoyez ce fichier.</div></details>
+</article>
+</div>
+<script src="../assets/doc.js"></script>
+<script src="../assets/tp.js"></script>
+</body>
+</html>
